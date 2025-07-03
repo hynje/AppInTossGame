@@ -10,6 +10,7 @@ public class Frog_wmg : MonoBehaviour
     public int dotCount = 30;
     public float dotSpacing = 0.1f;
     public float launchPower = 5f;
+    public float maxPower = 15f;
 
     public PhysicsMaterial2D bounce, nonBounce;
 
@@ -17,6 +18,7 @@ public class Frog_wmg : MonoBehaviour
 
     private Vector2 startPoint;
     private Vector2 endPoint;
+    private Vector2 force;
 
     private float pressAmount = 0f;
     private List<GameObject> dots = new List<GameObject>();
@@ -56,7 +58,7 @@ public class Frog_wmg : MonoBehaviour
         else if (Input.GetMouseButton(0) && isDragging)
         {
             endPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector2 force = (startPoint - endPoint) * launchPower;
+            Vector2 force = CalcForce();
             ShowTrajectory(force);
 
             float dragDistance = Vector2.Distance(startPoint, endPoint);
@@ -66,7 +68,7 @@ public class Frog_wmg : MonoBehaviour
         else if (Input.GetMouseButtonUp(0) && isDragging)
         {
             endPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector2 force = (startPoint - endPoint) * launchPower;
+            force = CalcForce();
             rb.linearVelocity = Vector2.zero;
             rb.AddForce(force, ForceMode2D.Impulse);
             HideDots();
@@ -77,6 +79,15 @@ public class Frog_wmg : MonoBehaviour
         anim.SetBool("isPressed", isDragging);
         anim.SetFloat("velocityY", rb.linearVelocityY);
         anim.SetBool("isGrounded", groundChecker.IsGrounded);
+    }
+
+    private Vector2 CalcForce()
+    {
+        float distance = (startPoint - endPoint).magnitude;
+        launchPower = Mathf.Min(distance, maxPower);
+        Vector2 force = (startPoint - endPoint).normalized * launchPower;
+        
+        return force;
     }
 
     private void HandleLanding()

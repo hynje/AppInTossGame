@@ -1379,8 +1379,9 @@ MonoBehaviour:
   dotCount: 30
   dotSpacing: 0.1
   launchPower: 5
-  bounce: {fileID: 0}
-  nonBounce: {fileID: 0}
+  maxPower: 15
+  bounce: {fileID: 6200000, guid: b45f88200770db041b9d8c83922c0d7f, type: 2}
+  nonBounce: {fileID: 6200000, guid: 0047a2ff494f91441b217d15d29de82a, type: 2}
   maxDragDistance: 2
 --- !u!1 &2023094941
 GameObject:
