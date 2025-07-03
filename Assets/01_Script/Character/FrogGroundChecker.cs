@@ -14,7 +14,7 @@ public class FrogGroundChecker : MonoBehaviour
 
     private bool wasGrounded = false;
 
-    void FixedUpdate()
+    void Update()
     {
         Vector2 checkPos = (Vector2)transform.position + boxOffset;
 

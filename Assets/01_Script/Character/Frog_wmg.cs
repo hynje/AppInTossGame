@@ -120,6 +120,7 @@ public class Frog_wmg : MonoBehaviour
 
         if (rb.linearVelocityY <= 0f && frogY > savedY + 1f)
         {
+            GameManager.instance.AddScore();    // 한 칸 성공 
             UpdateSavedPosition(transform.position);
             Camera.main.GetComponent<CameraFollower>().MoveCameraToY(frogY);
         }
