@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Frog_wmg : MonoBehaviour
+{
+    public GameObject dotPrefab;
+    public int dotCount = 30;
+    public float dotSpacing = 0.1f;
+    public float launchPower = 5f;
+
+    private Rigidbody2D rb;
+    private Vector2 startPoint;
+    private Vector2 endPoint;
+    private List<GameObject> dots = new List<GameObject>();
+    private bool isDragging = false;
+
+    private Transform dotParent;
+
+    private Vector3 savedPosition;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+
+        savedPosition = transform.position;
+
+        GameObject dotParentObj = GameObject.Find("DotParent");
+        if (dotParentObj == null)
+        {
+            dotParentObj = new GameObject("DotParent");
+        }
+        dotParent = dotParentObj.transform;
+
+        CreateDots();
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            startPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            isDragging = true;
+        }
+        else if (Input.GetMouseButton(0) && isDragging)
+        {
+            endPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 force = (startPoint - endPoint) * launchPower;
+            ShowTrajectory(force);
+        }
+        else if (Input.GetMouseButtonUp(0) && isDragging)
+        {
+            endPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 force = (startPoint - endPoint) * launchPower;
+            rb.linearVelocity = Vector2.zero;
+            rb.AddForce(force, ForceMode2D.Impulse);
+            HideDots();
+            isDragging = false;
+        }
+    }
+
+    void CreateDots()
+    {
+        for (int i = 0; i < dotCount; i++)
+        {
+            GameObject dot = Instantiate(dotPrefab, dotParent);
+            dot.SetActive(false);
+            dots.Add(dot);
+        }
+    }
+
+    void ShowTrajectory(Vector2 force)
+    {
+        Vector2 pos = transform.position;
+        for (int i = 0; i < dotCount; i++)
+        {
+            float t = i * dotSpacing;
+            Vector2 dotPos = pos + force * t + 0.5f * Physics2D.gravity * t * t;
+            dots[i].transform.position = dotPos;
+            dots[i].SetActive(true);
+
+            float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount);
+            dots[i].transform.localScale = new Vector3(scale, scale, 1f);
+        }
+    }
+
+    void HideDots()
+    {
+        foreach (GameObject dot in dots)
+            dot.SetActive(false);
+    }
+
+    public void UpdateSavedPosition(Vector2 newPos)
+    {
+        savedPosition = newPos;
+        Debug.Log($"[저장 위치 갱신] newY = {newPos.y:F2}");
+    }
+
+    public Vector2 GetSavedPosition()
+    {
+        return savedPosition;
+    }
+
+    public void RecoverToLastSafePosition()
+    {
+        rb.linearVelocity = Vector2.zero;
+        transform.position = savedPosition;
+    }
+}
