@@ -1,24 +1,38 @@
 using UnityEngine;
+using System;
 
 public class FrogGroundChecker : MonoBehaviour
 {
-    public Frog_wmg frog;
+    public event Action OnLanded;
 
-    public float elapsedHight = 1f;
+    public bool IsGrounded { get; private set; }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    [Header("Ground Check Settings")]
+    [SerializeField] private Vector2 boxSize = new Vector2(0.5f, 0.1f);
+    [SerializeField] private LayerMask platformLayer;
+    [SerializeField] private Vector2 boxOffset = Vector2.zero;
+
+    private bool wasGrounded = false;
+
+    void FixedUpdate()
     {
-        if (other.CompareTag("Platform"))
-        {
-            float frogY = frog.transform.position.y;
-            float savedY = frog.GetSavedPosition().y;
+        Vector2 checkPos = (Vector2)transform.position + boxOffset;
 
-            if (frog.GetComponent<Rigidbody2D>().linearVelocityY <= 0f && frogY > savedY + elapsedHight)
-            {
-                frog.UpdateSavedPosition(frog.transform.position);
-                
-                Camera.main.GetComponent<CameraFollower>().MoveCameraToY(frogY);
-            }
+        bool groundedNow = Physics2D.OverlapBox(checkPos, boxSize, 0f, platformLayer);
+        IsGrounded = groundedNow;
+
+        if (!wasGrounded && groundedNow)
+        {
+            OnLanded?.Invoke();
         }
+
+        wasGrounded = groundedNow;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Vector2 checkPos = (Vector2)transform.position + boxOffset;
+        Gizmos.DrawWireCube(checkPos, boxSize);
     }
 }

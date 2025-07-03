@@ -3,14 +3,20 @@ using UnityEngine;
 
 public class Frog_wmg : MonoBehaviour
 {
+    private Rigidbody2D rb;
+    private Animator anim;
+    private FrogGroundChecker groundChecker;
     public GameObject dotPrefab;
     public int dotCount = 30;
     public float dotSpacing = 0.1f;
     public float launchPower = 5f;
 
-    private Rigidbody2D rb;
+    public float maxDragDistance = 2f; // 최대 드래그 거리
+
     private Vector2 startPoint;
     private Vector2 endPoint;
+
+    private float pressAmount = 0f;
     private List<GameObject> dots = new List<GameObject>();
     private bool isDragging = false;
 
@@ -21,8 +27,12 @@ public class Frog_wmg : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+        groundChecker = GetComponentInChildren<FrogGroundChecker>();
 
         savedPosition = transform.position;
+
+        groundChecker.OnLanded += HandleLanding;
 
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
@@ -46,6 +56,10 @@ public class Frog_wmg : MonoBehaviour
             endPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector2 force = (startPoint - endPoint) * launchPower;
             ShowTrajectory(force);
+
+            float dragDistance = Vector2.Distance(startPoint, endPoint);
+            pressAmount = Mathf.Clamp01(dragDistance / maxDragDistance);
+            anim.SetFloat("pressAmount", pressAmount);
         }
         else if (Input.GetMouseButtonUp(0) && isDragging)
         {
@@ -55,6 +69,23 @@ public class Frog_wmg : MonoBehaviour
             rb.AddForce(force, ForceMode2D.Impulse);
             HideDots();
             isDragging = false;
+        }
+        
+        anim.SetBool("isPressed", isDragging);
+        anim.SetFloat("velocityY", rb.linearVelocityY);
+        anim.SetBool("isGrounded", groundChecker.IsGrounded);
+    }
+
+    private void HandleLanding()
+    {
+        rb.linearVelocity = Vector2.zero; // 착지 시 속도 초기화
+        float frogY = transform.position.y;
+        float savedY = savedPosition.y;
+
+        if (rb.linearVelocityY <= 0f && frogY > savedY + 1f)
+        {
+            UpdateSavedPosition(transform.position);
+            Camera.main.GetComponent<CameraFollower>().MoveCameraToY(frogY);
         }
     }
 
@@ -92,7 +123,6 @@ public class Frog_wmg : MonoBehaviour
     public void UpdateSavedPosition(Vector2 newPos)
     {
         savedPosition = newPos;
-        Debug.Log($"[저장 위치 갱신] newY = {newPos.y:F2}");
     }
 
     public Vector2 GetSavedPosition()
