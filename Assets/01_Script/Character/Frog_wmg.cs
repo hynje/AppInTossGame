@@ -11,6 +11,8 @@ public class Frog_wmg : MonoBehaviour
     public float dotSpacing = 0.1f;
     public float launchPower = 5f;
 
+    public PhysicsMaterial2D bounce, nonBounce;
+
     public float maxDragDistance = 2f; // 최대 드래그 거리
 
     private Vector2 startPoint;
@@ -69,6 +71,7 @@ public class Frog_wmg : MonoBehaviour
             rb.AddForce(force, ForceMode2D.Impulse);
             HideDots();
             isDragging = false;
+            rb.sharedMaterial = bounce;
         }
         
         anim.SetBool("isPressed", isDragging);
@@ -79,6 +82,7 @@ public class Frog_wmg : MonoBehaviour
     private void HandleLanding()
     {
         rb.linearVelocity = Vector2.zero; // 착지 시 속도 초기화
+        rb.sharedMaterial = nonBounce;
         float frogY = transform.position.y;
         float savedY = savedPosition.y;
 
