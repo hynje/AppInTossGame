@@ -4,6 +4,7 @@ using UnityEngine;
 public class Frog_wmg : MonoBehaviour
 {
     private Rigidbody2D rb;
+    private SpriteRenderer sr;
     private Animator anim;
     private FrogGroundChecker groundChecker;
     public GameObject dotPrefab;
@@ -31,6 +32,7 @@ public class Frog_wmg : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        sr = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
         groundChecker = GetComponentInChildren<FrogGroundChecker>();
 
@@ -58,6 +60,16 @@ public class Frog_wmg : MonoBehaviour
         else if (Input.GetMouseButton(0) && isDragging)
         {
             endPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+            if (startPoint.x - endPoint.x < 0)
+            {
+                sr.flipX = true;
+            }
+            else
+            {
+                sr.flipX = false;
+            }
+            
             Vector2 force = CalcForce();
             ShowTrajectory(force);
 
@@ -74,6 +86,15 @@ public class Frog_wmg : MonoBehaviour
             HideDots();
             isDragging = false;
             rb.sharedMaterial = bounce;
+        }
+
+        if (rb.linearVelocity.x < 0)
+        {
+            sr.flipX = true;
+        }
+        else if(rb.linearVelocity.x > 0)
+        {
+            sr.flipX = false;
         }
         
         anim.SetBool("isPressed", isDragging);
