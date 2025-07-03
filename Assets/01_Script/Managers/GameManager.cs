@@ -1,0 +1,64 @@
+using UnityEngine;
+using System;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance { get; private set; }
+
+    void Awake()
+    {
+        instance = this;                             // 단일 씬이라 중복 걱정 없음
+        _highScore = PlayerPrefs.GetInt(Key, 0);
+        SoftReset();                          // 첫 로딩도 초기화
+    }
+
+    /* ---------- 상태 ---------- */
+    public  int  CurrentScore { get; private set; }
+    public  int  HighScore    => _highScore;
+    public  bool IsGameOver   { get; private set; }
+
+    public event Action<int> OnScoreChanged;
+    public event Action<int> OnHighScoreChanged;
+    public event Action      OnGameOver;
+
+    /* ---------- 퍼블릭 API ---------- */
+    public void AddScore(int add = 1)
+    {
+        if (IsGameOver) return;
+        CurrentScore += add;
+        OnScoreChanged?.Invoke(CurrentScore);
+
+        if (CurrentScore > _highScore)
+        {
+            _highScore = CurrentScore;
+            PlayerPrefs.SetInt(Key, _highScore);
+            PlayerPrefs.Save();              // WebGL flush
+            OnHighScoreChanged?.Invoke(_highScore);
+        }
+    }
+
+    public void TriggerGameOver()
+    {
+        if (IsGameOver) return;
+        IsGameOver = true;
+        Time.timeScale = 0f;
+        OnGameOver?.Invoke();
+    }
+
+    public void Restart() => SoftReset();
+
+    /* ---------- 내부 ---------- */
+    const string Key = "HighScore";
+    int _highScore;
+
+    void SoftReset()
+    {
+        Time.timeScale = 1f;
+        CurrentScore   = 0;
+        IsGameOver     = false;
+        OnScoreChanged?.Invoke(0);
+
+        // 플레이어·플랫폼 초기화는 각 컴포넌트에서
+        // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
+    }
+}
