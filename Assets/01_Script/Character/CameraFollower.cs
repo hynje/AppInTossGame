@@ -3,10 +3,11 @@ using DG.Tweening;
 
 public class CameraFollower : MonoBehaviour
 {
-    public Transform target;
-    public float moveDuration = 0.5f;
+    [SerializeField] private Transform target;
+    [SerializeField] private float moveDuration = 0.5f;
     private float currentTargetY;
     private Tween cameraTween;
+    [SerializeField] private float offsetY;
 
     void Start()
     {
@@ -23,7 +24,7 @@ public class CameraFollower : MonoBehaviour
             if (cameraTween != null && cameraTween.IsActive())
                 cameraTween.Kill();
 
-            Vector3 targetPos = new Vector3(transform.position.x, newY, transform.position.z);
+            Vector3 targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
 
             cameraTween = transform.DOMove(targetPos, moveDuration).SetEase(Ease.OutCubic);
         }
