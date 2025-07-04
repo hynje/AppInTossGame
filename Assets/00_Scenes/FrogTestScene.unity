@@ -1515,12 +1515,14 @@ MonoBehaviour:
   dotSpacing: 0.1
   launchPower: 5
   maxPower: 15
+  boxCastSize: {x: 0.5, y: 0.1}
+  boxCastMaxDistance: 0.67
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
   bounce: {fileID: 6200000, guid: b45f88200770db041b9d8c83922c0d7f, type: 2}
   nonBounce: {fileID: 6200000, guid: 0047a2ff494f91441b217d15d29de82a, type: 2}
   maxDragDistance: 2
-  checkerPosition: {x: 0, y: -3.92}
-  checkerRadius: 0.23
-  isDeath: 0
 --- !u!1 &2023094941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,7 +1810,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1741555849}
   moveDuration: 0.5
-  offsetY: 2.5
+  offsetY: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
