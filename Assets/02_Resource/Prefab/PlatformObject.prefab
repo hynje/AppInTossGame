@@ -91,8 +91,8 @@ SpriteShapeRenderer:
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   m_LocalAABB:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 1, y: 0.25, z: 0}
+    m_Center: {x: -51, y: -51, z: 0}
+    m_Extent: {x: 1.0000019, y: 1.0000019, z: 0}
   m_SpriteSortPoint: 0
 --- !u!114 &5500240695536210645
 MonoBehaviour:
@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Spline:
     m_IsOpenEnded: 0
     m_ControlPoints:
-    - position: {x: -1, y: -0.25, z: 0}
+    - position: {x: -50, y: -52, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -117,7 +117,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 0
       m_CornerMode: 0
-    - position: {x: -1, y: 0.25, z: 0}
+    - position: {x: -50, y: -50, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 0
       m_CornerMode: 0
-    - position: {x: 1, y: 0.25, z: 0}
+    - position: {x: -52, y: -50, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -133,7 +133,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 0
       m_CornerMode: 0
-    - position: {x: 1, y: -0.25, z: 0}
+    - position: {x: -52, y: -52, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -174,6 +174,7 @@ GameObject:
   - component: {fileID: 6764992241442498674}
   - component: {fileID: 8964448900537169635}
   - component: {fileID: 5630410836286028509}
+  - component: {fileID: 8287017208468397447}
   m_Layer: 10
   m_Name: PlatformObject
   m_TagString: Untagged
@@ -269,3 +270,18 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 6793743199941562417}
+--- !u!114 &8287017208468397447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6793743199941562417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aea53d19c4635e419e2e6b09ba09ab5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _length: 1
+  _height: 0.5
+  _position: {x: 0, y: 0}
