@@ -19,6 +19,9 @@ public class UIManager : MonoBehaviour
     private Button _debugGameOverButton;
     private Button _debugAddScoreButton;
     private int    _debugScore = 0;
+
+    [Header("사운드 플래그")]
+    private bool _isSoundOn = true;
     #endregion
 
 
@@ -38,6 +41,7 @@ public class UIManager : MonoBehaviour
 
 
         _settingPanel = transform.GetChild(3).GetComponent<UI_SettingPanel>();
+        _settingPanel.SetManager(this);
         _exitPanel = transform.GetChild(4).GetComponent<UI_ExitPanel>();
 
         _settingButton = transform.GetChild(5).GetComponent<Button>();
@@ -102,6 +106,11 @@ public class UIManager : MonoBehaviour
         ++_debugScore;
 
         SetScore(_debugScore);
+    }
+
+    public void SoundState(bool value)
+    {
+        _isSoundOn = value;
     }
     #endregion
 }
