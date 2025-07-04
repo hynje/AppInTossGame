@@ -127,7 +127,7 @@ public class Frog_wmg : MonoBehaviour
 
         if (rb.linearVelocityY <= 0f && frogY > savedY + 1f)
         {
-            GameManager.instance.AddScore();    // 한 칸 성공 
+            GameManager.I.AddScore();
             UpdateSavedPosition(transform.position);
             Camera.main.GetComponent<CameraFollower>().MoveCameraToY(frogY);
         }
@@ -157,7 +157,7 @@ public class Frog_wmg : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
 
-        GameManager.instance.TriggerGameOver();
+        GameManager.I.TriggerGameOver();
     }
 
     void ShowTrajectory(Vector2 force)
