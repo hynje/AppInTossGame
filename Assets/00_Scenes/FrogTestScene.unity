@@ -403,7 +403,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &686444714
 Transform:
   m_ObjectHideFlags: 0
@@ -1350,7 +1350,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 0047a2ff494f91441b217d15d29de82a, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1420,10 +1420,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dotPrefab: {fileID: 6788111458629333445, guid: f0bec0a993ac26b49b4dcf32436f8e77, type: 3}
-  dotCount: 30
+  dotCount: 15
   dotSpacing: 0.1
   launchPower: 5
   maxPower: 15
+  boxCastSize: {x: 0.6251485, y: 0.01}
+  boxCastMaxDistance: 0.01
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
   bounce: {fileID: 6200000, guid: b45f88200770db041b9d8c83922c0d7f, type: 2}
   nonBounce: {fileID: 6200000, guid: 0047a2ff494f91441b217d15d29de82a, type: 2}
   maxDragDistance: 2
