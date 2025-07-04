@@ -35,8 +35,6 @@ public class UI_Title : MonoBehaviour
 
     private void OnStartButtonClick()
     {
-        Debug.Log("시작 버튼 클릭");
-
         _manager.GameStart();
     }
     #endregion

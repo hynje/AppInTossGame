@@ -54,12 +54,11 @@ public class UI_SettingPanel : MonoBehaviour
 
         _toggleButtonImage.sprite = _isOn == true ? _soundOnImage.sprite : _soundOffImage.sprite;
 
-        _manager.SoundState(_isOn);
+        // AudioManager.I.ToggleBgmMute(_isOn);
+        // AudioManager.I.ToggleSfxMute(_isOn);
     }
     public void OnReturnButtonClick()
     {
-        Debug.Log("돌아가기 버튼 클릭");
-
         gameObject.SetActive(false);
     }
     #endregion

@@ -31,13 +31,10 @@ public class UI_ExitPanel : MonoBehaviour
     #region FUNCTIONS
     public void OnExitButtonClick()
     {
-        Debug.Log("진짜 나가기 버튼 클릭");
     }
 
     public void OnReturnButtonClick()
     {
-        Debug.Log("돌아가기 버튼 클릭");
-
         gameObject.SetActive(false);
     }
     #endregion
