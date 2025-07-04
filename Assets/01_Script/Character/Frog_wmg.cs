@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class Frog_wmg : MonoBehaviour
 {
+    private enum State{ Idle, Pressed, Jumping, None }
+    private State state;
+    
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private Animator anim;
@@ -39,6 +42,7 @@ public class Frog_wmg : MonoBehaviour
         savedPosition = transform.position;
 
         groundChecker.OnLanded += HandleLanding;
+        state = State.Idle;
 
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
@@ -52,8 +56,9 @@ public class Frog_wmg : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && state == State.Idle)
         {
+            state = State.Pressed;
             startPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             isDragging = true;
         }
@@ -83,6 +88,7 @@ public class Frog_wmg : MonoBehaviour
             force = CalcForce();
             rb.linearVelocity = Vector2.zero;
             rb.AddForce(force, ForceMode2D.Impulse);
+            state = State.Jumping;
             HideDots();
             isDragging = false;
             rb.sharedMaterial = bounce;
@@ -102,15 +108,20 @@ public class Frog_wmg : MonoBehaviour
         anim.SetBool("isGrounded", groundChecker.IsGrounded);
     }
 
+    /* 점프 힘 계산하는 함수 */
     private Vector2 CalcForce()
     {
-        float distance = (startPoint - endPoint).magnitude;
+        var vector = endPoint - startPoint;
+        var distance = vector.magnitude;
+        var direction = vector.normalized;
+        
         launchPower = Mathf.Min(distance, maxPower);
-        Vector2 force = (startPoint - endPoint).normalized * launchPower;
+        Vector2 force = direction * launchPower;
         
         return force;
     }
 
+    /* 착지 시 호출되는 함수 */
     private void HandleLanding()
     {
         rb.linearVelocity = Vector2.zero; // 착지 시 속도 초기화
@@ -124,8 +135,9 @@ public class Frog_wmg : MonoBehaviour
             UpdateSavedPosition(transform.position);
             Camera.main.GetComponent<CameraFollower>().MoveCameraToY(frogY);
         }
+        state = State.Idle;
     }
-
+    
     void CreateDots()
     {
         for (int i = 0; i < dotCount; i++)
@@ -136,6 +148,7 @@ public class Frog_wmg : MonoBehaviour
         }
     }
 
+    /* 궤적 그리는 함수 */
     void ShowTrajectory(Vector2 force)
     {
         Vector2 pos = transform.position;
@@ -151,6 +164,7 @@ public class Frog_wmg : MonoBehaviour
         }
     }
 
+    /* 궤적 지우는 함수 */
     void HideDots()
     {
         foreach (GameObject dot in dots)
