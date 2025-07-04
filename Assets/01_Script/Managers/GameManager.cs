@@ -3,11 +3,11 @@ using System;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance { get; private set; }
+    public static GameManager I { get; private set; }
 
     void Awake()
     {
-        instance = this;                             // 단일 씬이라 중복 걱정 없음
+        I = this;                             // 단일 씬이라 중복 걱정 없음
         _highScore = PlayerPrefs.GetInt(Key, 0);
         SoftReset();                          // 첫 로딩도 초기화
     }
