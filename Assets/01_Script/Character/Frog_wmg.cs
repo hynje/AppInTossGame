@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -29,6 +30,11 @@ public class Frog_wmg : MonoBehaviour
 
     private Vector3 savedPosition;
 
+    public Vector2 checkerPosition;
+    public float checkerRadius;
+
+    public bool isDeath = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -52,7 +58,7 @@ public class Frog_wmg : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && groundChecker.IsGrounded && !isDeath)
         {
             startPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             isDragging = true;
@@ -102,6 +108,7 @@ public class Frog_wmg : MonoBehaviour
         anim.SetBool("isGrounded", groundChecker.IsGrounded);
     }
 
+
     private Vector2 CalcForce()
     {
         float distance = (startPoint - endPoint).magnitude;
@@ -134,6 +141,23 @@ public class Frog_wmg : MonoBehaviour
             dot.SetActive(false);
             dots.Add(dot);
         }
+    }
+
+    public void FrogDeath()
+    {
+        isDeath = true;
+        StartCoroutine(FrogDeathAnim());
+    }
+
+    private IEnumerator FrogDeathAnim()
+    {
+        // 사망 상태로 변경, 애니메이션 출력, 위로 보냈다 다시 떨구기.
+        anim.SetBool("isDeath", isDeath);
+        rb.AddForceY(10f, ForceMode2D.Impulse);
+
+        yield return new WaitForSeconds(2f);
+
+        GameManager.instance.TriggerGameOver();
     }
 
     void ShowTrajectory(Vector2 force)
