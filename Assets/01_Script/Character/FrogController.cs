@@ -82,7 +82,7 @@ public class FrogController : MonoBehaviour
 
     private void Update()
     {
-        GroundCheck();
+        //GroundCheck();
         yVelocity = rb.linearVelocity.y;
         
         switch (state)
@@ -163,8 +163,8 @@ public class FrogController : MonoBehaviour
                 break;
             case State.Jumping:
                 anim.SetTrigger(Land);
-                rb.linearVelocity = Vector2.zero;
                 rb.sharedMaterial = nonBounceMaterial;
+                 rb.linearVelocity = Vector2.zero;
                 HandleLanding();
                 break;
             case State.None:
@@ -244,16 +244,39 @@ public class FrogController : MonoBehaviour
         
         return jumpForce;
     }
-
-    private void GroundCheck()
+    
+    private void OnCollisionEnter2D(Collision2D other)
     {
-        Vector2 boxCastOrigin = (Vector2)playerCollider.bounds.center + Vector2.down * (playerCollider.bounds.extents.y + boxCastMaxDistance / 2f);
-        int layerMask = groundLayer; // groundLayer만 검사
-        
-        RaycastHit2D hit = Physics2D.BoxCast(boxCastOrigin, boxCastSize, 0f, Vector2.down, boxCastMaxDistance, layerMask);
-        
-        // 충돌한 콜라이더가 있다면 true
-        isGrounded = hit.collider != null;
+        // 땅 레이어와 충돌했는지 확인
+        if (((1 << other.gameObject.layer) & groundLayer) != 0)
+        {
+            // 충돌한 오브젝트의 노멀 벡터를 사용하여 아래쪽으로 충돌했는지 확인 (선택 사항이지만 안정성 높임)
+            // 이는 옆으로 벽에 부딪혔을 때 착지로 판정하는 것을 방지합니다.
+            foreach (ContactPoint2D contact in other.contacts)
+            {
+                // 충돌 지점의 노멀 벡터가 위쪽 방향 (+y)을 가리키는지 확인
+                // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
+                if (contact.normal.y > 0.7f) // 0.7f는 임계값, 필요에 따라 조절
+                {
+                    isGrounded = true;
+                    // 점프 중이었다면 착지 로직 실행
+                    if (state == State.Jumping)
+                    {
+                        SetState(State.Idle); // Idle 상태로 전환하여 착지 로직 트리거
+                    }
+                    return; // 이미 착지했으므로 더 이상 검사할 필요 없음
+                }
+            }
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        // 땅 레이어에서 떨어졌을 때
+        if (((1 << other.gameObject.layer) & groundLayer) != 0)
+        {
+            isGrounded = false;
+        }
     }
     
     private void HandleLanding()
@@ -334,30 +357,5 @@ public class FrogController : MonoBehaviour
         foreach (GameObject dot in dots)
             dot.SetActive(false);
     }
-    
-    #region Debug
-    // todo : 이 부분은 나중에 삭제
-    private void OnDrawGizmos()
-    {
-        // 플레이어 콜라이더가 없으면 그리지 않음
-        if (playerCollider == null) return;
-
-        // 현재 상태에 따라 BoxCast의 높이 설정
-        float gizmoBoxHeight = boxCastSize.y;
-        Vector2 gizmoBoxCastSize = new Vector2(boxCastSize.x, gizmoBoxHeight);
-
-        // BoxCast의 시작점 계산
-        Vector2 gizmoBoxCastOrigin = (Vector2)playerCollider.bounds.center + Vector2.down * (playerCollider.bounds.extents.y + gizmoBoxHeight / 2f);
-        
-        Gizmos.color = Color.blue;
-        // BoxCast의 시작 사각형 그리기
-        Gizmos.DrawWireCube(gizmoBoxCastOrigin, gizmoBoxCastSize);
-        // BoxCast의 끝 사각형 그리기 (최대 거리만큼 아래로 이동)
-        Vector2 gizmoBoxCastEnd = gizmoBoxCastOrigin + Vector2.down * boxCastMaxDistance;
-        Gizmos.DrawWireCube(gizmoBoxCastEnd, gizmoBoxCastSize);
-        // 시작점과 끝점을 연결하는 선 그리기
-        Gizmos.DrawLine(gizmoBoxCastOrigin, gizmoBoxCastEnd);
-    }
-    #endregion
     
 }
