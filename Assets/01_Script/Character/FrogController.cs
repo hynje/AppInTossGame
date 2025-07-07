@@ -10,13 +10,14 @@ public class FrogController : MonoBehaviour
     private static readonly int PressAmount = Animator.StringToHash("pressAmount");
     private static readonly int IsDead = Animator.StringToHash("isDead");
 
-    private enum State{ Idle, Pressed, Jumping, None }
+    private enum State{ Idle, Pressed, Jumping, Landing, Death, None }
     private State state;
     private State previousState;
 
     [Header("Physics")] 
     [SerializeField] private PhysicsMaterial2D bounceMaterial;
     [SerializeField] private PhysicsMaterial2D nonBounceMaterial;
+    [SerializeField] private float dragMultiplier = 0.5f; // 드래그 힘 계수 
     [SerializeField] private float minPower = 2.5f;
     [SerializeField] private float maxPower = 15f;
     [SerializeField] private float minYDirection = 0.3f;
@@ -51,6 +52,10 @@ public class FrogController : MonoBehaviour
     private float pressAmount;
     private Vector3 savedPosition;
 
+    [Header("VFX")]
+    [SerializeField] private ParticleSystem jumpVFX;
+    [SerializeField] private ParticleSystem landVFX;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -69,7 +74,9 @@ public class FrogController : MonoBehaviour
         
         // Idle 상태로 시작 
         SetState(State.Idle);
-        
+
+        savedPosition = transform.position; // 초기 위치 저장
+
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
         {
@@ -143,7 +150,12 @@ public class FrogController : MonoBehaviour
                 HideDots(); // 궤적 점들 숨기기
                 isPressed = false; // 드래그 종료
                 rb.sharedMaterial = bounceMaterial;
+                jumpVFX.transform.position = new Vector3(transform.position.x, transform.position.y + 0.25f, transform.position.z);
+                jumpVFX?.Play(); // 점프 VFX 재생
                 anim.SetTrigger(Jump);
+                break;
+            case State.Landing:
+                landVFX?.Play(); // 착지 VFX 재생
                 break;
             case State.None:
                 break;
@@ -165,8 +177,12 @@ public class FrogController : MonoBehaviour
                 anim.SetTrigger(Land);
                 rb.sharedMaterial = nonBounceMaterial;
                  rb.linearVelocity = Vector2.zero;
+                break;
+
+            case State.Landing:
                 HandleLanding();
                 break;
+
             case State.None:
                 break;
         }
@@ -181,7 +197,7 @@ public class FrogController : MonoBehaviour
             SetState(State.Pressed); // Pressed 상태로 전환
         }
     }
-    
+
     private void UpdatePressedState()
     {
         // Pressed 상태: 마우스 드래그 중
@@ -220,17 +236,27 @@ public class FrogController : MonoBehaviour
     {
         if (yVelocity < 0f && isGrounded)
         {
-            SetState(State.Idle);
+            SetState(State.Landing);
         }
     }
-    
+
+    private void UpdateLandingState()
+    {
+        // : 착지 상태는 Update에서 별도로 처리하지 않음
+    }
+
+    public void CheckLandingAnimation()
+    {
+        SetState(State.Idle); // 착지 후 Idle 상태로 전환
+    }
     private Vector2 CalcJumpForce()
     {
         var dragVector = startPoint - endPoint; // 마우스 시작점과 끝점의 차이 벡터
         var dragMagnitude = dragVector.magnitude; // 드래그 벡터의 크기 (마우스 이동 거리)
         var direction = dragVector.normalized; // 드래그 벡터의 방향 (정규화)
-        
+
         // dragMagnitude에 상한, 하한 적용
+        dragMagnitude *= dragMultiplier;
         dragMagnitude = Mathf.Clamp(dragMagnitude, minPower, maxPower);
         
         // 아래로 점프 방지 
@@ -262,7 +288,7 @@ public class FrogController : MonoBehaviour
                     // 점프 중이었다면 착지 로직 실행
                     if (state == State.Jumping)
                     {
-                        SetState(State.Idle); // Idle 상태로 전환하여 착지 로직 트리거
+                        SetState(State.Landing); 
                     }
                     return; // 이미 착지했으므로 더 이상 검사할 필요 없음
                 }
