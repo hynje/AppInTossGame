@@ -16,7 +16,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioClip[] clips;             // Resources 폴더의 모든 클립
 
     /* ──────────── 내부 상태 ──────────── */
-    static AudioManager I;
+    public static AudioManager I { get; private set; }
     readonly Dictionary<string, AudioClip> clipMap = new();
     readonly Queue<AudioSource>            pool    = new();
 
@@ -142,14 +142,14 @@ public class AudioManager : MonoBehaviour
         bgmSource.mute = muteBgm;
         PlayerPrefs.SetInt(KEY_MUTE_BGM, muteBgm ? 1 : 0);
         PlayerPrefs.Save();
-        if (muteBgm) bgmSource.Stop();
+        //if (muteBgm) bgmSource.Stop();
     }
 
     public void ToggleSfxMute(bool onOff)
     {
         muteSfx = onOff;
-        PlayerPrefs.SetInt(KEY_MUTE_SFX, muteSfx ? 1 : 0);
-        PlayerPrefs.Save();
+        //PlayerPrefs.SetInt(KEY_MUTE_SFX, muteSfx ? 1 : 0);
+        //PlayerPrefs.Save();
     }
 
     void LoadPrefs()

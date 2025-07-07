@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
@@ -15,18 +16,11 @@ public class UIManager : MonoBehaviour
     [Header("버튼")]
     private Button _settingButton;
     private Button _exitButton;
-
-    private Button _debugGameOverButton;
-    private Button _debugAddScoreButton;
-    private int    _debugScore = 0;
-
-    [Header("사운드 플래그")]
-    private bool _isSoundOn = true;
     #endregion
 
 
 
-
+    private EventTrigger trigger;
 
     #region MONOBEHAVIOUR
     private void Awake()
@@ -49,14 +43,13 @@ public class UIManager : MonoBehaviour
 
         _exitButton = transform.GetChild(6).GetComponent<Button>();
         _exitButton.onClick.AddListener(OnExitButtonClick);
+    }
 
-
-
-        _debugGameOverButton = transform.GetChild(7).GetComponent<Button>();
-        _debugGameOverButton.onClick.AddListener(GameOver);
-
-        _debugAddScoreButton = transform.GetChild(8).GetComponent<Button>();
-        _debugAddScoreButton.onClick.AddListener(DebugSetScore);
+    private void Start()
+    {
+        // 게임매니저 연결
+        GameManager.I.OnScoreChanged += SetScore;
+        GameManager.I.OnGameOver     += GameOver;
     }
     #endregion
 
@@ -67,14 +60,14 @@ public class UIManager : MonoBehaviour
     #region FUNCTIONS
     public void OnSettingButtonClick()
     {
-        Debug.Log("세팅버튼 클릭");
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
     }
 
     public void OnExitButtonClick()
     {
-        Debug.Log("나가기 버튼 클릭");
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _exitPanel.gameObject.SetActive(!_exitPanel.gameObject.activeSelf);
     }
@@ -84,33 +77,21 @@ public class UIManager : MonoBehaviour
         _title.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
-
-        _debugScore = 0;
     }
 
+    // GameManager에 연결됨
     public void GameOver()
     {
         _inGame.gameObject.SetActive(false);
 
         _gameOver.gameObject.SetActive(true);
-        _gameOver.SetScore(_debugScore);
+        _gameOver.SetScore(GameManager.I.CurrentScore);
     }
 
+    // GameManager에 연결됨
     public void SetScore(int score)
     {
         _inGame.SetScore(score);
-    }
-
-    private void DebugSetScore()
-    {
-        ++_debugScore;
-
-        SetScore(_debugScore);
-    }
-
-    public void SoundState(bool value)
-    {
-        _isSoundOn = value;
     }
     #endregion
 }

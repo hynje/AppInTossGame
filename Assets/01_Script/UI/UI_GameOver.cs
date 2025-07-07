@@ -22,10 +22,10 @@ public class UI_GameOver : MonoBehaviour
     #region MONOBEHAVIOUR
     private void Awake()
     {
-        _scoreText     = transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>();
+        _scoreText     = transform.GetChild(1).GetChild(1).GetComponent<TextMeshProUGUI>();
 
-        _restartButton = transform.GetChild(0).GetChild(2).GetComponent<Button>();
-        _restartButton.onClick.AddListener(GameRestart);
+        _restartButton = transform.GetChild(1).GetChild(2).GetComponent<Button>();
+        _restartButton.onClick.AddListener(OnGameRestartButton);
     }
     #endregion
 
@@ -44,8 +44,12 @@ public class UI_GameOver : MonoBehaviour
         _scoreText.text = score.ToString();
     }
 
-    public void GameRestart()
+    public void OnGameRestartButton()
     {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
+        GameManager.I.Restart();
+
         _manager.GameStart();
     }
     #endregion
