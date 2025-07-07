@@ -140,9 +140,9 @@ public class AudioManager : MonoBehaviour
     {
         muteBgm = onOff;
         bgmSource.mute = muteBgm;
-        //PlayerPrefs.SetInt(KEY_MUTE_BGM, muteBgm ? 1 : 0);
-        //PlayerPrefs.Save();
-        if (muteBgm) bgmSource.Stop();
+        PlayerPrefs.SetInt(KEY_MUTE_BGM, muteBgm ? 1 : 0);
+        PlayerPrefs.Save();
+        //if (muteBgm) bgmSource.Stop();
     }
 
     public void ToggleSfxMute(bool onOff)

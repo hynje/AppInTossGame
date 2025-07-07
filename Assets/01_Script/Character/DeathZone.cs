@@ -6,9 +6,9 @@ public class DeathZone : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            if(!collision.GetComponent<Frog_wmg>().isDeath)
+            if (!collision.GetComponent<Frog_wmg1>().isDead)
             {
-                collision.GetComponent<Frog_wmg>().FrogDeath();
+                collision.GetComponent<Frog_wmg1>().DeathTrigger();
             }
         }
     }

@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
         I = this;                             // 단일 씬이라 중복 걱정 없음
         _highScore = PlayerPrefs.GetInt(Key, 0);
         SoftReset();                          // 첫 로딩도 초기화
+        AudioManager.PlayBgm(AudioBase.BGM.Main);
     }
 
     /* ---------- 상태 ---------- */
@@ -57,7 +58,8 @@ public class GameManager : MonoBehaviour
         CurrentScore   = 0;
         IsGameOver     = false;
         OnScoreChanged?.Invoke(0);
-
+        
+        AudioManager.PlayBgm(AudioBase.BGM.Main);
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
     }
