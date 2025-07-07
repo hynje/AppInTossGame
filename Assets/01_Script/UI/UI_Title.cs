@@ -18,7 +18,7 @@ public class UI_Title : MonoBehaviour
     #region MONOBEHAVIOUR
     private void Awake()
     {
-        _startButton = transform.GetChild(1).GetComponent<Button>();
+        _startButton = transform.GetChild(2).GetComponent<Button>();
         _startButton.onClick.AddListener(OnStartButtonClick);
     }
     #endregion
@@ -35,6 +35,8 @@ public class UI_Title : MonoBehaviour
 
     private void OnStartButtonClick()
     {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
         _manager.GameStart();
     }
     #endregion

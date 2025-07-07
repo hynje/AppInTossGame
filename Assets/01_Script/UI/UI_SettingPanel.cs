@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,14 +9,14 @@ public class UI_SettingPanel : MonoBehaviour
     private UIManager _manager;
 
     [Header("토글 이미지")]
-    private Image _soundOnImage;
-    private Image _soundOffImage;
+    public List<Sprite> Images;
 
     [Header("버튼")]
     private Button _toggleButton;
     private Button _returnButton;
 
     [Header("토글 플래그")]
+    private Image _speakerIconImage;
     private Image _toggleButtonImage;
     private bool  _isOn = true;
     #endregion
@@ -27,14 +28,13 @@ public class UI_SettingPanel : MonoBehaviour
     #region MONOBEHAVIOUR
     private void Awake()
     {
-        _soundOnImage  = transform.GetChild(1).GetChild(1).GetComponent<Image>();
-        _soundOffImage = transform.GetChild(1).GetChild(2).GetComponent<Image>();
+        _speakerIconImage = transform.GetChild(0).GetChild(0).GetComponent<Image>();
 
-        _toggleButtonImage = transform.GetChild(1).GetChild(3).GetComponent<Image>();
-        _toggleButton = transform.GetChild(1).GetChild(3).GetComponent<Button>();
+        _toggleButtonImage = transform.GetChild(0).GetChild(1).GetComponent<Image>();
+        _toggleButton = transform.GetChild(0).GetChild(1).GetComponent<Button>();
         _toggleButton.onClick.AddListener(OnToggleButtonClick);
 
-        _returnButton = transform.GetChild(1).GetChild(4).GetComponent<Button>();
+        _returnButton = transform.GetChild(0).GetChild(2).GetComponent<Button>();
         _returnButton.onClick.AddListener(OnReturnButtonClick);
     }
     #endregion
@@ -52,13 +52,18 @@ public class UI_SettingPanel : MonoBehaviour
     {
         _isOn = !_isOn;
 
-        _toggleButtonImage.sprite = _isOn == true ? _soundOnImage.sprite : _soundOffImage.sprite;
+        AudioManager.I.ToggleBgmMute(!_isOn);
+        AudioManager.I.ToggleSfxMute(!_isOn);
 
-        // AudioManager.I.ToggleBgmMute(_isOn);
-        // AudioManager.I.ToggleSfxMute(_isOn);
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
+        _speakerIconImage.sprite  = _isOn == true ? Images[0] : Images[1];
+        _toggleButtonImage.sprite = _isOn == true ? Images[2] : Images[3];
     }
     public void OnReturnButtonClick()
     {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
         gameObject.SetActive(false);
     }
     #endregion

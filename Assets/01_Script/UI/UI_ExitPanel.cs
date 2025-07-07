@@ -31,10 +31,13 @@ public class UI_ExitPanel : MonoBehaviour
     #region FUNCTIONS
     public void OnExitButtonClick()
     {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
     }
 
     public void OnReturnButtonClick()
     {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
         gameObject.SetActive(false);
     }
     #endregion
