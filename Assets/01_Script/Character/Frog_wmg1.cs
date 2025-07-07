@@ -50,6 +50,10 @@ public class Frog_wmg1 : MonoBehaviour
     [SerializeField] private float deathForce = 5f; // 죽음 시 적용되는 힘
     public bool isDead =false; // 죽음 상태 여부
 
+    [Header("VFX")]
+    [SerializeField] private ParticleSystem vfx_jump;
+    [SerializeField] private ParticleSystem vfx_land;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -142,6 +146,8 @@ public class Frog_wmg1 : MonoBehaviour
                         rb.sharedMaterial = bounce;
                         groundCheckDisabledTimer = GroundCheckDisableDuration;
                         state = State.Jumping;
+                        vfx_jump.transform.position = transform.position + Vector3.up * 0.3f; // VFX 위치 조정
+                        vfx_jump.Play(); // 점프 VFX 재생
                     }
                     else
                     {
@@ -254,6 +260,12 @@ public class Frog_wmg1 : MonoBehaviour
         rb.linearVelocity = Vector2.zero; // 착지 시 속도 초기화
         float frogY = transform.position.y;
         float savedY = savedPosition.y;
+
+        if (!vfx_land.isPlaying)
+        {
+            vfx_land.Play();
+        }
+
 
         if (rb.linearVelocityY <= 0f && frogY > savedY + 1f)
         {
