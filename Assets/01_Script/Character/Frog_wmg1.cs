@@ -1,9 +1,10 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Frog_wmg1 : MonoBehaviour
 {
-    private enum State { Idle, Pressed, Jumping, None }
+    private enum State { Idle, Pressed, Jumping, Dead, None }
     private State state;
 
     private Rigidbody2D rb;
@@ -45,6 +46,9 @@ public class Frog_wmg1 : MonoBehaviour
     private float groundCheckDisabledTimer = 0f;
     private float GroundCheckDisableDuration = 0.1f;
     [SerializeField] private float dragSensitivity = 1f;
+
+    [SerializeField] private float deathForce = 5f; // 죽음 시 적용되는 힘
+    public bool isDead =false; // 죽음 상태 여부
 
     void Start()
     {
@@ -167,6 +171,11 @@ public class Frog_wmg1 : MonoBehaviour
                     rb.sharedMaterial = nonBounce; // 착지 시 튕기지 않는 재질 적용
                     HandleLanding(); // 착지 처리 함수 호출 (점수, 카메라 등)
                 }
+                break;
+
+            case State.Dead:
+                // Dead 상태: 죽음 처리 (예: 게임 오버, 리스폰 등)
+                // 현재는 특별한 처리가 없지만, 필요시 추가할 수 있습니다.
                 break;
 
             case State.None:
@@ -309,5 +318,26 @@ public class Frog_wmg1 : MonoBehaviour
     {
         rb.linearVelocity = Vector2.zero;
         transform.position = savedPosition;
+    }
+
+    public void DeathTrigger()
+    {
+        if (state == State.Dead) return; // 이미 죽은 상태면 무시
+        state = State.Dead;
+
+        StartCoroutine(DeathFrog()); // 죽음 코루틴 시작
+
+    }
+
+    private IEnumerator DeathFrog()
+    {
+        rb.sharedMaterial = nonBounce; // 죽음 시 튕기지 않는 재질 적용
+        rb.AddForceY(deathForce, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
+        anim.SetTrigger("deathTrigger"); // 죽음 애니메이션 트리거
+
+        yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
+
+        GameManager.I.TriggerGameOver(); // 게임 오버 트리거
+
     }
 }

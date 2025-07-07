@@ -1526,6 +1526,8 @@ MonoBehaviour:
   maxDragDistance: 2
   maxJumpAngle: 75
   dragSensitivity: 5
+  deathForce: 15
+  isDead: 0
 --- !u!1 &2023094941
 GameObject:
   m_ObjectHideFlags: 0
