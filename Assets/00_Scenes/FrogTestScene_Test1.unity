@@ -1515,9 +1515,9 @@ MonoBehaviour:
   dotSpacing: 0.1
   launchPower: 5
   maxPower: 14
-  boxCastSize: {x: 0.54, y: 0.04}
+  boxCastSize: {x: 0.54, y: 0.08}
   boxCastMaxDistance: 0.05
-  boxOffset: {x: 0, y: -0.5}
+  boxOffset: {x: 0, y: -0.55}
   groundLayer:
     serializedVersion: 2
     m_Bits: 1024
@@ -1813,7 +1813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1741555849}
   moveDuration: 0.5
-  offsetY: 0
+  offsetY: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

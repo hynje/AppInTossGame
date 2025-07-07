@@ -242,8 +242,7 @@ public class Frog_wmg1 : MonoBehaviour
     /* 착지 시 호출되는 함수 */
     private void HandleLanding()
     {
-        rb.linearVelocityX = 0f; // 착지 시 속도 초기화
-        rb.sharedMaterial = nonBounce;
+        rb.linearVelocity = Vector2.zero; // 착지 시 속도 초기화
         float frogY = transform.position.y;
         float savedY = savedPosition.y;
 
