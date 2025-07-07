@@ -152,6 +152,7 @@ public class FrogController : MonoBehaviour
                 rb.sharedMaterial = bounceMaterial;
                 jumpVFX.transform.position = new Vector3(transform.position.x, transform.position.y + 0.25f, transform.position.z);
                 jumpVFX?.Play(); // 점프 VFX 재생
+                AudioManager.PlaySfx(AudioBase.SFX.Player.Jump);
                 anim.SetTrigger(Jump);
                 break;
             case State.Landing:
@@ -195,6 +196,7 @@ public class FrogController : MonoBehaviour
         {
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
+            AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
         }
     }
 
@@ -273,6 +275,7 @@ public class FrogController : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D other)
     {
+        AudioManager.PlaySfx(AudioBase.SFX.Player.Collision);
         // 땅 레이어와 충돌했는지 확인
         if (((1 << other.gameObject.layer) & groundLayer) != 0)
         {
