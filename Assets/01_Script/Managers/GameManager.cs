@@ -16,13 +16,18 @@ public class GameManager : MonoBehaviour
     /* ---------- 상태 ---------- */
     public  int  CurrentScore { get; private set; }
     public  int  HighScore    => _highScore;
-    public  bool IsGameOver   { get; private set; }
+    public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
     public event Action<int> OnHighScoreChanged;
     public event Action      OnGameOver;
 
     public event Action OnRestart;
+
+    private void Start()
+    {
+        IsGameOver = true;
+    }
 
     /* ---------- 퍼블릭 API ---------- */
     public void AddScore(int add = 1)
