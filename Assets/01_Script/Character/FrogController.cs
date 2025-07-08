@@ -196,7 +196,7 @@ public class FrogController : MonoBehaviour
                 break;
 
             case State.Landing:
-                HandleLanding();
+                // HandleLanding();
                 break;
 
             case State.None:
@@ -264,8 +264,17 @@ public class FrogController : MonoBehaviour
 
     public void CheckLandingAnimation()
     {
+        // 착지 애니메이션이 끝났을때 바닥이 있으면 점수 증가 카메라 이동
+        if (state != State.Landing) return; // 현재 상태가 Landing이 아닐 경우 무시
+
+        if (!isGrounded) return; // 바닥에 닿지 않았으면 무시
+
+        HandleLanding(); // 착지 처리
+
         SetState(State.Idle); // 착지 후 Idle 상태로 전환
+       
     }
+
     private Vector2 CalcJumpForce()
     {
         var dragVector = startPoint - endPoint; // 마우스 시작점과 끝점의 차이 벡터
