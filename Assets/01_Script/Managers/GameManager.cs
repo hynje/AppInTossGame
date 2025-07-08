@@ -56,11 +56,14 @@ public class GameManager : MonoBehaviour
 
     void SoftReset()
     {
+        FindObjectOfType<RisingWater>()?.SoftReset();
         Time.timeScale = 1f;
         CurrentScore   = 0;
         IsGameOver     = false;
         OnScoreChanged?.Invoke(0);
         OnRestart?.Invoke();
+        
+
         
         //AudioManager.PlayBgm(AudioBase.BGM.Main);
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
