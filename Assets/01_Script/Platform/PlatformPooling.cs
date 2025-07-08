@@ -81,6 +81,8 @@ public class PlatformPooling : MonoBehaviour
     /// </summary>
     public void InitializePlatform()
     {
+        _pool.Clear();
+
         var startPlatform = _pool.Get();
         startPlatform.Length = 6f;
         startPlatform.Position = new Vector2(0, -5f);
