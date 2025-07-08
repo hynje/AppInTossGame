@@ -11,11 +11,12 @@ public class CameraFollower : MonoBehaviour
 
     void Start()
     {
-        currentTargetY = transform.position.y;
+        currentTargetY = -5f;
     }
 
     public void MoveCameraToY(float newY)
     {
+
         if (newY > currentTargetY)
         {
             currentTargetY = newY;
