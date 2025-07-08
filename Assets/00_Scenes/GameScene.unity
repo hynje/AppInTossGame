@@ -643,11 +643,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 730778567234131262, guid: 7b5e5ffb7a4faa8409cd21e6f49a3a38, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.68226
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 730778567234131262, guid: 7b5e5ffb7a4faa8409cd21e6f49a3a38, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.89166
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 730778567234131262, guid: 7b5e5ffb7a4faa8409cd21e6f49a3a38, type: 3}
       propertyPath: m_LocalPosition.z
@@ -681,6 +681,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6833775594787892217, guid: 7b5e5ffb7a4faa8409cd21e6f49a3a38, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1985949417, guid: 5b4ffd356ab642647a7940880c0ddb5b, type: 3}
     - target: {fileID: 8521006278591123657, guid: 7b5e5ffb7a4faa8409cd21e6f49a3a38, type: 3}
       propertyPath: m_Name
       value: VFX_SpriteJump
