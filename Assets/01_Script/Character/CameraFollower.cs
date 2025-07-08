@@ -5,13 +5,22 @@ public class CameraFollower : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [SerializeField] private float moveDuration = 0.5f;
-    private float currentTargetY;
-    private Tween cameraTween;
     [SerializeField] private float offsetY;
+    [SerializeField] private Vector3 startPosition = new Vector3(0, 0, -10);
+    
+    private Tween cameraTween;
+    private float currentTargetY;
+    private const float TargetOrigin = -5f;
 
     void Start()
     {
-        currentTargetY = -5f;
+        ResetCamera();
+    }
+
+    public void ResetCamera()
+    {
+        transform.position = startPosition;
+        currentTargetY = TargetOrigin;
     }
 
     public void MoveCameraToY(float newY)

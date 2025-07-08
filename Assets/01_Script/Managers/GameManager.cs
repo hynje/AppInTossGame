@@ -71,4 +71,15 @@ public class GameManager : MonoBehaviour
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
     }
+
+
+
+
+
+
+    // Debug
+    public void DeleteHighScore()
+    {
+        PlayerPrefs.DeleteKey(Key);
+    }
 }
