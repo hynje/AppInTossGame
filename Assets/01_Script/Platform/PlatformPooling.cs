@@ -12,11 +12,14 @@ public class PlatformPooling : MonoBehaviour
     private const int maxCount = 10;
     private const int initCount = 5;
 
-    public int Score = 2; // 임시 점수 변수, 추후 사용
-
+    private const float maxPlatformLenght = 4f;
+    private const float minPlatformLenght = 0.2f;
+    private const float inverseValue = 20f;
     private const float startPoint = -5f;
     private const float edgeLenght = 3f;
     private const float interval = 4f;
+
+    private float nextPlatformLenght = maxPlatformLenght;
 
     private void Awake()
     {
@@ -33,12 +36,14 @@ public class PlatformPooling : MonoBehaviour
     private void Start()
     {
         GameManager.I.OnRestart += InitializePlatform;
+        GameManager.I.OnScoreChanged += ChangeScore;
         InitializePlatform();
     }
 
     private void OnDisable()
     {
         GameManager.I.OnRestart -= InitializePlatform;
+        GameManager.I.OnScoreChanged -= ChangeScore;
     }
 
     // 플랫폼 프리팹 등록
@@ -71,6 +76,9 @@ public class PlatformPooling : MonoBehaviour
         Destroy(platform.gameObject);
     }
 
+    /// <summary>
+    /// 게임을 시작할 때 초기 플랫폼 세팅을 하는 함수
+    /// </summary>
     public void InitializePlatform()
     {
         var startPlatform = _pool.Get();
@@ -85,8 +93,18 @@ public class PlatformPooling : MonoBehaviour
                 leftSign = -1f;
             }
             var nextPlatform = _pool.Get();
-            nextPlatform.Length = Score; // 추후 점수에 따라 길이를 조절한다.
+            nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
+            // 추후 점수에 따라 길이를 조절한다. 추가로 랜덤 추가 혹은 감소값을 붙인다.
             nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + i * interval);
         }
+    }
+
+    /// <summary>
+    /// 점수가 바뀌면 다음에 생성될 플랫폼의 길이를 정해주는 함수
+    /// </summary>
+    /// <param name="score"></param>
+    private void ChangeScore(int score)
+    {
+        nextPlatformLenght = Mathf.Clamp(maxPlatformLenght - (score / inverseValue), minPlatformLenght, maxPlatformLenght);
     }
 }
