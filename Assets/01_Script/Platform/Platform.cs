@@ -62,11 +62,6 @@ public class Platform : MonoBehaviour
         _spline.SetPosition(3, _leftDown);
         _spline.SetPosition(1, _rightUp);
         _spline.SetPosition(2, _rightDown);
-
-        _shapeController.BakeCollider();
-
-        gameObject.SetActive(false);
-        gameObject.SetActive(true);
     }
 
     private void SetPosition(Vector2 pos)
