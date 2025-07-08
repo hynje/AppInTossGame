@@ -16,7 +16,7 @@ public class AudioBase
 {
     public static class BGM
     {
-        public const string Main = "Kevin MacLeod - Itty Bitty 8 Bit  NO COPYRIGHT 8-bit Music";
+        public const string Main = "Kevin MacLeod - Itty Bitty 8 Bit NO COPYRIGHT 8-bit Music";
     }
 
     public static class SFX
