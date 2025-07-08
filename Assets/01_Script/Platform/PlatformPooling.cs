@@ -12,6 +12,12 @@ public class PlatformPooling : MonoBehaviour
     private const int maxCount = 10;
     private const int initCount = 5;
 
+    public int Score = 2; // 임시 점수 변수, 추후 사용
+
+    private const float startPoint = -5f;
+    private const float edgeLenght = 3f;
+    private const float interval = 4f;
+
     private void Awake()
     {
         if (Instance != null)
@@ -21,7 +27,7 @@ public class PlatformPooling : MonoBehaviour
         Instance = this;
 
         _mainCamera = Camera.main;
-        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount ,maxSize : maxCount);
+        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount, maxSize: maxCount);
     }
 
     private void Start()
@@ -32,9 +38,14 @@ public class PlatformPooling : MonoBehaviour
 
         for (int i = 1; i < maxCount; i++)
         {
+            var leftSign = 1f;
+            if (i % 2 == 0)
+            {
+                leftSign = -1f;
+            }
             var nextPlatform = _pool.Get();
-            nextPlatform.Length = 2f;
-            nextPlatform.Position = new Vector2(Random.Range(-3f, 3f), -5f + i * 4f);
+            nextPlatform.Length = Score; // 추후 점수에 따라 길이를 조절한다.
+            nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + i * interval);
         }
     }
 
@@ -44,7 +55,7 @@ public class PlatformPooling : MonoBehaviour
     // 플랫폼 생성 함수
     private Platform MakePlatform()
     {
-        Platform platform = Instantiate(_platformPrefab).GetComponent<Platform>();
+        Platform platform = Instantiate(_platformPrefab, transform).GetComponent<Platform>();
         platform.SetManagerPool(_pool);
         return platform;
     }

@@ -6259,6 +6259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5b0a954acb77d14b870fbab169114e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Score: 2
   _platformPrefab: {fileID: 8287017208468397447, guid: ab05f348d2d10144e8e04c6109cecdc7, type: 3}
 --- !u!1 &1365405314
 GameObject:
