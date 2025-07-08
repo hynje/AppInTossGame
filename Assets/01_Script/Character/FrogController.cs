@@ -154,6 +154,7 @@ public class FrogController : MonoBehaviour
         {
             case State.Idle:
                 rb.sharedMaterial = nonBounceMaterial;
+                anim.ResetTrigger(Land);
                 isPressed = false;
                 break;
             case State.Pressed:
