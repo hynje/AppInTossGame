@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ public class FrogController : MonoBehaviour
     private static readonly int Jump = Animator.StringToHash("jump");
     private static readonly int Land = Animator.StringToHash("land");
     private static readonly int PressAmount = Animator.StringToHash("pressAmount");
-    private static readonly int IsDead = Animator.StringToHash("isDead");
+    private static readonly int DeathTrigger = Animator.StringToHash("deathTrigger");
 
     private enum State{ Idle, Pressed, Jumping, Landing, Death, None }
     private State state;
@@ -26,8 +27,6 @@ public class FrogController : MonoBehaviour
     private Vector2 force;
     
     [Header("Ground Check")]
-    [SerializeField] private Vector2 boxCastSize = new(0.5f, 0.1f); // BoxCast의 크기 (가로, 세로)
-    [SerializeField] private float boxCastMaxDistance = 0.1f; // BoxCast를 쏠 최대 거리
     [SerializeField] private LayerMask groundLayer; // 땅으로 인식할 레이어
     
     [Header("Trajectory")]
@@ -44,6 +43,15 @@ public class FrogController : MonoBehaviour
     
     private Camera mainCamera;
     private CameraFollower cameraFollower;
+    private const float SingleHeight = 1f;
+    private const float MultiHeight = 5f; 
+    
+    [Header("Position")]
+    [SerializeField] private Vector3 startPosition;
+    
+    [Header("VFX")]
+    [SerializeField] private ParticleSystem jumpVFX;
+    [SerializeField] private ParticleSystem landVFX;
     
     private bool isPressed;
     private bool isGrounded;
@@ -51,11 +59,7 @@ public class FrogController : MonoBehaviour
     private float yVelocity;
     private float pressAmount;
     private Vector3 savedPosition;
-
-    [Header("VFX")]
-    [SerializeField] private ParticleSystem jumpVFX;
-    [SerializeField] private ParticleSystem landVFX;
-
+    
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -68,14 +72,7 @@ public class FrogController : MonoBehaviour
     
     private void Start()
     {
-        isPressed = false;
-        isGrounded = true;
-        isDead = false;
-        
-        // Idle 상태로 시작 
-        SetState(State.Idle);
-
-        savedPosition = transform.position; // 초기 위치 저장
+        GameManager.I.OnRestart += InitFrog;
 
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
@@ -122,7 +119,22 @@ public class FrogController : MonoBehaviour
         
         anim.SetBool(IsPressed, isPressed);
         anim.SetFloat(VelocityY, yVelocity);
-        anim.SetBool(IsDead, isDead);
+        // anim.SetBool(IsDead, isDead);
+    }
+
+    private void InitFrog()
+    {
+        cameraFollower.ResetCamera();
+        transform.position = startPosition;
+        
+        isPressed = false;
+        isGrounded = true;
+        isDead = false;
+        
+        // Idle 상태로 시작 
+        SetState(State.Idle);
+        anim.Play("Frog_Idle");
+        savedPosition = transform.position; // 초기 위치 저장
     }
     
     private void SetState(State newState)
@@ -141,6 +153,7 @@ public class FrogController : MonoBehaviour
         switch (newState)
         {
             case State.Idle:
+                rb.sharedMaterial = nonBounceMaterial;
                 isPressed = false;
                 break;
             case State.Pressed:
@@ -157,6 +170,10 @@ public class FrogController : MonoBehaviour
                 break;
             case State.Landing:
                 landVFX?.Play(); // 착지 VFX 재생
+                break;
+            case State.Death:
+                isDead = true;
+                StartCoroutine(DeathFrog()); // 죽음 상태로 전환
                 break;
             case State.None:
                 break;
@@ -177,11 +194,11 @@ public class FrogController : MonoBehaviour
             case State.Jumping:
                 anim.SetTrigger(Land);
                 rb.sharedMaterial = nonBounceMaterial;
-                 rb.linearVelocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 break;
 
             case State.Landing:
-                HandleLanding();
+                // HandleLanding();
                 break;
 
             case State.None:
@@ -192,7 +209,7 @@ public class FrogController : MonoBehaviour
     private void UpdateIdleState()
     {
         // Idle 상태: 마우스 클릭을 기다림
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver)
         {
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
@@ -249,8 +266,16 @@ public class FrogController : MonoBehaviour
 
     public void CheckLandingAnimation()
     {
+        // 착지 애니메이션이 끝났을때 바닥이 있으면 점수 증가 카메라 이동
+        if (state != State.Landing) return; // 현재 상태가 Landing이 아닐 경우 무시
+
         SetState(State.Idle); // 착지 후 Idle 상태로 전환
+
+        if (!isGrounded) return; // 바닥에 닿지 않았으면 무시
+
+        HandleLanding(); // 착지 처리
     }
+
     private Vector2 CalcJumpForce()
     {
         var dragVector = startPoint - endPoint; // 마우스 시작점과 끝점의 차이 벡터
@@ -313,11 +338,21 @@ public class FrogController : MonoBehaviour
         float frogY = transform.position.y;
         float savedY = savedPosition.y;
 
-        if (frogY > savedY + 1f)
+        if (frogY > savedY + SingleHeight)
         {
-            GameManager.I.AddScore();    // 한 칸 성공 
-            UpdateSavedPosition(transform.position);
-            cameraFollower.MoveCameraToY(frogY);
+            if (frogY - savedY > MultiHeight)
+            {
+                // 2칸 이상 올라갔을 때
+                GameManager.I.AddScore(3);
+                UpdateSavedPosition(transform.position);
+                cameraFollower.MoveCameraToY(frogY);
+            }
+            else
+            {
+                GameManager.I.AddScore();    // 한 칸 성공 
+                UpdateSavedPosition(transform.position);
+                cameraFollower.MoveCameraToY(frogY);
+            }
         }
     }
     
@@ -352,32 +387,61 @@ public class FrogController : MonoBehaviour
     private void ShowTrajectory(Vector2 f)
     {
         Vector2 pos = transform.position; // 현재 플레이어 위치
+
         // Rigidbody2D의 drag를 고려한 궤적 예측 (수치 적분)
-        Vector2 currentVelocity = f / rb.mass; 
-        Vector2 gravity = Physics2D.gravity; 
-        float drag = rb.linearDamping; // Rigidbody의 drag 값 사용
-        float mass = rb.mass; 
-        float timeStep = dotSpacing; 
+        Vector2 currentVelocity = f / rb.mass;
+        Vector2 gravity = Physics2D.gravity;
+        float drag = rb.linearDamping;
+        float mass = rb.mass;
+        float timeStep = dotSpacing;
 
         for (int i = 0; i < dotCount; i++)
         {
             // 현재 위치를 점에 할당
             dots[i].transform.position = pos;
-            dots[i].SetActive(true); 
+            dots[i].SetActive(true);
 
             // 다음 위치 계산을 위한 가속도 계산 (중력 + 항력)
-            Vector2 accelerationDueToDrag = -currentVelocity * drag / mass; 
+            Vector2 accelerationDueToDrag = -currentVelocity * drag / mass;
             Vector2 totalAcceleration = gravity + accelerationDueToDrag;
 
             // 속도 업데이트
-            currentVelocity += totalAcceleration * timeStep; 
+            currentVelocity += totalAcceleration * timeStep;
+
+            // 벽과의 충돌 감지
+            Vector2 bSize = playerCollider.size;
+            RaycastHit2D hit = Physics2D.BoxCast(pos, bSize, 0f, currentVelocity.normalized, currentVelocity.magnitude * timeStep, groundLayer);
+
+            if (hit.collider != null)
+            {
+                // 벽과 충돌 시 반사각을 계산하여 튕기는 힘을 적용
+                Vector2 reflection = Vector2.Reflect(currentVelocity.normalized, hit.normal);
+                currentVelocity = reflection * currentVelocity.magnitude;
+            }
+
             // 위치 업데이트
-            pos += currentVelocity * timeStep;   
-            
+            pos += currentVelocity * timeStep;
+
             // 점 크기 조절
             float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount);
             dots[i].transform.localScale = new Vector3(scale, scale, 1f);
         }
+    }
+
+    public void ChangeDeathState()
+    {
+        SetState(State.Death);
+    }
+
+    private IEnumerator DeathFrog()
+    {
+        rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
+        rb.AddForceY(13f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
+        anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
+
+        yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
+
+        GameManager.I.TriggerGameOver(); // 게임 오버 트리거
     }
 
     // 궤적 지우는 함수
@@ -386,5 +450,4 @@ public class FrogController : MonoBehaviour
         foreach (GameObject dot in dots)
             dot.SetActive(false);
     }
-    
 }

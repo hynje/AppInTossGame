@@ -16,13 +16,18 @@ public class GameManager : MonoBehaviour
     /* ---------- 상태 ---------- */
     public  int  CurrentScore { get; private set; }
     public  int  HighScore    => _highScore;
-    public  bool IsGameOver   { get; private set; }
+    public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
     public event Action<int> OnHighScoreChanged;
     public event Action      OnGameOver;
 
     public event Action OnRestart;
+
+    private void Start()
+    {
+        IsGameOver = true;
+    }
 
     /* ---------- 퍼블릭 API ---------- */
     public void AddScore(int add = 1)
@@ -68,5 +73,16 @@ public class GameManager : MonoBehaviour
         //AudioManager.PlayBgm(AudioBase.BGM.Main);
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
+    }
+
+
+
+
+
+
+    // Debug
+    public void DeleteHighScore()
+    {
+        PlayerPrefs.DeleteKey(Key);
     }
 }

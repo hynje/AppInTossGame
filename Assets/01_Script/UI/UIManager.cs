@@ -48,8 +48,9 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         // 게임매니저 연결
-        GameManager.I.OnScoreChanged += SetScore;
-        GameManager.I.OnGameOver     += GameOver;
+        GameManager.I.OnScoreChanged     += SetScore;
+        GameManager.I.OnHighScoreChanged += SetHighScore;
+        GameManager.I.OnGameOver         += GameOver;
     }
     #endregion
 
@@ -77,6 +78,8 @@ public class UIManager : MonoBehaviour
         _title.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
+
+        GameManager.I.Restart();
     }
 
     // GameManager에 연결됨
@@ -92,6 +95,12 @@ public class UIManager : MonoBehaviour
     public void SetScore(int score)
     {
         _inGame.SetScore(score);
+    }
+
+    // GameManager에 연결됨
+    public void SetHighScore(int score)
+    {
+        _inGame.SetHighScore(score);
     }
     #endregion
 }
