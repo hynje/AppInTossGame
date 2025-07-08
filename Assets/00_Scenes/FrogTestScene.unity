@@ -891,7 +891,7 @@ GameObject:
   - component: {fileID: 1276190706}
   - component: {fileID: 1276190708}
   - component: {fileID: 1276190707}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1159,7 +1159,7 @@ GameObject:
   - component: {fileID: 1343538209}
   - component: {fileID: 1343538211}
   - component: {fileID: 1343538210}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1725,6 +1725,10 @@ PrefabInstance:
       propertyPath: landVFX
       value: 
       objectReference: {fileID: 1193166803}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: dotSpacing
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: dragMultiplier
       value: 3

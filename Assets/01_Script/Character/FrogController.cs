@@ -328,11 +328,25 @@ public class FrogController : MonoBehaviour
         float frogY = transform.position.y;
         float savedY = savedPosition.y;
 
+       
+
         if (frogY > savedY + 1f)
         {
-            GameManager.I.AddScore();    // 한 칸 성공 
-            UpdateSavedPosition(transform.position);
-            cameraFollower.MoveCameraToY(frogY);
+            if (frogY - savedY > 5f)
+            {
+                // 2칸 이상 올라갔을 때
+                GameManager.I.AddScore(3);
+                UpdateSavedPosition(transform.position);
+                cameraFollower.MoveCameraToY(frogY);
+                Debug.Log("2칸 이상 올라갔습니다. 점수 3점 추가.");
+            }
+            else
+            {
+                GameManager.I.AddScore();    // 한 칸 성공 
+                UpdateSavedPosition(transform.position);
+                cameraFollower.MoveCameraToY(frogY);
+                Debug.Log("한 칸 성공. 점수 1점 추가.");
+            }
         }
     }
     
