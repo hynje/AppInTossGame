@@ -22,6 +22,8 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnHighScoreChanged;
     public event Action      OnGameOver;
 
+    public event Action OnRestart;
+
     /* ---------- 퍼블릭 API ---------- */
     public void AddScore(int add = 1)
     {
@@ -58,8 +60,9 @@ public class GameManager : MonoBehaviour
         CurrentScore   = 0;
         IsGameOver     = false;
         OnScoreChanged?.Invoke(0);
+        OnRestart?.Invoke();
         
-        AudioManager.PlayBgm(AudioBase.BGM.Main);
+        //AudioManager.PlayBgm(AudioBase.BGM.Main);
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
     }
