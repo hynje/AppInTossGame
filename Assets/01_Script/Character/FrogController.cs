@@ -46,6 +46,8 @@ public class FrogController : MonoBehaviour
     private Camera mainCamera;
     private CameraFollower cameraFollower;
     
+    [Header("Position")]
+    [SerializeField] private Vector3 startPosition;
     private bool isPressed;
     private bool isGrounded;
     private bool isDead;
@@ -69,14 +71,7 @@ public class FrogController : MonoBehaviour
     
     private void Start()
     {
-        isPressed = false;
-        isGrounded = true;
-        isDead = false;
-        
-        // Idle 상태로 시작 
-        SetState(State.Idle);
-
-        savedPosition = transform.position; // 초기 위치 저장
+        InitFrog();
 
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
@@ -125,6 +120,20 @@ public class FrogController : MonoBehaviour
         anim.SetFloat(VelocityY, yVelocity);
         // anim.SetBool(IsDead, isDead);
     }
+
+    private void InitFrog()
+    {
+        transform.position = startPosition;
+        
+        isPressed = false;
+        isGrounded = true;
+        isDead = false;
+        
+        // Idle 상태로 시작 
+        SetState(State.Idle);
+
+        savedPosition = transform.position; // 초기 위치 저장
+    }
     
     private void SetState(State newState)
     {
@@ -142,6 +151,7 @@ public class FrogController : MonoBehaviour
         switch (newState)
         {
             case State.Idle:
+                rb.sharedMaterial = nonBounceMaterial;
                 isPressed = false;
                 break;
             case State.Pressed:
@@ -197,7 +207,7 @@ public class FrogController : MonoBehaviour
     private void UpdateIdleState()
     {
         // Idle 상태: 마우스 클릭을 기다림
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver)
         {
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
