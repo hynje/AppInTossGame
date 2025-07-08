@@ -30,7 +30,7 @@ public class PlatformPooling : MonoBehaviour
         startPlatform.Length = 6f;
         startPlatform.Position = new Vector2(0, -5f);
 
-        for (int i = 0; i < maxCount; i++)
+        for (int i = 1; i < maxCount; i++)
         {
             var nextPlatform = _pool.Get();
             nextPlatform.Length = 2f;
