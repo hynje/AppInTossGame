@@ -49,10 +49,6 @@ public class FrogController : MonoBehaviour
     [Header("Position")]
     [SerializeField] private Vector3 startPosition;
     
-    [Header("VFX")]
-    [SerializeField] private ParticleSystem jumpVFX;
-    [SerializeField] private ParticleSystem landVFX;
-    
     private bool isPressed;
     private bool isGrounded;
     private bool isDead;
