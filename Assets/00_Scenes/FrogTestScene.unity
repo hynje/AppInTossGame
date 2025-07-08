@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2050876738850024972, guid: 41c9f940f44ded741bbd0df325962e73, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.4
       objectReference: {fileID: 0}
     - target: {fileID: 2050876738850024972, guid: 41c9f940f44ded741bbd0df325962e73, type: 3}
       propertyPath: m_LocalPosition.z
@@ -327,7 +327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &357057603
 Transform:
   m_ObjectHideFlags: 0
@@ -1543,6 +1543,7 @@ GameObject:
   - component: {fileID: 2080563500}
   - component: {fileID: 2080563503}
   - component: {fileID: 2080563504}
+  - component: {fileID: 2080563505}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1684,6 +1685,21 @@ MonoBehaviour:
   target: {fileID: 0}
   moveDuration: 0.5
   offsetY: 3.5
+--- !u!114 &2080563505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080563499}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b06b8df13d9fd2f49981e93e22e63d19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  referenceWidth: 720
+  referenceHeight: 1280
+  baseOrthoSize: 5
 --- !u!4 &2136722769 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3632335078511139560, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
