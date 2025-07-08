@@ -32,21 +32,13 @@ public class PlatformPooling : MonoBehaviour
 
     private void Start()
     {
-        var startPlatform = _pool.Get();
-        startPlatform.Length = 6f;
-        startPlatform.Position = new Vector2(0, -5f);
+        GameManager.I.OnRestart += InitializePlatform;
+        InitializePlatform();
+    }
 
-        for (int i = 1; i < maxCount; i++)
-        {
-            var leftSign = 1f;
-            if (i % 2 == 0)
-            {
-                leftSign = -1f;
-            }
-            var nextPlatform = _pool.Get();
-            nextPlatform.Length = Score; // 추후 점수에 따라 길이를 조절한다.
-            nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + i * interval);
-        }
+    private void OnDisable()
+    {
+        GameManager.I.OnRestart -= InitializePlatform;
     }
 
     // 플랫폼 프리팹 등록
@@ -77,5 +69,24 @@ public class PlatformPooling : MonoBehaviour
     private void DestroyPlatform(Platform platform)
     {
         Destroy(platform.gameObject);
+    }
+
+    public void InitializePlatform()
+    {
+        var startPlatform = _pool.Get();
+        startPlatform.Length = 6f;
+        startPlatform.Position = new Vector2(0, -5f);
+
+        for (int i = 1; i < maxCount; i++)
+        {
+            var leftSign = 1f;
+            if (i % 2 == 0)
+            {
+                leftSign = -1f;
+            }
+            var nextPlatform = _pool.Get();
+            nextPlatform.Length = Score; // 추후 점수에 따라 길이를 조절한다.
+            nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + i * interval);
+        }
     }
 }
