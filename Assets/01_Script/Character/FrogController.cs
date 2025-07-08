@@ -319,6 +319,10 @@ public class FrogController : MonoBehaviour
                     {
                         SetState(State.Landing); 
                     }
+                    else if (state == State.Idle)
+                    {
+                        HandleLanding();
+                    }
                     return; // 이미 착지했으므로 더 이상 검사할 필요 없음
                 }
             }
