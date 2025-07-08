@@ -71,7 +71,7 @@ public class FrogController : MonoBehaviour
     
     private void Start()
     {
-        InitFrog();
+        GameManager.I.OnRestart += InitFrog;
 
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
