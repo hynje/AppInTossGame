@@ -367,28 +367,41 @@ public class FrogController : MonoBehaviour
     private void ShowTrajectory(Vector2 f)
     {
         Vector2 pos = transform.position; // 현재 플레이어 위치
+
         // Rigidbody2D의 drag를 고려한 궤적 예측 (수치 적분)
-        Vector2 currentVelocity = f / rb.mass; 
-        Vector2 gravity = Physics2D.gravity; 
-        float drag = rb.linearDamping; // Rigidbody의 drag 값 사용
-        float mass = rb.mass; 
-        float timeStep = dotSpacing; 
+        Vector2 currentVelocity = f / rb.mass;
+        Vector2 gravity = Physics2D.gravity;
+        float drag = rb.linearDamping;
+        float mass = rb.mass;
+        float timeStep = dotSpacing;
 
         for (int i = 0; i < dotCount; i++)
         {
             // 현재 위치를 점에 할당
             dots[i].transform.position = pos;
-            dots[i].SetActive(true); 
+            dots[i].SetActive(true);
 
             // 다음 위치 계산을 위한 가속도 계산 (중력 + 항력)
-            Vector2 accelerationDueToDrag = -currentVelocity * drag / mass; 
+            Vector2 accelerationDueToDrag = -currentVelocity * drag / mass;
             Vector2 totalAcceleration = gravity + accelerationDueToDrag;
 
             // 속도 업데이트
-            currentVelocity += totalAcceleration * timeStep; 
+            currentVelocity += totalAcceleration * timeStep;
+
+            // 벽과의 충돌 감지
+            Vector2 bSize = playerCollider.size;
+            RaycastHit2D hit = Physics2D.BoxCast(pos, bSize, 0f, currentVelocity.normalized, currentVelocity.magnitude * timeStep, groundLayer);
+
+            if (hit.collider != null)
+            {
+                // 벽과 충돌 시 반사각을 계산하여 튕기는 힘을 적용
+                Vector2 reflection = Vector2.Reflect(currentVelocity.normalized, hit.normal);
+                currentVelocity = reflection * currentVelocity.magnitude;
+            }
+
             // 위치 업데이트
-            pos += currentVelocity * timeStep;   
-            
+            pos += currentVelocity * timeStep;
+
             // 점 크기 조절
             float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount);
             dots[i].transform.localScale = new Vector3(scale, scale, 1f);
