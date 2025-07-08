@@ -56,7 +56,7 @@ public class FrogController : MonoBehaviour
     private Vector3 savedPosition;
 
     [Header("VFX")]
-    [SerializeField] private ParticleSystem jumpVFX;
+    [SerializeField] private Animator jumpVFX;
     [SerializeField] private ParticleSystem landVFX;
 
     private void Awake()
@@ -161,8 +161,8 @@ public class FrogController : MonoBehaviour
                 HideDots(); // 궤적 점들 숨기기
                 isPressed = false; // 드래그 종료
                 rb.sharedMaterial = bounceMaterial;
-                jumpVFX.transform.position = new Vector3(transform.position.x, transform.position.y + 0.25f, transform.position.z);
-                jumpVFX?.Play(); // 점프 VFX 재생
+                jumpVFX.transform.position = transform.position;
+                jumpVFX.SetTrigger("jump");
                 AudioManager.PlaySfx(AudioBase.SFX.Player.Jump);
                 anim.SetTrigger(Jump);
                 break;
