@@ -77,6 +77,8 @@ public class UIManager : MonoBehaviour
         _title.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
+
+        GameManager.I.Restart();
     }
 
     // GameManager¿¡ ¿¬°áµÊ
