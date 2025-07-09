@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class FrogController : MonoBehaviour
@@ -28,6 +29,7 @@ public class FrogController : MonoBehaviour
     
     [Header("Ground Check")]
     [SerializeField] private LayerMask groundLayer; // 땅으로 인식할 레이어
+    [SerializeField] private float successTime = 0.5f;
     
     [Header("Trajectory")]
     [SerializeField] private GameObject dotPrefab;
@@ -45,7 +47,8 @@ public class FrogController : MonoBehaviour
     private Camera mainCamera;
     private CameraFollower cameraFollower;
     private const float SingleHeight = 1f;
-    private const float MultiHeight = 5f; 
+    private const float MultiHeight = 5f;
+    private float stayTime;
     
     [Header("Position")]
     [SerializeField] private Vector3 startPosition;
@@ -103,7 +106,9 @@ public class FrogController : MonoBehaviour
             case State.Jumping:
                 UpdateJumpingState();
                 break;
-
+            case State.Landing:
+                UpdateLandingState();
+                break;
             case State.None:
                 // None 상태는 특별한 경우 (예: 게임 오버)에 사용될 수 있습니다.
                 break;
@@ -259,19 +264,23 @@ public class FrogController : MonoBehaviour
 
     private void UpdateLandingState()
     {
-        // : 착지 상태는 Update에서 별도로 처리하지 않음
+        stayTime += Time.deltaTime;
+        if (isGrounded && stayTime > successTime)
+        {
+            HandleLanding();
+        }
     }
 
     public void CheckLandingAnimation()
     {
         // 착지 애니메이션이 끝났을때 바닥이 있으면 점수 증가 카메라 이동
-        if (state != State.Landing) return; // 현재 상태가 Landing이 아닐 경우 무시
-
-        SetState(State.Idle); // 착지 후 Idle 상태로 전환
-
-        if (!isGrounded) return; // 바닥에 닿지 않았으면 무시
-
-        HandleLanding(); // 착지 처리
+        // if (state != State.Landing) return; // 현재 상태가 Landing이 아닐 경우 무시
+        //
+        // SetState(State.Idle); // 착지 후 Idle 상태로 전환
+        //
+        // if (!isGrounded) return; // 바닥에 닿지 않았으면 무시
+        //
+        // HandleLanding(); // 착지 처리
     }
 
     private Vector2 CalcJumpForce()
@@ -312,10 +321,6 @@ public class FrogController : MonoBehaviour
                 {
                     SetState(State.Landing); 
                 }
-                else if (state == State.Idle)
-                {
-                    HandleLanding();
-                }
             }
         }
     }
@@ -326,6 +331,7 @@ public class FrogController : MonoBehaviour
         if (((1 << other.gameObject.layer) & groundLayer) != 0)
         {
             isGrounded = false;
+            stayTime = 0f;
         }
     }
     
@@ -351,6 +357,8 @@ public class FrogController : MonoBehaviour
             }
             dotCount = Mathf.Max(3, baseDotCount - (GameManager.I.CurrentScore * 5)); // 점 개수 조정 (점수에 따라 감소)
         }
+        
+        SetState(State.Idle);
     }
     
     private void UpdateSavedPosition(Vector2 newPos)

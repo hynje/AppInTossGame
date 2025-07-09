@@ -208,6 +208,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 1024
+  successTime: 0.5
   dotPrefab: {fileID: 6788111458629333445, guid: f0bec0a993ac26b49b4dcf32436f8e77, type: 3}
   baseDotCount: 40
   dotSpacing: 0.04
