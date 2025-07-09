@@ -18,6 +18,8 @@ public class RisingWater : MonoBehaviour
     float _accumPx;             // 누적 sub-step(px)
     float _pixelStep;           // 1픽셀에 해당하는 world units
     float _startY;              // 초기 world Y
+    
+    public FrogController _frogController;
 
     void Awake()
     {
@@ -54,7 +56,11 @@ public class RisingWater : MonoBehaviour
         // ③ 수면 충돌 체크
         float surfaceY = transform.position.y + surfaceOffsetPx * _pixelStep;
         if (_player.position.y <= surfaceY)
-            GameManager.I.TriggerGameOver();
+        {
+            //GameManager.I.TriggerGameOver();
+            _frogController.ChangeDeathState();
+        }
+            
     }
 
     /* -------- GameManager 호출 -------- */
