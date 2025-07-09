@@ -49,17 +49,17 @@ public class FrogController : MonoBehaviour
     [Header("Position")]
     [SerializeField] private Vector3 startPosition;
     
-    [Header("VFX")]
-    [SerializeField] private ParticleSystem jumpVFX;
-    [SerializeField] private ParticleSystem landVFX;
-    
     private bool isPressed;
     private bool isGrounded;
     private bool isDead;
     private float yVelocity;
     private float pressAmount;
     private Vector3 savedPosition;
-    
+
+    [Header("VFX")]
+    [SerializeField] private Animator jumpVFX;
+    [SerializeField] private ParticleSystem landVFX;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -149,11 +149,11 @@ public class FrogController : MonoBehaviour
 
     private void EnterState(State newState)
     {
-        Debug.Log($"Entering State: {newState}");
         switch (newState)
         {
             case State.Idle:
                 rb.sharedMaterial = nonBounceMaterial;
+                anim.ResetTrigger(Land);
                 isPressed = false;
                 break;
             case State.Pressed:
@@ -163,8 +163,8 @@ public class FrogController : MonoBehaviour
                 HideDots(); // 궤적 점들 숨기기
                 isPressed = false; // 드래그 종료
                 rb.sharedMaterial = bounceMaterial;
-                jumpVFX.transform.position = new Vector3(transform.position.x, transform.position.y + 0.25f, transform.position.z);
-                jumpVFX?.Play(); // 점프 VFX 재생
+                jumpVFX.transform.position = transform.position;
+                jumpVFX.SetTrigger("jump");
                 AudioManager.PlaySfx(AudioBase.SFX.Player.Jump);
                 anim.SetTrigger(Jump);
                 break;
@@ -182,7 +182,6 @@ public class FrogController : MonoBehaviour
     
     private void ExitState(State oldState)
     {
-        Debug.Log($"Exiting State: {oldState}");
         switch (oldState)
         {
             case State.Idle:
@@ -318,6 +317,10 @@ public class FrogController : MonoBehaviour
                     {
                         SetState(State.Landing); 
                     }
+                    else if (state == State.Idle)
+                    {
+                        HandleLanding();
+                    }
                     return; // 이미 착지했으므로 더 이상 검사할 필요 없음
                 }
             }
@@ -435,8 +438,9 @@ public class FrogController : MonoBehaviour
 
     private IEnumerator DeathFrog()
     {
+        rb.linearVelocity = Vector2.zero; // 죽음 시 속도 초기화
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
-        rb.AddForceY(13f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
+        rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
         anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
 
         yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
