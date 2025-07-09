@@ -436,8 +436,9 @@ public class FrogController : MonoBehaviour
 
     private IEnumerator DeathFrog()
     {
+        rb.linearVelocity = Vector2.zero; // 죽음 시 속도 초기화
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
-        rb.AddForceY(13f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
+        rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
         anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
 
         yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
