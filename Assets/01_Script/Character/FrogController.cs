@@ -59,7 +59,7 @@ public class FrogController : MonoBehaviour
 
     [Header("VFX")]
     [SerializeField] private Animator jumpVFX;
-    [SerializeField] private ParticleSystem landVFX;
+    //[SerializeField] private ParticleSystem landVFX;
 
     private void Awake()
     {
@@ -308,22 +308,25 @@ public class FrogController : MonoBehaviour
         {
             // 충돌한 오브젝트의 노멀 벡터를 사용하여 아래쪽으로 충돌했는지 확인 (선택 사항이지만 안정성 높임)
             // 이는 옆으로 벽에 부딪혔을 때 착지로 판정하는 것을 방지합니다.
-            // 충돌 지점의 노멀 벡터가 위쪽 방향 (+y)을 가리키는지 확인
-            // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
-            if (other.GetContact(1).normal.y > 0.9f) // 0.7f는 임계값, 필요에 따라 조절
+            foreach (ContactPoint2D contact in other.contacts)
             {
-                landVFX?.Play(); // 착지 VFX 재생
-                isGrounded = true;
-                // 점프 중이었다면 착지 로직 실행
-                if (state == State.Jumping)
+                // 충돌 지점의 노멀 벡터가 위쪽 방향 (+y)을 가리키는지 확인
+                // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
+                if (contact.normal.y > 0.7f) // 0.7f는 임계값, 필요에 따라 조절
                 {
-                    SetState(State.Landing);
+                    //landVFX?.Play(); // 착지 VFX 재생
+                    isGrounded = true;
+                    // 점프 중이었다면 착지 로직 실행
+                    if (state == State.Jumping)
+                    {
+                        SetState(State.Landing); 
+                    }
+                    else if (state == State.Idle)
+                    {
+                        HandleLanding();
+                    }
+                    return; // 이미 착지했으므로 더 이상 검사할 필요 없음
                 }
-                else if (state == State.Idle)
-                {
-                    HandleLanding();
-                }
-                return; // 이미 착지했으므로 더 이상 검사할 필요 없음
             }
         }
     }

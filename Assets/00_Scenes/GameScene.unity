@@ -385,7 +385,7 @@ ParticleSystem:
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
   looping: 1
-  prewarm: 0
+  prewarm: 1
   playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
@@ -5456,6 +5456,10 @@ PrefabInstance:
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: dotCount
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: dotSpacing
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: dragMultiplier
@@ -13737,7 +13741,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 333847468828481846, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 507919397450008470, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_Name
@@ -13897,7 +13901,7 @@ PrefabInstance:
       objectReference: {fileID: 1868559293}
     - target: {fileID: 9072466234936742040, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9137350128660553186, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_IsActive
