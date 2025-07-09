@@ -25,10 +25,15 @@ public class RisingWater : MonoBehaviour
         _pixelStep  = 1f / pixelsPerUnit;
         _startY     = transform.position.y;
 
-        GameManager.I.OnScoreChanged += s => _curSpeedPx = baseSpeedPx + accelPerScore * s;
-        GameManager.I.OnGameOver     += () => enabled = false;
+        
 
         SoftReset();
+    }
+
+    void Start()
+    {
+        GameManager.I.OnScoreChanged += s => _curSpeedPx = baseSpeedPx + accelPerScore * s;
+        GameManager.I.OnGameOver     += () => enabled = false;
     }
 
     void Update()
