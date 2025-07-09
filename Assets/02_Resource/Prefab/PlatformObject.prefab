@@ -143,7 +143,7 @@ MonoBehaviour:
       corner: 0
       m_CornerMode: 0
   m_SpriteShape: {fileID: 11400000, guid: 55413dd65934e1d4694170d86c259a15, type: 2}
-  m_FillPixelPerUnit: 2160
+  m_FillPixelPerUnit: 300
   m_StretchTiling: 1
   m_SplineDetail: 4
   m_AdaptiveUV: 1
