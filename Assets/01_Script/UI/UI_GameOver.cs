@@ -10,6 +10,7 @@ public class UI_GameOver : MonoBehaviour
 
     [Header("스코어 텍스트")]
     private TextMeshProUGUI _scoreText;
+    private TextMeshProUGUI _highScoreText;
 
     [Header("버튼")]
     private Button _restartButton;
@@ -23,6 +24,7 @@ public class UI_GameOver : MonoBehaviour
     private void Awake()
     {
         _scoreText     = transform.GetChild(1).GetChild(1).GetComponent<TextMeshProUGUI>();
+        _highScoreText = transform.GetChild(1).GetChild(3).GetComponent<TextMeshProUGUI>();
 
         _restartButton = transform.GetChild(1).GetChild(2).GetComponent<Button>();
         _restartButton.onClick.AddListener(OnGameRestartButton);
@@ -42,6 +44,11 @@ public class UI_GameOver : MonoBehaviour
     public void SetScore(int score)
     {
         _scoreText.text = score.ToString();
+    }
+
+    public void SetHighScore(int score)
+    {
+        _highScoreText.text = score.ToString();
     }
 
     public void OnGameRestartButton()

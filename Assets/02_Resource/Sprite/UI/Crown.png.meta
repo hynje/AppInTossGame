@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: caa69f634f1de194ebb9708484078927
+guid: f874c6752ea784e42a08cedf377a16b9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1043527906562012101
-    second: Speaker_0
-  - first:
-      213: 3342131026156514147
-    second: Speaker_1
-  - first:
-      213: 789734031445523192
-    second: Speaker_2
+      213: -1378521658571115459
+    second: Crown_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,30 +109,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 0
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Speaker_0
+      name: Crown_0
       rect:
         serializedVersion: 2
-        x: 70
-        y: 81
-        width: 81
-        height: 120
+        x: 0
+        y: 4
+        width: 32
+        height: 25
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,52 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b3c0a28d5e4a481f0800000000000000
-      internalID: -1043527906562012101
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Speaker_1
-      rect:
-        serializedVersion: 2
-        x: 157
-        y: 98
-        width: 25
-        height: 79
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 36beedef572a16e20800000000000000
-      internalID: 3342131026156514147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Speaker_2
-      rect:
-        serializedVersion: 2
-        x: 176
-        y: 80
-        width: 34
-        height: 115
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8faf85bdae2b5fa00800000000000000
-      internalID: 789734031445523192
+      spriteID: d34bfa1fad18edce0800000000000000
+      internalID: -1378521658571115459
       vertices: []
       indices: 
       edges: []
@@ -211,9 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Speaker_0: -1043527906562012101
-      Speaker_1: 3342131026156514147
-      Speaker_2: 789734031445523192
+      Crown_0: -1378521658571115459
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

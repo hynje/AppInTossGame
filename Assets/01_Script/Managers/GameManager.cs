@@ -61,14 +61,28 @@ public class GameManager : MonoBehaviour
 
     void SoftReset()
     {
+        FindObjectOfType<RisingWater>()?.SoftReset();
         Time.timeScale = 1f;
         CurrentScore   = 0;
         IsGameOver     = false;
         OnScoreChanged?.Invoke(0);
         OnRestart?.Invoke();
         
+
+        
         //AudioManager.PlayBgm(AudioBase.BGM.Main);
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
     }
+    
+    public void ClearPlayerPrefs()
+    {
+        PlayerPrefs.DeleteKey(Key);      // 하이스코어
+        PlayerPrefs.DeleteKey("MuteBgm");         // 오디오 토글
+        PlayerPrefs.DeleteKey("MuteSfx");
+        PlayerPrefs.Save();
+
+        Debug.Log("<color=orange>[GameManager]</color> PlayerPrefs cleared.");
+    }
+
 }
