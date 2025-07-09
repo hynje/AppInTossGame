@@ -250,6 +250,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Water_Surface
       objectReference: {fileID: 0}
+    - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
+      propertyPath: _frogController
+      value: 
+      objectReference: {fileID: 1194171625}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5525,6 +5529,17 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 5983951936435495951, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
   m_PrefabInstance: {fileID: 1194171622}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1194171625 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+  m_PrefabInstance: {fileID: 1194171622}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c4e9ea171054dd5881f24e9cb9ede7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1557883754
 PrefabInstance:
   m_ObjectHideFlags: 0
