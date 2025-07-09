@@ -31,7 +31,8 @@ public class FrogController : MonoBehaviour
     
     [Header("Trajectory")]
     [SerializeField] private GameObject dotPrefab;
-    [SerializeField] private int dotCount = 30;
+    [SerializeField] private int baseDotCount = 30;
+    private int dotCount = 30;
     [SerializeField] private float dotSpacing = 0.1f;
     private Transform dotParent;
     private List<GameObject> dots = new List<GameObject>();
@@ -73,7 +74,7 @@ public class FrogController : MonoBehaviour
     private void Start()
     {
         GameManager.I.OnRestart += InitFrog;
-
+        dotCount = baseDotCount;
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
         {
@@ -130,7 +131,9 @@ public class FrogController : MonoBehaviour
         isPressed = false;
         isGrounded = true;
         isDead = false;
-        
+
+        dotCount = baseDotCount; // 초기 점 개수 설정
+
         // Idle 상태로 시작 
         SetState(State.Idle);
         anim.Play("Frog_Idle");
@@ -169,7 +172,7 @@ public class FrogController : MonoBehaviour
                 anim.SetTrigger(Jump);
                 break;
             case State.Landing:
-                landVFX?.Play(); // 착지 VFX 재생
+                
                 break;
             case State.Death:
                 isDead = true;
@@ -311,6 +314,7 @@ public class FrogController : MonoBehaviour
                 // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
                 if (contact.normal.y > 0.7f) // 0.7f는 임계값, 필요에 따라 조절
                 {
+                    landVFX?.Play(); // 착지 VFX 재생
                     isGrounded = true;
                     // 점프 중이었다면 착지 로직 실행
                     if (state == State.Jumping)
@@ -356,6 +360,7 @@ public class FrogController : MonoBehaviour
                 UpdateSavedPosition(transform.position);
                 cameraFollower.MoveCameraToY(frogY);
             }
+            dotCount = Mathf.Max(3, baseDotCount - (GameManager.I.CurrentScore * 5)); // 점 개수 조정 (점수에 따라 감소)
         }
     }
     
