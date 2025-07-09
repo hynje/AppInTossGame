@@ -170,7 +170,7 @@ public class FrogController : MonoBehaviour
                 anim.SetTrigger(Jump);
                 break;
             case State.Landing:
-                landVFX?.Play(); // 착지 VFX 재생
+                
                 break;
             case State.Death:
                 isDead = true;
@@ -313,6 +313,7 @@ public class FrogController : MonoBehaviour
                 // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
                 if (contact.normal.y > 0.7f) // 0.7f는 임계값, 필요에 따라 조절
                 {
+                    landVFX?.Play(); // 착지 VFX 재생
                     isGrounded = true;
                     // 점프 중이었다면 착지 로직 실행
                     if (state == State.Jumping)
