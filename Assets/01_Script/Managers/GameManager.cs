@@ -74,15 +74,15 @@ public class GameManager : MonoBehaviour
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
     }
-
-
-
-
-
-
-    // Debug
-    public void DeleteHighScore()
+    
+    public void ClearPlayerPrefs()
     {
-        PlayerPrefs.DeleteKey(Key);
+        PlayerPrefs.DeleteKey(Key);      // 하이스코어
+        PlayerPrefs.DeleteKey("MuteBgm");         // 오디오 토글
+        PlayerPrefs.DeleteKey("MuteSfx");
+        PlayerPrefs.Save();
+
+        Debug.Log("<color=orange>[GameManager]</color> PlayerPrefs cleared.");
     }
+
 }
