@@ -9,8 +9,10 @@ public class PlatformPooling : MonoBehaviour
     private IObjectPool<Platform> _pool;
     [SerializeField] private string _characterObjectName = "Frog Character";
     private Transform _character;
-    private const int maxCount = 10;
+    private const int maxCount = 5;
     private const int initCount = 5;
+    private int pCount = 0;
+    private float leftSign = 1f;
 
     /* <-- 플랫폼 세팅값 --> */
     private const float startPlatformLenght = 6f;
@@ -86,6 +88,7 @@ public class PlatformPooling : MonoBehaviour
     /// </summary>
     public void InitializePlatform()
     {
+        // 오브젝트 풀 비우기 및 초기화
         if (transform.childCount != 0)
         {
             for(int i = 0; i < transform.childCount; i++)
@@ -94,23 +97,26 @@ public class PlatformPooling : MonoBehaviour
                 Destroy(transform.GetChild(i).gameObject);
             }
             _pool.Clear();
+            pCount = 0;
         }
 
         var startPlatform = _pool.Get();
         startPlatform.Length = startPlatformLenght;
         startPlatform.Position = startPlatformPosition;
 
-        for (int i = 1; i < maxCount; i++)
+        for (pCount = 1; pCount < maxCount; pCount++)
         {
-            var leftSign = 1f;
-            if (i % 2 == 0)
+            if (pCount % 2 == 0)
             {
                 leftSign = -1f;
+            } else
+            {
+                leftSign = 1f;
             }
             var nextPlatform = _pool.Get();
             nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
             // 추후 점수에 따라 길이를 조절한다. 추가로 랜덤 추가 혹은 감소값을 붙인다.
-            nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + i * interval);
+            nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + pCount * interval);
         }
     }
 
