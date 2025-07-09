@@ -394,7 +394,7 @@ public class FrogController : MonoBehaviour
     // 궤적 그리는 함수
     private void ShowTrajectory(Vector2 f)
     {
-        Vector2 pos = transform.position; // 현재 플레이어 위치
+        Vector2 pos = transform.position - Vector3.up * 0.15f; // 현재 플레이어 위치
 
         // Rigidbody2D의 drag를 고려한 궤적 예측 (수치 적분)
         Vector2 currentVelocity = f / rb.mass;
@@ -417,7 +417,7 @@ public class FrogController : MonoBehaviour
             currentVelocity += totalAcceleration * timeStep;
 
             // 벽과의 충돌 감지
-            Vector2 bSize = playerCollider.size;
+            Vector2 bSize = playerCollider.size * 1.3f;
             RaycastHit2D hit = Physics2D.BoxCast(pos, bSize, 0f, currentVelocity.normalized, currentVelocity.magnitude * timeStep, groundLayer);
 
             if (hit.collider != null)
