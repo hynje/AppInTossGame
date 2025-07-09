@@ -11,8 +11,26 @@ public class PlatformPooling : MonoBehaviour
     private Transform _character;
     private const int maxCount = 5;
     private const int initCount = 5;
-    private int pCount = 0;
     private float leftSign = 1f;
+    private int pCount = 0;
+    public int PCount
+    {
+        get
+        {
+            return pCount;
+        }
+        set
+        {
+            if (value % 2 == 0)
+            {
+                leftSign = 1f;
+            } else
+            {
+                leftSign = -1f;
+            }
+            pCount = value;
+        }
+    }
 
     /* <-- 플랫폼 세팅값 --> */
     private const float startPlatformLenght = 6f;
@@ -91,32 +109,24 @@ public class PlatformPooling : MonoBehaviour
         // 오브젝트 풀 비우기 및 초기화
         if (transform.childCount != 0)
         {
-            for(int i = 0; i < transform.childCount; i++)
+            for (int i = 0; i < transform.childCount; i++)
             {
-                _pool.Release(transform.GetChild(i).GetComponent<Platform>());
                 Destroy(transform.GetChild(i).gameObject);
             }
             _pool.Clear();
-            pCount = 0;
+            PCount = 0;
         }
 
         var startPlatform = _pool.Get();
         startPlatform.Length = startPlatformLenght;
         startPlatform.Position = startPlatformPosition;
 
-        for (pCount = 1; pCount < maxCount; pCount++)
+        for (PCount = 1; PCount < maxCount; PCount++)
         {
-            if (pCount % 2 == 0)
-            {
-                leftSign = -1f;
-            } else
-            {
-                leftSign = 1f;
-            }
             var nextPlatform = _pool.Get();
             nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
-            // 추후 점수에 따라 길이를 조절한다. 추가로 랜덤 추가 혹은 감소값을 붙인다.
-            nextPlatform.Position = new Vector2(Random.Range(0f, edgeLenght) * leftSign, startPoint + pCount * interval);
+            // 추가로 랜덤 추가 혹은 감소값을 붙인다.
+            nextPlatform.Position = new Vector2(Random.Range(nextPlatformLenght/2, edgeLenght) * leftSign, startPoint + PCount * interval);
         }
     }
 
