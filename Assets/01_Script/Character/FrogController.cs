@@ -149,7 +149,6 @@ public class FrogController : MonoBehaviour
 
     private void EnterState(State newState)
     {
-        Debug.Log($"Entering State: {newState}");
         switch (newState)
         {
             case State.Idle:
@@ -183,7 +182,6 @@ public class FrogController : MonoBehaviour
     
     private void ExitState(State oldState)
     {
-        Debug.Log($"Exiting State: {oldState}");
         switch (oldState)
         {
             case State.Idle:
