@@ -37,7 +37,7 @@ public class UI_Title : MonoBehaviour
     {
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
-        _manager.GameStart();
+        _manager.OpenTutorial();
     }
     #endregion
 }

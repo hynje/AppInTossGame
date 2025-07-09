@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     #region VARIABLES
     [Header("UI ¿ä¼Ò")]
     private UI_Title        _title;
+    private UI_Tutorial    _tutorial;
     private UI_InGame       _inGame;
     private UI_GameOver     _gameOver;
     private UI_SettingPanel _settingPanel;
@@ -28,20 +29,23 @@ public class UIManager : MonoBehaviour
         _title = transform.GetChild(0).GetComponent<UI_Title>();
         _title.SetManager(this);
 
-        _inGame = transform.GetChild(1).GetComponent<UI_InGame>();
+        _tutorial = transform.GetChild(1).GetComponent<UI_Tutorial>();
+        _tutorial.SetManager(this);
 
-        _gameOver = transform.GetChild(2).GetComponent<UI_GameOver>();
+        _inGame = transform.GetChild(2).GetComponent<UI_InGame>();
+
+        _gameOver = transform.GetChild(3).GetComponent<UI_GameOver>();
         _gameOver.SetManager(this);
 
 
-        _settingPanel = transform.GetChild(3).GetComponent<UI_SettingPanel>();
+        _settingPanel = transform.GetChild(4).GetComponent<UI_SettingPanel>();
         _settingPanel.SetManager(this);
-        _exitPanel = transform.GetChild(4).GetComponent<UI_ExitPanel>();
+        _exitPanel = transform.GetChild(5).GetComponent<UI_ExitPanel>();
 
-        _settingButton = transform.GetChild(5).GetComponent<Button>();
+        _settingButton = transform.GetChild(6).GetComponent<Button>();
         _settingButton.onClick.AddListener(OnSettingButtonClick);
 
-        _exitButton = transform.GetChild(6).GetComponent<Button>();
+        _exitButton = transform.GetChild(7).GetComponent<Button>();
         _exitButton.onClick.AddListener(OnExitButtonClick);
     }
 
@@ -73,9 +77,15 @@ public class UIManager : MonoBehaviour
         _exitPanel.gameObject.SetActive(!_exitPanel.gameObject.activeSelf);
     }
 
-    public void GameStart()
+    public void OpenTutorial()
     {
         _title.gameObject.SetActive(false);
+        _tutorial.gameObject.SetActive(true);
+    }
+
+    public void GameStart()
+    {
+        _tutorial.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
 
