@@ -172,7 +172,6 @@ public class FrogController : MonoBehaviour
                 anim.SetTrigger(Jump);
                 break;
             case State.Landing:
-                
                 break;
             case State.Death:
                 isDead = true;
@@ -198,11 +197,8 @@ public class FrogController : MonoBehaviour
                 rb.sharedMaterial = nonBounceMaterial;
                 rb.linearVelocity = Vector2.zero;
                 break;
-
             case State.Landing:
-                // HandleLanding();
                 break;
-
             case State.None:
                 break;
         }
@@ -306,26 +302,19 @@ public class FrogController : MonoBehaviour
         // 땅 레이어와 충돌했는지 확인
         if (((1 << other.gameObject.layer) & groundLayer) != 0)
         {
-            // 충돌한 오브젝트의 노멀 벡터를 사용하여 아래쪽으로 충돌했는지 확인 (선택 사항이지만 안정성 높임)
-            // 이는 옆으로 벽에 부딪혔을 때 착지로 판정하는 것을 방지합니다.
-            foreach (ContactPoint2D contact in other.contacts)
+            // 충돌 지점의 노멀 벡터가 위쪽 방향 (+y)을 가리키는지 확인
+            // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
+            if (other.GetContact(0).normal.y > 0.9f)
             {
-                // 충돌 지점의 노멀 벡터가 위쪽 방향 (+y)을 가리키는지 확인
-                // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
-                if (contact.normal.y > 0.7f) // 0.7f는 임계값, 필요에 따라 조절
+                isGrounded = true;
+                // 점프 중이었다면 착지 로직 실행
+                if (state == State.Jumping)
                 {
-                    //landVFX?.Play(); // 착지 VFX 재생
-                    isGrounded = true;
-                    // 점프 중이었다면 착지 로직 실행
-                    if (state == State.Jumping)
-                    {
-                        SetState(State.Landing); 
-                    }
-                    else if (state == State.Idle)
-                    {
-                        HandleLanding();
-                    }
-                    return; // 이미 착지했으므로 더 이상 검사할 필요 없음
+                    SetState(State.Landing); 
+                }
+                else if (state == State.Idle)
+                {
+                    HandleLanding();
                 }
             }
         }
@@ -394,7 +383,7 @@ public class FrogController : MonoBehaviour
     // 궤적 그리는 함수
     private void ShowTrajectory(Vector2 f)
     {
-        Vector2 pos = transform.position - Vector3.up * 0.15f; // 현재 플레이어 위치
+        Vector2 pos = (Vector2)transform.position + playerCollider.offset;
 
         // Rigidbody2D의 drag를 고려한 궤적 예측 (수치 적분)
         Vector2 currentVelocity = f / rb.mass;
@@ -402,6 +391,8 @@ public class FrogController : MonoBehaviour
         float drag = rb.linearDamping;
         float mass = rb.mass;
         float timeStep = dotSpacing;
+        Vector2 bSize = playerCollider.size;
+        int hitCount = 0;
 
         for (int i = 0; i < dotCount; i++)
         {
@@ -415,20 +406,46 @@ public class FrogController : MonoBehaviour
 
             // 속도 업데이트
             currentVelocity += totalAcceleration * timeStep;
+            Vector2 nextMovementVector = currentVelocity * timeStep; 
 
-            // 벽과의 충돌 감지
-            Vector2 bSize = playerCollider.size * 1.3f;
-            RaycastHit2D hit = Physics2D.BoxCast(pos, bSize, 0f, currentVelocity.normalized, currentVelocity.magnitude * timeStep, groundLayer);
-
-            if (hit.collider != null)
+            RaycastHit2D hit = Physics2D.BoxCast(
+                pos,
+                bSize,
+                0f,
+                nextMovementVector.normalized,
+                nextMovementVector.magnitude,
+                groundLayer
+            );
+            
+            if (hitCount == 0 && hit.collider != null) // 첫 충돌 시에만 이 블록 실행
             {
-                // 벽과 충돌 시 반사각을 계산하여 튕기는 힘을 적용
-                Vector2 reflection = Vector2.Reflect(currentVelocity.normalized, hit.normal);
-                currentVelocity = reflection * currentVelocity.magnitude;
+                // 첫 충돌이 바닥이 아니면 (즉, 벽이라면) 튕기게 함
+                if (hit.normal.y <= 0.9f) // 바닥이 아니면 (벽)
+                {
+                    Vector2 reflection = Vector2.Reflect(currentVelocity.normalized, hit.normal);
+                    currentVelocity = reflection * currentVelocity.magnitude;
+                }
+                // 첫 충돌이 바닥이면 튕기지 않고 바로 아래 멈춤 로직으로 진행
+    
+                hitCount++; // 충돌 횟수 증가 (이제 첫 충돌 처리 완료)
             }
-
-            // 위치 업데이트
-            pos += currentVelocity * timeStep;
+            else if (hit.collider != null && hitCount > 0) // 두 번째 충돌부터는 무조건 멈춤
+            {
+                currentVelocity = Vector2.zero; 
+                for (int j = i + 1; j < dotCount; j++)
+                {
+                    if (j < dots.Count)
+                    {
+                        dots[j].SetActive(false);
+                    }
+                }
+                break; // 궤적 예측 루프 종료
+            }
+            else // 충돌하지 않았다면
+            {
+                dots[i].transform.position = pos; // 현재 계산된 위치에 점 표시
+                pos += nextMovementVector; // 다음 위치로 이동
+            }
 
             // 점 크기 조절
             float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount);
