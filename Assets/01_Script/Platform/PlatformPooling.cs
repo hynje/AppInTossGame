@@ -92,7 +92,6 @@ public class PlatformPooling : MonoBehaviour
             {
                 _pool.Release(transform.GetChild(i).GetComponent<Platform>());
                 Destroy(transform.GetChild(i).gameObject);
-                Debug.Log(i + "번째 자식 제거");
             }
             _pool.Clear();
         }
