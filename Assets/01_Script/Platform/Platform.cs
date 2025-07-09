@@ -17,11 +17,32 @@ public class Platform : MonoBehaviour
     private SpriteShapeController _shapeController; 
     private Spline _spline;
     private IObjectPool<Platform> _manager;
+    private Transform _character;
 
     private void Awake()
     {
         _shapeController = GetComponentInChildren<SpriteShapeController>();
         _spline = _shapeController.spline;
+    }
+
+    private void Start()
+    {
+        GameManager.I.OnScoreChanged += DestroyPlatformUnderCharacter;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
+    }
+
+    private void OnDestroy()
+    {
+        GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
+    }
+
+    private void Update()
+    {
+
     }
 
     public float Length
@@ -79,8 +100,26 @@ public class Platform : MonoBehaviour
         _manager = man;
     }
 
+    public void SetCharacter(Transform character)
+    {
+        _character = character;
+    }
+
     public void DestroyPlatform()
     {
         _manager.Release(this);
+    }
+
+    /// <summary>
+    /// Score가 변함을 감지했을 때 캐릭터가 위치한 플랫폼보다 아래의 플랫폼을 제거하는 함수
+    /// 전달받는 값은 사용하지 않는다.
+    /// </summary>
+    /// <param name="score"></param>
+    private void DestroyPlatformUnderCharacter(int score)
+    {
+        if (_character.position.y - 1f > transform.position.y)
+        {
+            _manager.Release(this);
+        }
     }
 }

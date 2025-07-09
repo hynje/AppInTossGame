@@ -5,13 +5,16 @@ public class PlatformPooling : MonoBehaviour
 {
     public static PlatformPooling Instance;
 
-    private Camera _mainCamera;
-
-    // 오브젝트 풀링, 최대 개수 10개, 기본 생성 개수 5개
+    /* <-- 오브젝트 풀 세팅 --> */
     private IObjectPool<Platform> _pool;
+    [SerializeField] private string _characterObjectName = "Frog Character";
+    private Transform _character;
     private const int maxCount = 10;
     private const int initCount = 5;
 
+    /* <-- 플랫폼 세팅값 --> */
+    private const float startPlatformLenght = 6f;
+    private Vector2 startPlatformPosition = new Vector2(0f, -5f);
     private const float maxPlatformLenght = 4f;
     private const float minPlatformLenght = 0.2f;
     private const float inverseValue = 20f;
@@ -29,12 +32,13 @@ public class PlatformPooling : MonoBehaviour
         }
         Instance = this;
 
-        _mainCamera = Camera.main;
         _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount, maxSize: maxCount);
     }
 
     private void Start()
     {
+        _character = GameObject.Find(_characterObjectName).transform;
+
         GameManager.I.OnRestart += InitializePlatform;
         GameManager.I.OnScoreChanged += ChangeScore;
         InitializePlatform();
@@ -54,6 +58,7 @@ public class PlatformPooling : MonoBehaviour
     {
         Platform platform = Instantiate(_platformPrefab, transform).GetComponent<Platform>();
         platform.SetManagerPool(_pool);
+        platform.SetCharacter(_character);
         return platform;
     }
 
@@ -81,11 +86,20 @@ public class PlatformPooling : MonoBehaviour
     /// </summary>
     public void InitializePlatform()
     {
-        _pool.Clear();
+        if (transform.childCount != 0)
+        {
+            for(int i = 0; i < transform.childCount; i++)
+            {
+                _pool.Release(transform.GetChild(i).GetComponent<Platform>());
+                Destroy(transform.GetChild(i).gameObject);
+                Debug.Log(i + "번째 자식 제거");
+            }
+            _pool.Clear();
+        }
 
         var startPlatform = _pool.Get();
-        startPlatform.Length = 6f;
-        startPlatform.Position = new Vector2(0, -5f);
+        startPlatform.Length = startPlatformLenght;
+        startPlatform.Position = startPlatformPosition;
 
         for (int i = 1; i < maxCount; i++)
         {
