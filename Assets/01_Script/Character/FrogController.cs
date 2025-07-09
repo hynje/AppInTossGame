@@ -442,7 +442,10 @@ public class FrogController : MonoBehaviour
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
         rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
         anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
-
+        
+        AudioManager.PlaySfx(AudioBase.SFX.Player.Death);
+        AudioManager.StopBgm();
+        
         yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
 
         GameManager.I.TriggerGameOver(); // 게임 오버 트리거
