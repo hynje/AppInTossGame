@@ -89,6 +89,7 @@ public class UIManager : MonoBehaviour
 
         _gameOver.gameObject.SetActive(true);
         _gameOver.SetScore(GameManager.I.CurrentScore);
+        _gameOver.SetHighScore(GameManager.I.HighScore);
     }
 
     // GameManager¿¡ ¿¬°áµÊ
