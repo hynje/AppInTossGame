@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.U2D;
@@ -12,9 +13,11 @@ public class Platform : MonoBehaviour
     private Vector2 _leftDown;
     private Vector2 _rightUp;
     private Vector2 _rightDown;
+    public bool _isReleased = false;
 
     // 플랫폼 길이 변경을 위한 컴포넌트 및 오브젝트 풀 정보
     private SpriteShapeController _shapeController; 
+    private GameObject _childObj;
     private Spline _spline;
     private IObjectPool<Platform> _manager;
     private Transform _character;
@@ -23,26 +26,20 @@ public class Platform : MonoBehaviour
     {
         _shapeController = GetComponentInChildren<SpriteShapeController>();
         _spline = _shapeController.spline;
+        _childObj = transform.GetChild(0).gameObject;
     }
 
-    private void Start()
+    private void OnEnable()
     {
+        _isReleased = false;
+
+        GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
         GameManager.I.OnScoreChanged += DestroyPlatformUnderCharacter;
     }
 
     private void OnDisable()
     {
         GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
-    }
-
-    private void OnDestroy()
-    {
-        GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
-    }
-
-    private void Update()
-    {
-
     }
 
     public float Length
@@ -54,7 +51,7 @@ public class Platform : MonoBehaviour
         set
         {
             _length = value;
-            SetPoint(_position);
+            SetPoint();
         }
     }
 
@@ -68,11 +65,13 @@ public class Platform : MonoBehaviour
         {
             _position = value;
             SetPosition(_position);
+            SetPoint();
         }
     }
 
-    private void SetPoint(Vector2 pos)
+    private void SetPoint()
     {
+        var pos = Vector2.zero;
         var rx = _length / 2;
         var ry = _height / 2;
         _leftUp = new Vector2(pos.x - rx, pos.y + ry);
@@ -84,10 +83,14 @@ public class Platform : MonoBehaviour
         _spline.SetPosition(1, _rightUp);
         _spline.SetPosition(2, _rightDown);
 
-        _shapeController.BakeCollider();
+        _childObj.SetActive(false);
+        _childObj.SetActive(true);
+    }
 
-        gameObject.SetActive(false);
-        gameObject.SetActive(true);
+    public void/*IEnumerator*/ ReloadCollider()
+    {
+        //yield return new WaitForEndOfFrame();
+        _shapeController.BakeCollider();
     }
 
     private void SetPosition(Vector2 pos)
@@ -107,7 +110,11 @@ public class Platform : MonoBehaviour
 
     public void DestroyPlatform()
     {
-        _manager.Release(this);
+        if (!_isReleased)
+        {
+            _isReleased = true;
+            _manager.Release(this);
+        }
     }
 
     /// <summary>
@@ -117,8 +124,9 @@ public class Platform : MonoBehaviour
     /// <param name="score"></param>
     private void DestroyPlatformUnderCharacter(int score)
     {
-        if (_character.position.y - 1f > transform.position.y)
+        if (_character.position.y - 1f > transform.position.y && !_isReleased)
         {
+            _isReleased = true;
             _manager.Release(this);
         }
     }

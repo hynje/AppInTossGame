@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class PlatformPooling : MonoBehaviour
 {
@@ -9,28 +11,11 @@ public class PlatformPooling : MonoBehaviour
     private IObjectPool<Platform> _pool;
     [SerializeField] private string _characterObjectName = "Frog Character";
     private Transform _character;
+    private int _currentScore = 0;
     private const int maxCount = 5;
     private const int initCount = 5;
     private float leftSign = 1f;
-    private int pCount = 0;
-    public int PCount
-    {
-        get
-        {
-            return pCount;
-        }
-        set
-        {
-            if (value % 2 == 0)
-            {
-                leftSign = 1f;
-            } else
-            {
-                leftSign = -1f;
-            }
-            pCount = value;
-        }
-    }
+    public int PCount = 0;
 
     /* <-- 플랫폼 세팅값 --> */
     private const float startPlatformLenght = 6f;
@@ -52,7 +37,7 @@ public class PlatformPooling : MonoBehaviour
         }
         Instance = this;
 
-        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount, maxSize: maxCount);
+        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, maxSize: maxCount);
     }
 
     private void Start()
@@ -111,11 +96,17 @@ public class PlatformPooling : MonoBehaviour
         {
             for (int i = 0; i < transform.childCount; i++)
             {
-                Destroy(transform.GetChild(i).gameObject);
+                var pObj = transform.GetChild(i).gameObject.GetComponent<Platform>();
+                if (pObj != null && !pObj._isReleased)
+                {
+                    _pool.Release(pObj);
+                }
+
             }
-            _pool.Clear();
+
             PCount = 0;
         }
+        _currentScore = 0;
 
         var startPlatform = _pool.Get();
         startPlatform.Length = startPlatformLenght;
@@ -123,10 +114,7 @@ public class PlatformPooling : MonoBehaviour
 
         for (PCount = 1; PCount < maxCount; PCount++)
         {
-            var nextPlatform = _pool.Get();
-            nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
-            // 추가로 랜덤 추가 혹은 감소값을 붙인다.
-            nextPlatform.Position = new Vector2(Random.Range(nextPlatformLenght/2, edgeLenght) * leftSign, startPoint + PCount * interval);
+            NextPlatform(PCount);
         }
     }
 
@@ -137,5 +125,38 @@ public class PlatformPooling : MonoBehaviour
     private void ChangeScore(int score)
     {
         nextPlatformLenght = Mathf.Clamp(maxPlatformLenght - (score / inverseValue), minPlatformLenght, maxPlatformLenght);
+
+        int x = score - _currentScore;
+
+        for (int i = 0; i < x; i++)
+        {
+            NextPlatform(PCount);
+            PCount++;
+        }
+
+        _currentScore = score;
+    }
+
+    /// <summary>
+    /// 전달받은 값에 따라 새로운 플랫폼을 생성하는 함수
+    /// </summary>
+    /// <param name="index"></param>
+    private void NextPlatform(int index)
+    {
+        var nextPlatform = _pool.Get();
+
+        if (index % 2 == 0)
+        {
+            leftSign = 1f;
+        }
+        else
+        {
+            leftSign = -1f;
+        }
+
+        nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
+        //StartCoroutine(nextPlatform.ReloadCollider());
+        nextPlatform.ReloadCollider();
+        nextPlatform.Position = new Vector2(Random.Range(nextPlatformLenght / 2, edgeLenght) * leftSign, startPoint + index * interval);
     }
 }
