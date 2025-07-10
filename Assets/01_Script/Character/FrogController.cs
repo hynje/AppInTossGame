@@ -37,6 +37,7 @@ public class FrogController : MonoBehaviour
     [SerializeField] private int baseDotCount = 30;
     private int dotCount = 30;
     [SerializeField] private float dotSpacing = 0.1f;
+    [SerializeField] private int minDotsCount = 5;
     private Transform dotParent;
     private List<GameObject> dots = new List<GameObject>();
 
@@ -344,7 +345,7 @@ public class FrogController : MonoBehaviour
                 UpdateSavedPosition(transform.position);
                 cameraFollower.MoveCameraToY(frogY);
             }
-            dotCount = Mathf.Max(3, baseDotCount - (GameManager.I.CurrentScore * 5)); // 점 개수 조정 (점수에 따라 감소)
+            dotCount = Mathf.Max(minDotsCount, baseDotCount - (GameManager.I.CurrentScore * 5)); // 점 개수 조정 (점수에 따라 감소)
         }
 
         SetState(State.Idle);

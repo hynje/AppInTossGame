@@ -5398,6 +5398,11 @@ Transform:
   - {fileID: 691480810754569172}
   m_Father: {fileID: 1107499376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &834168666 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2538047492182459409, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
+  m_PrefabInstance: {fileID: 213841697}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &1038503944 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 8747929295327544623, guid: 7b5e5ffb7a4faa8409cd21e6f49a3a38, type: 3}
@@ -5449,34 +5454,6 @@ PrefabInstance:
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: landVFX
-      value: 
-      objectReference: {fileID: 1194171624}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: dotCount
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: maxPower
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: dotSpacing
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: dragMultiplier
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2916059858079209820, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3114020011160772329, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_SortingOrder
-      value: 30
-      objectReference: {fileID: 0}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character
@@ -5522,19 +5499,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2916059858079209820, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
 --- !u!4 &1194171623 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3632335078511139560, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-  m_PrefabInstance: {fileID: 1194171622}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &1194171624 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 5983951936435495951, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
   m_PrefabInstance: {fileID: 1194171622}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1194171625 stripped
@@ -10369,6 +10340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5b0a954acb77d14b870fbab169114e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _characterObjectName: Frog Character
+  PCount: 0
   _platformPrefab: {fileID: 8287017208468397447, guid: ab05f348d2d10144e8e04c6109cecdc7, type: 3}
 --- !u!4 &2082816074796375967
 Transform:
@@ -13819,6 +13792,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2567725414185832210, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: _water
+      value: 
+      objectReference: {fileID: 834168666}
     - target: {fileID: 7601406279675767693, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_Name
       value: UI
