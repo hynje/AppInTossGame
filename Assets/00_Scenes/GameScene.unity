@@ -5449,6 +5449,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 882130877016007090, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: m_AngularDamping
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: jumpVFX
       value: 
@@ -5464,6 +5468,14 @@ PrefabInstance:
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: dragMultiplier
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: jumpingColliderSize.x
+      value: 0.6251485
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: jumpingColliderSize.y
+      value: 0.4819161
       objectReference: {fileID: 0}
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: jumpingColliderOffset.y
