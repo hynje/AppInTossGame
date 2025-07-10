@@ -12,11 +12,11 @@ public class FrogController : MonoBehaviour
     private static readonly int PressAmount = Animator.StringToHash("pressAmount");
     private static readonly int DeathTrigger = Animator.StringToHash("deathTrigger");
 
-    private enum State{ Idle, Pressed, Jumping, Landing, Death, None }
+    private enum State { Idle, Pressed, Jumping, Landing, Death, None }
     private State state;
     private State previousState;
 
-    [Header("Physics")] 
+    [Header("Physics")]
     [SerializeField] private PhysicsMaterial2D bounceMaterial;
     [SerializeField] private PhysicsMaterial2D nonBounceMaterial;
     [SerializeField] private float dragMultiplier = 0.5f; // 드래그 힘 계수 
@@ -26,11 +26,11 @@ public class FrogController : MonoBehaviour
     private Vector2 startPoint;
     private Vector2 endPoint;
     private Vector2 force;
-    
+
     [Header("Ground Check")]
     [SerializeField] private LayerMask groundLayer; // 땅으로 인식할 레이어
     [SerializeField] private float successTime = 0.5f;
-    
+
     [Header("Trajectory")]
     [SerializeField] private GameObject dotPrefab;
     [SerializeField] private int baseDotCount = 30;
@@ -38,21 +38,21 @@ public class FrogController : MonoBehaviour
     [SerializeField] private float dotSpacing = 0.1f;
     private Transform dotParent;
     private List<GameObject> dots = new List<GameObject>();
-    
+
     private Rigidbody2D rb;
-    private BoxCollider2D playerCollider; 
+    private BoxCollider2D playerCollider;
     private SpriteRenderer sr;
     private Animator anim;
-    
+
     private Camera mainCamera;
     private CameraFollower cameraFollower;
     private const float SingleHeight = 1f;
     private const float MultiHeight = 5f;
     private float stayTime;
-    
+
     [Header("Position")]
     [SerializeField] private Vector3 startPosition;
-    
+
     private bool isPressed;
     private bool isGrounded;
     private bool isDead;
@@ -73,7 +73,7 @@ public class FrogController : MonoBehaviour
         mainCamera = Camera.main;
         cameraFollower = mainCamera?.GetComponent<CameraFollower>();
     }
-    
+
     private void Start()
     {
         GameManager.I.OnRestart += InitFrog;
@@ -92,7 +92,7 @@ public class FrogController : MonoBehaviour
     {
         //GroundCheck();
         yVelocity = rb.linearVelocity.y;
-        
+
         switch (state)
         {
             case State.Idle:
@@ -113,16 +113,16 @@ public class FrogController : MonoBehaviour
                 // None 상태는 특별한 경우 (예: 게임 오버)에 사용될 수 있습니다.
                 break;
         }
-        
+
         if (rb.linearVelocity.x < 0)
         {
             sr.flipX = true;
         }
-        else if(rb.linearVelocity.x > 0)
+        else if (rb.linearVelocity.x > 0)
         {
             sr.flipX = false;
         }
-        
+
         anim.SetBool(IsPressed, isPressed);
         anim.SetFloat(VelocityY, yVelocity);
         // anim.SetBool(IsDead, isDead);
@@ -132,7 +132,7 @@ public class FrogController : MonoBehaviour
     {
         cameraFollower.ResetCamera();
         transform.position = startPosition;
-        
+
         isPressed = false;
         isGrounded = true;
         isDead = false;
@@ -144,7 +144,7 @@ public class FrogController : MonoBehaviour
         anim.Play("Frog_Idle");
         savedPosition = transform.position; // 초기 위치 저장
     }
-    
+
     private void SetState(State newState)
     {
         if (state == newState) return; // 동일한 상태로의 전환은 무시
@@ -186,7 +186,7 @@ public class FrogController : MonoBehaviour
                 break;
         }
     }
-    
+
     private void ExitState(State oldState)
     {
         switch (oldState)
@@ -208,7 +208,7 @@ public class FrogController : MonoBehaviour
                 break;
         }
     }
-    
+
     private void UpdateIdleState()
     {
         // Idle 상태: 마우스 클릭을 기다림
@@ -236,7 +236,7 @@ public class FrogController : MonoBehaviour
             {
                 sr.flipX = false; // 왼쪽으로 드래그 시 스프라이트 원래대로
             }
-            
+
             force = CalcJumpForce(); // 점프 힘 계산
             ShowTrajectory(force); // 궤적 보여주기
         }
@@ -292,19 +292,19 @@ public class FrogController : MonoBehaviour
         // dragMagnitude에 상한, 하한 적용
         dragMagnitude *= dragMultiplier;
         dragMagnitude = Mathf.Clamp(dragMagnitude, minPower, maxPower);
-        
+
         // 아래로 점프 방지 
         direction.y = Mathf.Max(minYDirection, direction.y);
-        
+
         // 드래그 한 만큼 애니메이션 변겅 
         pressAmount = Mathf.Clamp01(dragMagnitude / maxPower);
         anim.SetFloat(PressAmount, pressAmount);
-        
+
         Vector2 jumpForce = direction * dragMagnitude;
-        
+
         return jumpForce;
     }
-    
+
     private void OnCollisionEnter2D(Collision2D other)
     {
         AudioManager.PlaySfx(AudioBase.SFX.Player.Collision);
@@ -319,7 +319,7 @@ public class FrogController : MonoBehaviour
                 // 점프 중이었다면 착지 로직 실행
                 if (state == State.Jumping)
                 {
-                    SetState(State.Landing); 
+                    SetState(State.Landing);
                 }
             }
         }
@@ -334,7 +334,7 @@ public class FrogController : MonoBehaviour
             stayTime = 0f;
         }
     }
-    
+
     private void HandleLanding()
     {
         float frogY = transform.position.y;
@@ -357,15 +357,15 @@ public class FrogController : MonoBehaviour
             }
             dotCount = Mathf.Max(3, baseDotCount - (GameManager.I.CurrentScore * 5)); // 점 개수 조정 (점수에 따라 감소)
         }
-        
+
         SetState(State.Idle);
     }
-    
+
     private void UpdateSavedPosition(Vector2 newPos)
     {
         savedPosition = newPos;
     }
-    
+
     public Vector2 GetSavedPosition()
     {
         return savedPosition;
@@ -376,7 +376,7 @@ public class FrogController : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         transform.position = savedPosition;
     }
-    
+
     // 궤적 점들을 생성하는 함수
     private void CreateDots()
     {
@@ -389,77 +389,109 @@ public class FrogController : MonoBehaviour
     }
 
     // 궤적 그리는 함수
+    [SerializeField] private Vector2 jumpingColliderSize = new Vector2(0.76f, 0.43f);  // 점프 시 사용하는 콜라이더 크기
+    [SerializeField] private Vector2 jumpingColliderOffset = new Vector2(0f, -0.03f); // 콜라이더의 위치 오프셋
+
     private void ShowTrajectory(Vector2 f)
     {
-        Vector2 pos = (Vector2)transform.position + playerCollider.offset;
+        // 박스캐스트 시작 위치를 콜라이더 중심 위치로 설정
+        Vector2 castCenter = (Vector2)transform.position + jumpingColliderOffset;
+        Vector2 colliderSize = jumpingColliderSize;
 
-        // Rigidbody2D의 drag를 고려한 궤적 예측 (수치 적분)
+        // 초기 속도 = 힘 / 질량
         Vector2 currentVelocity = f / rb.mass;
+
         Vector2 gravity = Physics2D.gravity;
         float drag = rb.linearDamping;
         float mass = rb.mass;
         float timeStep = dotSpacing;
-        Vector2 bSize = playerCollider.size;
+
         int hitCount = 0;
 
         for (int i = 0; i < dotCount; i++)
         {
-            // 현재 위치를 점에 할당
-            dots[i].transform.position = pos;
+            // 현재 궤적 점 위치를 castCenter 위치에 맞춰서 배치
+            dots[i].transform.position = castCenter;
             dots[i].SetActive(true);
 
-            // 다음 위치 계산을 위한 가속도 계산 (중력 + 항력)
+            // 디버그용 박스 캐스트 시각화 (씬에서 확인 가능)
+            DrawBoxCastGizmo(castCenter, colliderSize);
+
+            // 항력에 의한 가속도 계산
             Vector2 accelerationDueToDrag = -currentVelocity * drag / mass;
+
+            // 총 가속도 = 중력 + 항력
             Vector2 totalAcceleration = gravity + accelerationDueToDrag;
 
             // 속도 업데이트
             currentVelocity += totalAcceleration * timeStep;
-            Vector2 nextMovementVector = currentVelocity * timeStep; 
 
+            // 속도를 기반으로 다음 이동 벡터 계산
+            Vector2 nextMovementVector = currentVelocity * timeStep;
+
+            // BoxCast로 충돌 검사 (다음 이동 경로 상의 충돌 예측)
             RaycastHit2D hit = Physics2D.BoxCast(
-                pos,
-                bSize,
+                castCenter,
+                colliderSize,
                 0f,
                 nextMovementVector.normalized,
                 nextMovementVector.magnitude,
                 groundLayer
             );
-            
-            if (hitCount == 0 && hit.collider != null) // 첫 충돌 시에만 이 블록 실행
+
+            // 첫 번째 충돌 처리
+            if (hitCount == 0 && hit.collider != null)
             {
-                // 첫 충돌이 바닥이 아니면 (즉, 벽이라면) 튕기게 함
-                if (hit.normal.y <= 0.9f) // 바닥이 아니면 (벽)
+                // 바닥이 아닌 곳에 부딪힌 경우 반사 처리 (예: 벽, 천장)
+                if (hit.normal.y <= 0.9f)
                 {
                     Vector2 reflection = Vector2.Reflect(currentVelocity.normalized, hit.normal);
                     currentVelocity = reflection * currentVelocity.magnitude;
                 }
-                // 첫 충돌이 바닥이면 튕기지 않고 바로 아래 멈춤 로직으로 진행
-    
-                hitCount++; // 충돌 횟수 증가 (이제 첫 충돌 처리 완료)
+
+                hitCount++; // 첫 충돌 처리 완료
             }
-            else if (hit.collider != null && hitCount > 0) // 두 번째 충돌부터는 무조건 멈춤
+            // 두 번째 이후 충돌 시 궤적 중단
+            else if (hit.collider != null && hitCount > 0)
             {
-                currentVelocity = Vector2.zero; 
+                currentVelocity = Vector2.zero;
+
+                // 남은 점은 비활성화
                 for (int j = i + 1; j < dotCount; j++)
                 {
                     if (j < dots.Count)
-                    {
                         dots[j].SetActive(false);
-                    }
                 }
-                break; // 궤적 예측 루프 종료
-            }
-            else // 충돌하지 않았다면
-            {
-                dots[i].transform.position = pos; // 현재 계산된 위치에 점 표시
-                pos += nextMovementVector; // 다음 위치로 이동
+
+                break; // 궤적 예측 종료
             }
 
-            // 점 크기 조절
+            // 다음 위치로 castCenter 이동
+            castCenter += nextMovementVector;
+
+            // 점 크기를 뒤로 갈수록 작게 줄임
             float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount);
             dots[i].transform.localScale = new Vector3(scale, scale, 1f);
         }
     }
+
+    // 박스 캐스트의 경계선 시각화용 함수 (Scene 뷰에서 확인 가능)
+    private void DrawBoxCastGizmo(Vector2 center, Vector2 size)
+    {
+        Vector2 half = size * 0.5f;
+
+        Vector2 topLeft = center + new Vector2(-half.x, half.y);
+        Vector2 topRight = center + new Vector2(half.x, half.y);
+        Vector2 bottomRight = center + new Vector2(half.x, -half.y);
+        Vector2 bottomLeft = center + new Vector2(-half.x, -half.y);
+
+        Debug.DrawLine(topLeft, topRight, Color.green, 0.1f);
+        Debug.DrawLine(topRight, bottomRight, Color.green, 0.1f);
+        Debug.DrawLine(bottomRight, bottomLeft, Color.green, 0.1f);
+        Debug.DrawLine(bottomLeft, topLeft, Color.green, 0.1f);
+    }
+
+
 
     public void ChangeDeathState()
     {
@@ -472,10 +504,10 @@ public class FrogController : MonoBehaviour
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
         rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
         anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
-        
+
         AudioManager.PlaySfx(AudioBase.SFX.Player.Death);
         AudioManager.StopBgm();
-        
+
         yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
 
         GameManager.I.TriggerGameOver(); // 게임 오버 트리거

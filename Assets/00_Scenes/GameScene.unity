@@ -250,6 +250,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Water_Surface
       objectReference: {fileID: 0}
+    - target: {fileID: 2538047492182459409, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: _frogController
       value: 
@@ -5461,6 +5465,10 @@ PrefabInstance:
       propertyPath: dragMultiplier
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: jumpingColliderOffset.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2916059858079209820, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -5511,6 +5519,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3632335078511139560, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269698863126689722, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: m_Offset.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
