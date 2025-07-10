@@ -5458,6 +5458,14 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: maxPower
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: dotSpacing
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: dragMultiplier
       value: 3
       objectReference: {fileID: 0}
@@ -5817,7 +5825,7 @@ GameObject:
   - component: {fileID: 1284450850269677026}
   - component: {fileID: 5788328504689096907}
   - component: {fileID: 7675069639334192831}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12838,14 +12846,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 506642134}
     m_Modifications:
-    - target: {fileID: 1500183791334190500, guid: 0dfe98b62ee8246d78e3def0e55f68dc, type: 3}
-      propertyPath: clips.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1500183791334190500, guid: 0dfe98b62ee8246d78e3def0e55f68dc, type: 3}
-      propertyPath: 'clips.Array.data[5]'
-      value: 
-      objectReference: {fileID: 8300000, guid: cd7dafe023ffd4143bf75a331c94b177, type: 3}
     - target: {fileID: 6485485302762402545, guid: 0dfe98b62ee8246d78e3def0e55f68dc, type: 3}
       propertyPath: m_Name
       value: AudioManager

@@ -31,7 +31,8 @@ public class FrogController : MonoBehaviour
     
     [Header("Trajectory")]
     [SerializeField] private GameObject dotPrefab;
-    [SerializeField] private int dotCount = 30;
+    [SerializeField] private int baseDotCount = 30;
+    private int dotCount = 30;
     [SerializeField] private float dotSpacing = 0.1f;
     private Transform dotParent;
     private List<GameObject> dots = new List<GameObject>();
@@ -58,7 +59,7 @@ public class FrogController : MonoBehaviour
 
     [Header("VFX")]
     [SerializeField] private Animator jumpVFX;
-    [SerializeField] private ParticleSystem landVFX;
+    //[SerializeField] private ParticleSystem landVFX;
 
     private void Awake()
     {
@@ -73,7 +74,7 @@ public class FrogController : MonoBehaviour
     private void Start()
     {
         GameManager.I.OnRestart += InitFrog;
-
+        dotCount = baseDotCount;
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
         {
@@ -130,7 +131,9 @@ public class FrogController : MonoBehaviour
         isPressed = false;
         isGrounded = true;
         isDead = false;
-        
+
+        dotCount = baseDotCount; // 초기 점 개수 설정
+
         // Idle 상태로 시작 
         SetState(State.Idle);
         anim.Play("Frog_Idle");
@@ -169,7 +172,7 @@ public class FrogController : MonoBehaviour
                 anim.SetTrigger(Jump);
                 break;
             case State.Landing:
-                landVFX?.Play(); // 착지 VFX 재생
+                
                 break;
             case State.Death:
                 isDead = true;
@@ -311,6 +314,7 @@ public class FrogController : MonoBehaviour
                 // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
                 if (contact.normal.y > 0.7f) // 0.7f는 임계값, 필요에 따라 조절
                 {
+                    //landVFX?.Play(); // 착지 VFX 재생
                     isGrounded = true;
                     // 점프 중이었다면 착지 로직 실행
                     if (state == State.Jumping)
@@ -356,6 +360,7 @@ public class FrogController : MonoBehaviour
                 UpdateSavedPosition(transform.position);
                 cameraFollower.MoveCameraToY(frogY);
             }
+            dotCount = Mathf.Max(3, baseDotCount - (GameManager.I.CurrentScore * 5)); // 점 개수 조정 (점수에 따라 감소)
         }
     }
     
@@ -389,7 +394,7 @@ public class FrogController : MonoBehaviour
     // 궤적 그리는 함수
     private void ShowTrajectory(Vector2 f)
     {
-        Vector2 pos = transform.position; // 현재 플레이어 위치
+        Vector2 pos = transform.position - Vector3.up * 0.15f; // 현재 플레이어 위치
 
         // Rigidbody2D의 drag를 고려한 궤적 예측 (수치 적분)
         Vector2 currentVelocity = f / rb.mass;
@@ -412,7 +417,7 @@ public class FrogController : MonoBehaviour
             currentVelocity += totalAcceleration * timeStep;
 
             // 벽과의 충돌 감지
-            Vector2 bSize = playerCollider.size;
+            Vector2 bSize = playerCollider.size * 1.3f;
             RaycastHit2D hit = Physics2D.BoxCast(pos, bSize, 0f, currentVelocity.normalized, currentVelocity.magnitude * timeStep, groundLayer);
 
             if (hit.collider != null)
@@ -442,7 +447,10 @@ public class FrogController : MonoBehaviour
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
         rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
         anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
-
+        
+        AudioManager.PlaySfx(AudioBase.SFX.Player.Death);
+        AudioManager.StopBgm();
+        
         yield return new WaitForSeconds(1f); // 애니메이션 재생 시간 대기
 
         GameManager.I.TriggerGameOver(); // 게임 오버 트리거

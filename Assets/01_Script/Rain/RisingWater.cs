@@ -41,7 +41,7 @@ public class RisingWater : MonoBehaviour
     void Update()
     {
         if (GameManager.I.IsGameOver) return;
-
+        
         // ① 속도(px/s) → 누적 픽셀
         _accumPx += _curSpeedPx * Time.deltaTime;
 

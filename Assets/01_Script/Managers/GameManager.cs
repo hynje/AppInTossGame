@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         IsGameOver = true;
         Time.timeScale = 0f;
+        
         OnGameOver?.Invoke();
     }
 
@@ -67,9 +68,10 @@ public class GameManager : MonoBehaviour
         IsGameOver     = false;
         OnScoreChanged?.Invoke(0);
         OnRestart?.Invoke();
-        
 
-        
+        AudioManager.PlayBgm(AudioBase.BGM.Main);
+
+
         //AudioManager.PlayBgm(AudioBase.BGM.Main);
         // 플레이어·플랫폼 초기화는 각 컴포넌트에서
         // GameManager.I.IsGameOver 체크 후 Reset 처리하도록 설계
