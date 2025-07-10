@@ -500,7 +500,7 @@ TextureImporter:
       name: Character_Idle_7
       rect:
         serializedVersion: 2
-        x: 112
+        x: 129
         y: 128
         width: 16
         height: 16
@@ -611,7 +611,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 112
-        y: 112
+        y: 114
         width: 16
         height: 16
       alignment: 0
