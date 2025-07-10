@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.019998, y: -0.24, z: 0}
-  m_LocalScale: {x: 0.03506668, y: 0.03506668, z: 0.03506668}
+  m_LocalScale: {x: 0.06, y: 0.03506668, z: 0.03506668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8638430876960749785}
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: e78e43e1952624e529ccc429a03834ad, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9ebb38d952f7dd94ba6c4b45db0a63ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -101,10 +101,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 020ebd00f85584194a818705b3d88358, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseSpeedPx: 4
+  baseSpeedPx: 8
   accelPerScore: 0.05
   pixelsPerUnit: 8
   surfaceOffsetPx: 4
+  _frogController: {fileID: 0}
 --- !u!1 &3680594312977150683
 GameObject:
   m_ObjectHideFlags: 0
@@ -131,7 +132,7 @@ Transform:
   m_GameObject: {fileID: 3680594312977150683}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.5, y: -86.4, z: 0}
+  m_LocalPosition: {x: 0, y: -78, z: 0}
   m_LocalScale: {x: 144.48674, y: 110.717804, z: 110.717804}
   m_ConstrainProportionsScale: 0
   m_Children: []

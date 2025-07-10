@@ -92,6 +92,8 @@ public class UIManager : MonoBehaviour
 
         // ── 튜토리얼 오버레이 ────────────────────────────
         _tutorial.gameObject.SetActive(true);
+
+        _water.gameObject.SetActive(false);
     }
     
     public void CloseTutorial()
