@@ -5449,46 +5449,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 882130877016007090, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_AngularDamping
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: landVFX
-      value: 
-      objectReference: {fileID: 1194171624}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: dotCount
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: dragMultiplier
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: jumpingColliderSize.x
-      value: 0.6251485
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: jumpingColliderSize.y
-      value: 0.4819161
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: jumpingColliderOffset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2916059858079209820, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3114020011160772329, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_SortingOrder
-      value: 30
-      objectReference: {fileID: 0}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character
@@ -5533,24 +5497,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7269698863126689722, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_Offset.x
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2916059858079209820, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
 --- !u!4 &1194171623 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3632335078511139560, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-  m_PrefabInstance: {fileID: 1194171622}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &1194171624 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 5983951936435495951, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
   m_PrefabInstance: {fileID: 1194171622}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1194171625 stripped
