@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public class FrogController : MonoBehaviour
 {
@@ -388,15 +389,12 @@ public class FrogController : MonoBehaviour
         }
     }
 
-    // 궤적 그리는 함수
-    [SerializeField] private Vector2 jumpingColliderSize = new Vector2(0.76f, 0.43f);  // 점프 시 사용하는 콜라이더 크기
-    [SerializeField] private Vector2 jumpingColliderOffset = new Vector2(0f, -0.03f); // 콜라이더의 위치 오프셋
-
     private void ShowTrajectory(Vector2 f)
     {
         // 박스캐스트 시작 위치를 콜라이더 중심 위치로 설정
-        Vector2 castCenter = (Vector2)transform.position + jumpingColliderOffset;
-        Vector2 colliderSize = jumpingColliderSize;
+        Vector2 castCenter = (Vector2)transform.position + playerCollider.offset;
+
+        Vector2 colliderSize = playerCollider.size;
 
         // 초기 속도 = 힘 / 질량
         Vector2 currentVelocity = f / rb.mass;
@@ -447,6 +445,8 @@ public class FrogController : MonoBehaviour
                 {
                     Vector2 reflection = Vector2.Reflect(currentVelocity.normalized, hit.normal);
                     currentVelocity = reflection * currentVelocity.magnitude;
+
+                    castCenter += currentVelocity * timeStep;
                 }
 
                 hitCount++; // 첫 충돌 처리 완료
