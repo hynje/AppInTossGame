@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class PlatformPooling : MonoBehaviour
 {
@@ -152,6 +150,11 @@ public class PlatformPooling : MonoBehaviour
         else
         {
             leftSign = -1f;
+        }
+
+        if (Random.Range(1, 100) >= 80)
+        {
+            leftSign = -leftSign;
         }
 
         nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
