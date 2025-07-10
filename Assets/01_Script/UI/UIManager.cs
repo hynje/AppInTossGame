@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI ���")]
+    [Header("UI ���")]
     private UI_Title        _title;
     private UI_Tutorial    _tutorial;
     private UI_InGame       _inGame;
@@ -14,7 +14,7 @@ public class UIManager : MonoBehaviour
     private UI_SettingPanel _settingPanel;
     private UI_ExitPanel    _exitPanel;
 
-    [Header("��ư")]
+    [Header("��ư")]
     private Button _settingButton;
     private Button _exitButton;
     #endregion
@@ -22,6 +22,8 @@ public class UIManager : MonoBehaviour
 
 
     private EventTrigger trigger;
+
+    public GameObject _water;
 
     #region MONOBEHAVIOUR
     private void Awake()
@@ -51,7 +53,7 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        // ���ӸŴ��� ����
+        // ���ӸŴ��� ����
         GameManager.I.OnScoreChanged     += SetScore;
         GameManager.I.OnHighScoreChanged += SetHighScore;
         GameManager.I.OnGameOver         += GameOver;
@@ -80,7 +82,23 @@ public class UIManager : MonoBehaviour
     public void OpenTutorial()
     {
         _title.gameObject.SetActive(false);
+
+        // ── 인게임 바로 ON ───────────────────────────────
+        _inGame.gameObject.SetActive(true);
+        _inGame.gameObject.SetActive(false);
+
+        _gameOver.gameObject.SetActive(false);
+        GameManager.I.Restart();
+
+        // ── 튜토리얼 오버레이 ────────────────────────────
         _tutorial.gameObject.SetActive(true);
+    }
+    
+    public void CloseTutorial()
+    {
+        _tutorial.gameObject.SetActive(false);
+        _inGame.gameObject.SetActive(true);
+        _water.gameObject.SetActive(true);
     }
 
     public void GameStart()
@@ -92,7 +110,7 @@ public class UIManager : MonoBehaviour
         GameManager.I.Restart();
     }
 
-    // GameManager�� �����
+    // GameManager�� �����
     public void GameOver()
     {
         _inGame.gameObject.SetActive(false);
@@ -102,13 +120,13 @@ public class UIManager : MonoBehaviour
         _gameOver.SetHighScore(GameManager.I.HighScore);
     }
 
-    // GameManager�� �����
+    // GameManager�� �����
     public void SetScore(int score)
     {
         _inGame.SetScore(score);
     }
 
-    // GameManager�� �����
+    // GameManager�� �����
     public void SetHighScore(int score)
     {
         _inGame.SetHighScore(score);
