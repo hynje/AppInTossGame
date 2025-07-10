@@ -295,7 +295,10 @@ public class FrogController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        AudioManager.PlaySfx(AudioBase.SFX.Player.Collision);
+        if (state != State.Landing)
+        {
+            AudioManager.PlaySfx(AudioBase.SFX.Player.Collision);
+        }
         // 땅 레이어와 충돌했는지 확인
         if (((1 << other.gameObject.layer) & groundLayer) != 0)
         {
