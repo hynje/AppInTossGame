@@ -83,14 +83,17 @@ public class Platform : MonoBehaviour
         _spline.SetPosition(1, _rightUp);
         _spline.SetPosition(2, _rightDown);
 
+        StartCoroutine(ReloadCollider());
         _childObj.SetActive(false);
         _childObj.SetActive(true);
     }
 
-    public void/*IEnumerator*/ ReloadCollider()
+    public IEnumerator ReloadCollider()
     {
-        //yield return new WaitForEndOfFrame();
+        yield return null;
         _shapeController.BakeCollider();
+        yield return new WaitForFixedUpdate();
+        _shapeController.BakeMesh();
     }
 
     private void SetPosition(Vector2 pos)

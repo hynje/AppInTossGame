@@ -155,8 +155,6 @@ public class PlatformPooling : MonoBehaviour
         }
 
         nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
-        //StartCoroutine(nextPlatform.ReloadCollider());
-        nextPlatform.ReloadCollider();
         nextPlatform.Position = new Vector2(Random.Range(nextPlatformLenght / 2, edgeLenght) * leftSign, startPoint + index * interval);
     }
 }
