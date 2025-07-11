@@ -252,7 +252,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: _frogController
