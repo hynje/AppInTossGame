@@ -18,6 +18,8 @@ public class UIManager : MonoBehaviour
     private Button _exitButton;
     #endregion
 
+
+
     private EventTrigger trigger;
 
     public GameObject _water;
@@ -63,10 +65,7 @@ public class UIManager : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
-
-        GameManager.I.IsSettingButtonOpen = _settingPanel.gameObject.activeSelf;
     }
-
 
     public void OpenTutorial()
     {

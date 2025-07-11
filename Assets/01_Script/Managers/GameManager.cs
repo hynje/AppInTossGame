@@ -17,7 +17,6 @@ public class GameManager : MonoBehaviour
     public  int  CurrentScore { get; private set; }
     public  int  HighScore    => _highScore;
     public bool IsGameOver { get; private set; }
-    public bool IsSettingButtonOpen { get; set; }
 
     public event Action<int> OnScoreChanged;
     public event Action<int> OnHighScoreChanged;
