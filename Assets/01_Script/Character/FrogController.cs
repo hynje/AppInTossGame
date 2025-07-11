@@ -59,6 +59,7 @@ public class FrogController : MonoBehaviour
     private float yVelocity;
     private float pressAmount;
     private Vector3 savedPosition;
+    private const int MultiScore = 2;
 
     [Header("VFX")]
     [SerializeField] private Animator jumpVFX;
@@ -335,8 +336,8 @@ public class FrogController : MonoBehaviour
         {
             if (frogY - savedY > MultiHeight)
             {
-                // 2칸 이상 올라갔을 때
-                GameManager.I.AddScore(3);
+                // 2칸 이상 올라갔을 때 2점
+                GameManager.I.AddScore(MultiScore);
                 UpdateSavedPosition(transform.position);
                 cameraFollower.MoveCameraToY(frogY);
             }
