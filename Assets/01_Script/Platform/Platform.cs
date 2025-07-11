@@ -10,23 +10,17 @@ public class Platform : MonoBehaviour
     [SerializeField] private float _length = 4f;
     [SerializeField] private float _height = 0.5f;
     [SerializeField] private Vector2 _position = Vector2.zero;
-    private Vector2 _leftUp;
-    private Vector2 _leftDown;
-    private Vector2 _rightUp;
-    private Vector2 _rightDown;
 
     // 플랫폼 길이 변경을 위한 컴포넌트 및 오브젝트 풀 정보
-    private SpriteShapeController _shapeController; 
+    private SpriteRenderer _renderer;
     private GameObject _childObj;
-    private Spline _spline;
     private IObjectPool<Platform> _manager;
     private Transform _character;
 
     private void Awake()
     {
-        _shapeController = GetComponentInChildren<SpriteShapeController>();
-        _spline = _shapeController.spline;
         _childObj = transform.GetChild(0).gameObject;
+        _renderer = _childObj.GetComponent<SpriteRenderer>();
     }
 
     public float Length
@@ -61,27 +55,8 @@ public class Platform : MonoBehaviour
         var pos = Vector2.zero;
         var rx = _length / 2;
         var ry = _height / 2;
-        _leftUp = new Vector2(pos.x - rx, pos.y + ry);
-        _leftDown = new Vector2(pos.x - rx, pos.y - ry);
-        _rightUp = new Vector2(pos.x + rx, pos.y + ry);
-        _rightDown = new Vector2(pos.x + rx, pos.y - ry);
-        _spline.SetPosition(0, _leftUp);
-        _spline.SetPosition(3, _leftDown);
-        _spline.SetPosition(1, _rightUp);
-        _spline.SetPosition(2, _rightDown);
 
-        _shapeController.enabled = false;
-        _shapeController.enabled = true;
-
-        StartCoroutine(ReloadCollider());
-    }
-
-    public IEnumerator ReloadCollider()
-    {
-        yield return null;
-        _shapeController.BakeCollider();
-        yield return new WaitForFixedUpdate();
-        _shapeController.BakeMesh();
+        _renderer.size = new Vector2(_length, _height);
     }
 
     private void SetPosition(Vector2 pos)
