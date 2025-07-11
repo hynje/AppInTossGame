@@ -18,11 +18,11 @@ public class PlatformPooling : MonoBehaviour
     /* <-- ÇÃ·§Æû ¼¼ÆÃ°ª --> */
     private const float startPlatformLenght = 6f;
     private Vector2 startPlatformPosition = new Vector2(0f, -5f);
-    private const float maxPlatformLenght = 4f;
+    private const float maxPlatformLenght = 3f;
     private const float minPlatformLenght = 0.2f;
     private const float inverseValue = 20f;
     private const float startPoint = -5f;
-    private const float edgeLenght = 3f;
+    private float edgeLenght;
     private const float interval = 4f;
 
     private float nextPlatformLenght = maxPlatformLenght;
@@ -155,6 +155,7 @@ public class PlatformPooling : MonoBehaviour
         }
 
         nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
-        nextPlatform.Position = new Vector2(Random.Range(nextPlatformLenght / 2, edgeLenght) * leftSign, startPoint + index * interval);
+        edgeLenght = nextPlatform.Length - 0.5f;
+        nextPlatform.Position = new Vector2(Random.Range(/*nextPlatformLenght / 2*/-edgeLenght, edgeLenght)/* * leftSign */, startPoint + index * interval);
     }
 }
