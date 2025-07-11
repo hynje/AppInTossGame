@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.U2D;
@@ -13,7 +14,6 @@ public class Platform : MonoBehaviour
     private Vector2 _leftDown;
     private Vector2 _rightUp;
     private Vector2 _rightDown;
-    public bool _isReleased = false;
 
     // 플랫폼 길이 변경을 위한 컴포넌트 및 오브젝트 풀 정보
     private SpriteShapeController _shapeController; 
@@ -27,19 +27,6 @@ public class Platform : MonoBehaviour
         _shapeController = GetComponentInChildren<SpriteShapeController>();
         _spline = _shapeController.spline;
         _childObj = transform.GetChild(0).gameObject;
-    }
-
-    private void OnEnable()
-    {
-        _isReleased = false;
-
-        GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
-        GameManager.I.OnScoreChanged += DestroyPlatformUnderCharacter;
-    }
-
-    private void OnDisable()
-    {
-        GameManager.I.OnScoreChanged -= DestroyPlatformUnderCharacter;
     }
 
     public float Length
@@ -83,9 +70,10 @@ public class Platform : MonoBehaviour
         _spline.SetPosition(1, _rightUp);
         _spline.SetPosition(2, _rightDown);
 
+        _shapeController.enabled = false;
+        _shapeController.enabled = true;
+
         StartCoroutine(ReloadCollider());
-        _childObj.SetActive(false);
-        _childObj.SetActive(true);
     }
 
     public IEnumerator ReloadCollider()
@@ -111,25 +99,14 @@ public class Platform : MonoBehaviour
         _character = character;
     }
 
-    public void DestroyPlatform()
+    ///// <summary>
+    ///// 오브젝트가 카메라 범위를 나갔을 때, 카메라보다 아래의 플랫폼을 제거하는 함수
+    ///// </summary>
+    private void OnBecameInvisible()
     {
-        if (!_isReleased)
+        float y = Camera.main.WorldToViewportPoint(transform.position).y;
+        if (y < 0)
         {
-            _isReleased = true;
-            _manager.Release(this);
-        }
-    }
-
-    /// <summary>
-    /// Score가 변함을 감지했을 때 캐릭터가 위치한 플랫폼보다 아래의 플랫폼을 제거하는 함수
-    /// 전달받는 값은 사용하지 않는다.
-    /// </summary>
-    /// <param name="score"></param>
-    private void DestroyPlatformUnderCharacter(int score)
-    {
-        if (_character.position.y - 1f > transform.position.y && !_isReleased)
-        {
-            _isReleased = true;
             _manager.Release(this);
         }
     }
