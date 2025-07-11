@@ -12,7 +12,6 @@ public class UIManager : MonoBehaviour
     private UI_InGame       _inGame;
     private UI_GameOver     _gameOver;
     private UI_SettingPanel _settingPanel;
-    private UI_ExitPanel    _exitPanel;
 
     [Header("��ư")]
     private Button _settingButton;
@@ -42,13 +41,9 @@ public class UIManager : MonoBehaviour
 
         _settingPanel = transform.GetChild(4).GetComponent<UI_SettingPanel>();
         _settingPanel.SetManager(this);
-        _exitPanel = transform.GetChild(5).GetComponent<UI_ExitPanel>();
 
-        _settingButton = transform.GetChild(6).GetComponent<Button>();
+        _settingButton = transform.GetChild(5).GetComponent<Button>();
         _settingButton.onClick.AddListener(OnSettingButtonClick);
-
-        _exitButton = transform.GetChild(7).GetComponent<Button>();
-        _exitButton.onClick.AddListener(OnExitButtonClick);
     }
 
     private void Start()
@@ -70,13 +65,6 @@ public class UIManager : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
-    }
-
-    public void OnExitButtonClick()
-    {
-        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
-
-        _exitPanel.gameObject.SetActive(!_exitPanel.gameObject.activeSelf);
     }
 
     public void OpenTutorial()

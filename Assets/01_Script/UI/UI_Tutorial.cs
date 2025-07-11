@@ -7,9 +7,6 @@ public class UI_Tutorial : MonoBehaviour
     [Header("UI �Ŵ���")]
     private UIManager _manager;
 
-    [Header("��ư")]
-    private Button _nextButton;
-
     private bool _dismissed;
     #endregion
 
@@ -18,11 +15,6 @@ public class UI_Tutorial : MonoBehaviour
 
 
     #region MONOBEHAVIOUR
-    private void Awake()
-    {
-        _nextButton = transform.GetChild(4).GetComponent<Button>();
-        _nextButton.onClick.AddListener(OnNextButtonClick);
-    }
     
     private void Update()
     {
@@ -45,11 +37,6 @@ public class UI_Tutorial : MonoBehaviour
     public void SetManager(UIManager manager)
     {
         _manager = manager;
-    }
-
-    private void OnNextButtonClick()
-    {
-        _manager.GameStart();
     }
     #endregion
 }

@@ -23,7 +23,7 @@ public class UI_InGame : MonoBehaviour
     {
         _currentScoreText.text = "0";
 
-        _highScoreText.text = GameManager.I.HighScore.ToString("D3");
+        _highScoreText.text = GameManager.I.HighScore.ToString();
     }
     #endregion
 
@@ -34,12 +34,12 @@ public class UI_InGame : MonoBehaviour
     #region FUNCTIONS
     public void SetScore(int score)
     {
-        _currentScoreText.text = score.ToString("D4");
+        _currentScoreText.text = score.ToString();
     }
 
     public void SetHighScore(int score)
     {
-        _highScoreText.text = score.ToString("D3");
+        _highScoreText.text = score.ToString();
     }
     #endregion
 }

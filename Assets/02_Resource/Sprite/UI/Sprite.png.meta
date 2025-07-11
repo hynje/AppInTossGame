@@ -1,31 +1,40 @@
 fileFormatVersion: 2
-guid: e1b57eba4c140b048b06a2f05ca3f11f
+guid: 0b94fa3d601c6894d9ba8547c03f030f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2476932275191213472
-    second: Square Buttons 26x26_0
+      213: -6251451809504726511
+    second: Sprite_0
   - first:
-      213: -287882081924121010
-    second: Square Buttons 26x26_1
+      213: -5666552777093224069
+    second: Sprite_1
   - first:
-      213: -7987267596004983246
-    second: Square Buttons 26x26_2
+      213: 7183195401824034768
+    second: Sprite_2
   - first:
-      213: -6705105495724326696
-    second: Square Buttons 26x26_3
+      213: 6366529046394908241
+    second: Sprite_3
   - first:
-      213: -5401138528904836096
-    second: Square Buttons 26x26_4
+      213: 175962787396787636
+    second: Sprite_4
   - first:
-      213: 474755728798582229
-    second: Square Buttons 26x26_5
+      213: -5125555198026612319
+    second: Sprite_5
   - first:
-      213: 8041209020178883423
-    second: Square Buttons 26x26_6
+      213: -460009008014463613
+    second: Sprite_6
   - first:
-      213: 1262359959758547231
-    second: Square Buttons 26x26_7
+      213: -2210973394768525440
+    second: Sprite_7
+  - first:
+      213: -1278303141353753420
+    second: Sprite_8
+  - first:
+      213: 5878697427789829685
+    second: Sprite_9
+  - first:
+      213: -6264258568678072142
+    second: Sprite_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,13 +143,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Square Buttons 26x26_0
+      name: Sprite_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 152
-        width: 28
-        height: 30
+        x: 1
+        y: 97
+        width: 14
+        height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,20 +158,64 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0621784183b20add0800000000000000
-      internalID: -2476932275191213472
+      spriteID: 1127ffb63b16e39a0800000000000000
+      internalID: -6251451809504726511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Square Buttons 26x26_1
+      name: Sprite_1
       rect:
         serializedVersion: 2
-        x: 58
-        y: 152
-        width: 28
-        height: 28
+        x: 22
+        y: 86
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 5, y: 7, z: 5, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79ea5c954c5c51b0800000000000000
+      internalID: -5666552777093224069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_2
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 83
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 5, y: 7, z: 5, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfd0f5e826dfa360800000000000000
+      internalID: 7183195401824034768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_3
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 89
+        width: 14
+        height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,18 +224,106 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e4e76b195cc310cf0800000000000000
-      internalID: -287882081924121010
+      spriteID: 15e2396bf647a5850800000000000000
+      internalID: 6366529046394908241
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Square Buttons 26x26_2
+      name: Sprite_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 81
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd197c0935217200800000000000000
+      internalID: 175962787396787636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 54
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a187f824be5ed8b0800000000000000
+      internalID: -5125555198026612319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_6
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 54
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d61d39e38bd99f0800000000000000
+      internalID: -460009008014463613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_7
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 46
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0878bf4696b0151e0800000000000000
+      internalID: -2210973394768525440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_8
       rect:
         serializedVersion: 2
         x: 10
-        y: 104
+        y: 8
         width: 28
         height: 30
       alignment: 0
@@ -193,18 +334,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 23e72269076872190800000000000000
-      internalID: -7987267596004983246
+      spriteID: 4b4f750d01e824ee0800000000000000
+      internalID: -1278303141353753420
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Square Buttons 26x26_3
+      name: Sprite_9
       rect:
         serializedVersion: 2
-        x: 58
-        y: 104
+        x: 48
+        y: 8
         width: 28
         height: 28
       alignment: 0
@@ -215,64 +356,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8d005d9a31ea2f2a0800000000000000
-      internalID: -6705105495724326696
+      spriteID: 5365a65f924559150800000000000000
+      internalID: 5878697427789829685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Square Buttons 26x26_4
+      name: Sprite_10
       rect:
         serializedVersion: 2
-        x: 10
-        y: 56
-        width: 28
-        height: 30
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00c83f9df1d4b05b0800000000000000
-      internalID: -5401138528904836096
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Square Buttons 26x26_5
-      rect:
-        serializedVersion: 2
-        x: 58
-        y: 56
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5d50f1ae1dba69600800000000000000
-      internalID: 474755728798582229
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Square Buttons 26x26_6
-      rect:
-        serializedVersion: 2
-        x: 10
+        x: 82
         y: 8
-        width: 28
-        height: 30
+        width: 24
+        height: 25
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,30 +378,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f53ed6ceffc189f60800000000000000
-      internalID: 8041209020178883423
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Square Buttons 26x26_7
-      rect:
-        serializedVersion: 2
-        x: 58
-        y: 8
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f19a514f1bdc48110800000000000000
-      internalID: 1262359959758547231
+      spriteID: 2b02fb07502e019a0800000000000000
+      internalID: -6264258568678072142
       vertices: []
       indices: 
       edges: []
@@ -313,7 +388,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ee81d3725adb43342ab78d578216cc41
+    spriteID: 3cf21dc2482dd324d94e334c63084c0e
     internalID: 0
     vertices: []
     indices: 
@@ -323,14 +398,17 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Square Buttons 26x26_0: -2476932275191213472
-      Square Buttons 26x26_1: -287882081924121010
-      Square Buttons 26x26_2: -7987267596004983246
-      Square Buttons 26x26_3: -6705105495724326696
-      Square Buttons 26x26_4: -5401138528904836096
-      Square Buttons 26x26_5: 474755728798582229
-      Square Buttons 26x26_6: 8041209020178883423
-      Square Buttons 26x26_7: 1262359959758547231
+      Sprite_0: -6251451809504726511
+      Sprite_1: -5666552777093224069
+      Sprite_10: -6264258568678072142
+      Sprite_2: 7183195401824034768
+      Sprite_3: 6366529046394908241
+      Sprite_4: 175962787396787636
+      Sprite_5: -5125555198026612319
+      Sprite_6: -460009008014463613
+      Sprite_7: -2210973394768525440
+      Sprite_8: -1278303141353753420
+      Sprite_9: 5878697427789829685
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
