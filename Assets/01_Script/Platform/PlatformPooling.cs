@@ -95,11 +95,8 @@ public class PlatformPooling : MonoBehaviour
             for (int i = 0; i < transform.childCount; i++)
             {
                 var pObj = transform.GetChild(i).gameObject.GetComponent<Platform>();
-                if (pObj != null && !pObj._isReleased)
-                {
-                    _pool.Release(pObj);
-                }
 
+                Destroy(pObj.gameObject);
             }
 
             PCount = 0;
