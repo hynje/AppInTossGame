@@ -28,14 +28,24 @@ public class UI_SettingPanel : MonoBehaviour
     #region MONOBEHAVIOUR
     private void Awake()
     {
-        _speakerIconImage = transform.GetChild(0).GetChild(0).GetComponent<Image>();
+        _speakerIconImage = transform.GetChild(1).GetChild(0).GetComponent<Image>();
 
-        _toggleButtonImage = transform.GetChild(0).GetChild(1).GetComponent<Image>();
-        _toggleButton = transform.GetChild(0).GetChild(1).GetComponent<Button>();
+        _toggleButtonImage = transform.GetChild(1).GetChild(1).GetComponent<Image>();
+        _toggleButton = transform.GetChild(1).GetChild(1).GetComponent<Button>();
         _toggleButton.onClick.AddListener(OnToggleButtonClick);
 
-        _returnButton = transform.GetChild(0).GetChild(2).GetComponent<Button>();
+        _returnButton = transform.GetChild(1).GetChild(2).GetComponent<Button>();
         _returnButton.onClick.AddListener(OnReturnButtonClick);
+    }
+
+    private void OnEnable()
+    {
+        Time.timeScale = 0f;
+    }
+
+    private void OnDisable()
+    {
+        Time.timeScale = 1f;
     }
     #endregion
 
@@ -65,6 +75,8 @@ public class UI_SettingPanel : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         gameObject.SetActive(false);
+
+        GameManager.I.IsSettingButtonOpen = false;
     }
     #endregion
 }
