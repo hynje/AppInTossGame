@@ -324,15 +324,11 @@ public class FrogController : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D other)
     {
-        // 땅 레이어에서 떨어졌을 때
-        if (((1 << other.gameObject.layer) & groundLayer) != 0)
+        if (lastNormal.y <= 0.9f) return;
+        if (((1 << other.gameObject.layer) & groundLayer) != 0) // 땅 레이어에서 점프 
         {
-            if (lastNormal.y > 0.9f)
-            {
-                Debug.Log("jump");
-                isGrounded = false;
-                stayTime = 0f;
-            }
+            isGrounded = false;
+            stayTime = 0f;
         }
     }
 
