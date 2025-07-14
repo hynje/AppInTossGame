@@ -15,6 +15,7 @@ public class CameraFollower : MonoBehaviour
 
     public event Action<float, float> moveCamera;
     private Coroutine moveCoroutine;
+    [SerializeField] private AnimationCurve moveCurve;
 
     private void Start()
     {
@@ -50,7 +51,8 @@ public class CameraFollower : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / moveDuration);
-            transform.position = Vector3.Lerp(startPos, destination, t);
+            float curvedT = moveCurve.Evaluate(t);
+            transform.position = Vector3.Lerp(startPos, destination, curvedT);
             yield return null;
         }
 
