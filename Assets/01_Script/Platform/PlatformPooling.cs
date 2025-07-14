@@ -3,6 +3,7 @@ using UnityEngine.Pool;
 
 public class PlatformPooling : MonoBehaviour
 {
+    #region Setting Values
     public static PlatformPooling Instance;
 
     /* <-- ¿ÀºêÁ§Æ® Ç® ¼¼ÆÃ --> */
@@ -27,6 +28,11 @@ public class PlatformPooling : MonoBehaviour
 
     private float nextPlatformLenght = maxPlatformLenght;
 
+    // ÇÃ·§Æû ÇÁ¸®ÆÕ µî·Ï
+    [SerializeField] private Platform _platformPrefab;
+    #endregion
+
+    #region Monobehaviour
     private void Awake()
     {
         if (Instance != null)
@@ -52,10 +58,9 @@ public class PlatformPooling : MonoBehaviour
         GameManager.I.OnRestart -= InitializePlatform;
         GameManager.I.OnScoreChanged -= ChangeScore;
     }
+    #endregion
 
-    // ÇÃ·§Æû ÇÁ¸®ÆÕ µî·Ï
-    [SerializeField] private Platform _platformPrefab;
-
+    #region ObjectPool Func
     // ÇÃ·§Æû »ý¼º ÇÔ¼ö
     private Platform MakePlatform()
     {
@@ -83,7 +88,9 @@ public class PlatformPooling : MonoBehaviour
     {
         Destroy(platform.gameObject);
     }
+    #endregion
 
+    #region Event Functions
     /// <summary>
     /// °ÔÀÓÀ» ½ÃÀÛÇÒ ¶§ ÃÊ±â ÇÃ·§Æû ¼¼ÆÃÀ» ÇÏ´Â ÇÔ¼ö
     /// </summary>
@@ -158,4 +165,5 @@ public class PlatformPooling : MonoBehaviour
         edgeLenght = nextPlatform.Length - 0.5f;
         nextPlatform.Position = new Vector2(Random.Range(/*nextPlatformLenght / 2*/-edgeLenght, edgeLenght)/* * leftSign */, startPoint + index * interval);
     }
+    #endregion
 }
