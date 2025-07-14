@@ -5283,7 +5283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1194171623}
-  moveDuration: 0.5
+  moveDuration: 0.1
   offsetY: 3
   startPosition: {x: 0, y: 0, z: -10}
 --- !u!1 &610008962

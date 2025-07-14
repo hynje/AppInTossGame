@@ -1,19 +1,15 @@
 using UnityEngine;
-using DG.Tweening;
-using System;
 
 public class CameraFollower : MonoBehaviour
 {
-    [SerializeField] private Transform target;
-    [SerializeField] private float moveDuration = 0.5f;
-    [SerializeField] private float offsetY;
-    [SerializeField] private Vector3 startPosition = new Vector3(0, 0, -10);
+    [SerializeField] private Transform target; // 카메라가 따라갈 대상
+    [SerializeField] private float moveDuration = 0.5f; // 카메라 이동 시간
+    [SerializeField] private float offsetY; // Y 오프셋
+    [SerializeField] private Vector3 startPosition = new Vector3(0, 0, -10); // 카메라 초기 위치
 
-    private Tween cameraTween;
+    private Vector3 currentVelocity; // 현재 이동 속도 (Lerp 시 사용)
     private float currentTargetY;
-    private const float TargetOrigin = -5f;
-
-    public event Action<float, float> moveCamera;
+    private Vector3 targetPos;
 
     void Start()
     {
@@ -23,25 +19,35 @@ public class CameraFollower : MonoBehaviour
     public void ResetCamera()
     {
         transform.position = startPosition;
-        currentTargetY = TargetOrigin;
+        currentTargetY = startPosition.y;
+        targetPos = startPosition;
     }
 
     public void MoveCameraToY(float newY)
     {
-
         if (newY > currentTargetY)
         {
             currentTargetY = newY;
+            targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
+        }
+    }
 
-            // 트윈 중복 실행 방지
-            if (cameraTween != null && cameraTween.IsActive())
-                cameraTween.Kill();
+    void LateUpdate()
+    {
+        // Lerp를 이용하여 카메라 이동 (부드럽게 이동)
+        if (targetPos != null)
+        {
+            transform.position = new Vector3(
+                 transform.position.x,
+                 Mathf.Lerp(transform.position.y, targetPos.y, Time.deltaTime / moveDuration),
+                 transform.position.z
+             );
 
-            Vector3 targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
-
-            cameraTween = transform.DOMove(targetPos, moveDuration).SetEase(Ease.OutCubic);
-
-            moveCamera?.Invoke(newY, moveDuration);
+            // 이동이 완료된 후에는 targetPos를 업데이트할 필요 없음
+            if (Vector3.Distance(transform.position, targetPos) < 0.1f)
+            {
+                transform.position = targetPos; // 위치 보정
+            }
         }
     }
 }
