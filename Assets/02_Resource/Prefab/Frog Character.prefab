@@ -204,6 +204,9 @@ MonoBehaviour:
   minPower: 3.5
   maxPower: 14
   minYDirection: 0.3
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 1024
@@ -211,6 +214,7 @@ MonoBehaviour:
   dotPrefab: {fileID: 6788111458629333445, guid: f0bec0a993ac26b49b4dcf32436f8e77, type: 3}
   baseDotCount: 40
   dotSpacing: 0.04
-  minDotsCount: 5
+  minDotsCount: 10
+  delta: 3
   startPosition: {x: 0, y: -3.5, z: 0}
   jumpVFX: {fileID: 0}
