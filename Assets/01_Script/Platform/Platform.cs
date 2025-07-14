@@ -34,7 +34,7 @@ public class Platform : MonoBehaviour
     {
         if (Application.isPlaying)
         {
-            float y = Camera.main.WorldToViewportPoint(transform.position).y;
+            float y = _cam.WorldToViewportPoint(transform.position).y;
             if (y < 0)
             {
                 _manager.Release(this);

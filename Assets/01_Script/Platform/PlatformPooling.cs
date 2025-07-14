@@ -10,13 +10,16 @@ public class PlatformPooling : MonoBehaviour
     private IObjectPool<Platform> _pool;
     [SerializeField] private string _characterObjectName = "Frog Character";
     private Transform _character;
+    private Camera _cam;
     private int _currentScore = 0;
-    private const int maxCount = 5;
+    private const int maxCount = 10;
     private const int initCount = 5;
     private float leftSign = 1f;
     public int PCount = 0;
 
     /* <-- ÇÃ·§Æû ¼¼ÆÃ°ª --> */
+    // ÇÃ·§Æû ÇÁ¸®ÆÕ µî·Ï
+    [SerializeField] private Platform _platformPrefab;
     private const float startPlatformLenght = 6f;
     private Vector2 startPlatformPosition = new Vector2(0f, -5f);
     private const float maxPlatformLenght = 3f;
@@ -25,11 +28,7 @@ public class PlatformPooling : MonoBehaviour
     private const float startPoint = -5f;
     private float edgeLenght;
     private const float interval = 4f;
-
     private float nextPlatformLenght = maxPlatformLenght;
-
-    // ÇÃ·§Æû ÇÁ¸®ÆÕ µî·Ï
-    [SerializeField] private Platform _platformPrefab;
     #endregion
 
     #region Monobehaviour
@@ -41,12 +40,13 @@ public class PlatformPooling : MonoBehaviour
         }
         Instance = this;
 
-        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, maxSize: maxCount);
+        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount,maxSize: maxCount);
     }
 
     private void Start()
     {
         _character = GameObject.Find(_characterObjectName).transform;
+        _cam = GameObject.Find("Main Camera").GetComponent<Camera>();
 
         GameManager.I.OnRestart += InitializePlatform;
         GameManager.I.OnScoreChanged += ChangeScore;
@@ -67,6 +67,7 @@ public class PlatformPooling : MonoBehaviour
         Platform platform = Instantiate(_platformPrefab, transform).GetComponent<Platform>();
         platform.SetManagerPool(_pool);
         platform.SetCharacter(_character);
+        platform.SetCamera(_cam);
         return platform;
     }
 
@@ -114,7 +115,7 @@ public class PlatformPooling : MonoBehaviour
         startPlatform.Length = startPlatformLenght;
         startPlatform.Position = startPlatformPosition;
 
-        for (PCount = 1; PCount < maxCount; PCount++)
+        for (PCount = 1; PCount < initCount; PCount++)
         {
             NextPlatform(PCount);
         }
