@@ -6,6 +6,7 @@ using UnityEngine.U2D;
 
 public class Platform : MonoBehaviour
 {
+    #region Setting Values
     [Header("플랫폼 기본 정보")]
     [SerializeField] private float _length = 4f;
     [SerializeField] private float _height = 0.5f;
@@ -16,13 +17,33 @@ public class Platform : MonoBehaviour
     private GameObject _childObj;
     private IObjectPool<Platform> _manager;
     private Transform _character;
+    private Camera _cam;
+    #endregion
 
+    #region MonoBehaviour
     private void Awake()
     {
         _childObj = transform.GetChild(0).gameObject;
         _renderer = _childObj.GetComponent<SpriteRenderer>();
     }
 
+    ///// <summary>
+    ///// 오브젝트가 카메라 범위를 나갔을 때, 카메라보다 아래의 플랫폼을 제거하는 함수
+    ///// </summary>
+    private void OnBecameInvisible()
+    {
+        if (Application.isPlaying)
+        {
+            float y = Camera.main.WorldToViewportPoint(transform.position).y;
+            if (y < 0)
+            {
+                _manager.Release(this);
+            }
+        }
+    }
+    #endregion
+
+    #region Property
     public float Length
     {
         get
@@ -49,7 +70,9 @@ public class Platform : MonoBehaviour
             SetPoint();
         }
     }
+    #endregion
 
+    #region Set Func
     private void SetPoint()
     {
         var pos = Vector2.zero;
@@ -74,18 +97,9 @@ public class Platform : MonoBehaviour
         _character = character;
     }
 
-    ///// <summary>
-    ///// 오브젝트가 카메라 범위를 나갔을 때, 카메라보다 아래의 플랫폼을 제거하는 함수
-    ///// </summary>
-    private void OnBecameInvisible()
+    public void SetCamera(Camera cam)
     {
-        if (Application.isPlaying)
-        {
-            float y = Camera.main.WorldToViewportPoint(transform.position).y;
-            if (y < 0)
-            {
-                _manager.Release(this);
-            }
-        }
+        _cam = cam;
     }
+    #endregion
 }
