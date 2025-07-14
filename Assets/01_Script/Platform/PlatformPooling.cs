@@ -12,7 +12,7 @@ public class PlatformPooling : MonoBehaviour
     private Transform _character;
     private Camera _cam;
     private int _currentScore = 0;
-    private const int maxCount = 5;
+    private const int maxCount = 10;
     private const int initCount = 5;
     private float leftSign = 1f;
     public int PCount = 0;
@@ -40,7 +40,7 @@ public class PlatformPooling : MonoBehaviour
         }
         Instance = this;
 
-        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, maxSize: maxCount);
+        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount,maxSize: maxCount);
     }
 
     private void Start()
@@ -115,7 +115,7 @@ public class PlatformPooling : MonoBehaviour
         startPlatform.Length = startPlatformLenght;
         startPlatform.Position = startPlatformPosition;
 
-        for (PCount = 1; PCount < maxCount; PCount++)
+        for (PCount = 1; PCount < initCount; PCount++)
         {
             NextPlatform(PCount);
         }
