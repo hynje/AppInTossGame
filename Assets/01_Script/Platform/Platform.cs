@@ -32,11 +32,14 @@ public class Platform : MonoBehaviour
     ///// </summary>
     private void OnBecameInvisible()
     {
+        Debug.Log("OnBecameInvisible 실행");
         if (Application.isPlaying)
         {
-            float y = Camera.main.WorldToViewportPoint(transform.position).y;
+            Debug.Log("실행");
+            float y = _cam.WorldToViewportPoint(transform.position).y;
             if (y < 0)
             {
+                Debug.Log("파괴");
                 _manager.Release(this);
             }
         }
