@@ -27,15 +27,18 @@ public class FrogController : MonoBehaviour
     private Vector2 force;
 
     [Header("Ground Check")]
+    [SerializeField] private LayerMask playerLayer;
     [SerializeField] private LayerMask groundLayer; // 땅으로 인식할 레이어
     [SerializeField] private float successTime = 0.5f;
+    private Vector2 lastNormal = Vector2.up;
 
     [Header("Trajectory")]
     [SerializeField] private GameObject dotPrefab;
     [SerializeField] private int baseDotCount = 30;
-    private int dotCount = 30;
     [SerializeField] private float dotSpacing = 0.1f;
     [SerializeField] private int minDotsCount = 5;
+    [SerializeField] private int delta = 3;
+    private int dotCount = 30;
     private Transform dotParent;
     private List<GameObject> dots = new List<GameObject>();
 
@@ -91,7 +94,6 @@ public class FrogController : MonoBehaviour
 
     private void Update()
     {
-        //GroundCheck();
         yVelocity = rb.linearVelocity.y;
 
         switch (state)
@@ -99,11 +101,9 @@ public class FrogController : MonoBehaviour
             case State.Idle:
                 UpdateIdleState();
                 break;
-
             case State.Pressed:
                 UpdatePressedState();
                 break;
-
             case State.Jumping:
                 UpdateJumpingState();
                 break;
@@ -135,7 +135,7 @@ public class FrogController : MonoBehaviour
         transform.position = startPosition;
 
         isPressed = false;
-        isGrounded = true;
+        isGrounded = false;
         isDead = false;
 
         dotCount = baseDotCount; // 초기 점 개수 설정
@@ -200,8 +200,6 @@ public class FrogController : MonoBehaviour
                 break;
             case State.Jumping:
                 anim.SetTrigger(Land);
-                rb.sharedMaterial = nonBounceMaterial;
-                rb.linearVelocity = Vector2.zero;
                 break;
             case State.Landing:
                 break;
@@ -213,7 +211,7 @@ public class FrogController : MonoBehaviour
     private void UpdateIdleState()
     {
         // Idle 상태: 마우스 클릭을 기다림
-        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver)
+        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded)
         {
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
@@ -257,7 +255,7 @@ public class FrogController : MonoBehaviour
 
     private void UpdateJumpingState()
     {
-        if (yVelocity < 0f && isGrounded)
+        if (yVelocity <= 0f && isGrounded)
         {
             SetState(State.Landing);
         }
@@ -305,22 +303,29 @@ public class FrogController : MonoBehaviour
         {
             // 충돌 지점의 노멀 벡터가 위쪽 방향 (+y)을 가리키는지 확인
             // 즉, 캐릭터가 오브젝트의 위쪽에 닿았을 때
-            if (other.GetContact(0).normal.y > 0.9f)
+            foreach (var contact in other.contacts)
             {
-                isGrounded = true;
-                // 점프 중이었다면 착지 로직 실행
-                if (state == State.Jumping)
+                lastNormal = contact.normal;
+                if (contact.normal.y > 0.9f)
                 {
-                    SetState(State.Landing);
-                }
+                    isGrounded = true;
+                    rb.sharedMaterial = nonBounceMaterial;
+                    rb.linearVelocity = Vector2.zero;
+                    // 점프 중이었다면 착지 로직 실행
+                    if (state == State.Jumping)
+                    {
+                        SetState(State.Landing);
+                        break;
+                    }
+                } 
             }
         }
     }
 
     private void OnCollisionExit2D(Collision2D other)
     {
-        // 땅 레이어에서 떨어졌을 때
-        if (((1 << other.gameObject.layer) & groundLayer) != 0)
+        if (lastNormal.y <= 0.9f) return;
+        if (((1 << other.gameObject.layer) & groundLayer) != 0) // 땅 레이어에서 점프 
         {
             isGrounded = false;
             stayTime = 0f;
@@ -375,8 +380,10 @@ public class FrogController : MonoBehaviour
         for (int i = 0; i < dotCount; i++)
         {
             GameObject dot = Instantiate(dotPrefab, dotParent);
-            dot.SetActive(false); // 처음에는 비활성화
             dots.Add(dot);
+            float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount); // 점 크기를 뒤로 갈수록 작게 줄임
+            dots[i].transform.localScale = new Vector3(scale, scale, 1f);
+            dot.SetActive(false); // 처음에는 비활성화
         }
     }
 
@@ -393,15 +400,29 @@ public class FrogController : MonoBehaviour
         Vector2 gravity = Physics2D.gravity;
         float drag = rb.linearDamping;
         float mass = rb.mass;
-        float timeStep = dotSpacing;
+        float timeStep = dotSpacing / delta;
+        int totalIterations = dotCount * delta; 
 
         int hitCount = 0;
+        int dotIndex = 0; // dots 배열의 인덱스를 관리
 
-        for (int i = 0; i < dotCount; i++)
+        for (int i = 0; i < totalIterations; i++)
         {
-            // 현재 궤적 점 위치를 castCenter 위치에 맞춰서 배치
-            dots[i].transform.position = castCenter;
-            dots[i].SetActive(true);
+            if (i % delta == 0)
+            {
+                // dots 배열의 범위를 벗어나지 않도록 확인
+                if (dotIndex < dots.Count)
+                {
+                    // 현재 궤적 점 위치를 castCenter 위치에 맞춰서 배치
+                    dots[dotIndex].transform.position = castCenter;
+                    dots[dotIndex].SetActive(true);
+                }
+                else
+                {
+                    // dotCount를 초과하는 dot은 비활성화
+                    break;
+                }
+            }
 
             // 디버그용 박스 캐스트 시각화 (씬에서 확인 가능)
             DrawBoxCastGizmo(castCenter, colliderSize);
@@ -425,7 +446,7 @@ public class FrogController : MonoBehaviour
                 0f,
                 nextMovementVector.normalized,
                 nextMovementVector.magnitude,
-                groundLayer
+                ~playerLayer
             );
 
             // 첫 번째 충돌 처리
@@ -456,13 +477,22 @@ public class FrogController : MonoBehaviour
 
                 break; // 궤적 예측 종료
             }
-
-            // 다음 위치로 castCenter 이동
-            castCenter += nextMovementVector;
-
-            // 점 크기를 뒤로 갈수록 작게 줄임
-            float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount);
-            dots[i].transform.localScale = new Vector3(scale, scale, 1f);
+            else    // 충돌이 없는 경우 다음 위치로 castCenter 이동
+            {
+                castCenter += nextMovementVector;
+            }
+            
+            if (i % delta == 0)
+            {
+                dotIndex++;
+            }
+        }
+        
+        // 남은 dot이 있다면 모두 비활성화
+        for (int j = dotIndex; j < dotCount; j++)
+        {
+            if (j < dots.Count)
+                dots[j].SetActive(false);
         }
     }
 
