@@ -381,8 +381,6 @@ public class FrogController : MonoBehaviour
         {
             GameObject dot = Instantiate(dotPrefab, dotParent);
             dots.Add(dot);
-            float scale = Mathf.Lerp(0.2f, 0f, (float)i / dotCount); // 점 크기를 뒤로 갈수록 작게 줄임
-            dots[i].transform.localScale = new Vector3(scale, scale, 1f);
             dot.SetActive(false); // 처음에는 비활성화
         }
     }
@@ -416,6 +414,10 @@ public class FrogController : MonoBehaviour
                     // 현재 궤적 점 위치를 castCenter 위치에 맞춰서 배치
                     dots[dotIndex].transform.position = castCenter;
                     dots[dotIndex].SetActive(true);
+                    
+                    // 점 크기를 뒤로 갈수록 작게 줄임 (총 dotCount 기준으로 스케일 조정)
+                    float scale = Mathf.Lerp(0.2f, 0f, (float)dotIndex / dotCount);
+                    dots[dotIndex].transform.localScale = new Vector3(scale, scale, 1f);
                 }
                 else
                 {
