@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using System;
 
 public class CameraFollower : MonoBehaviour
 {
@@ -7,10 +8,12 @@ public class CameraFollower : MonoBehaviour
     [SerializeField] private float moveDuration = 0.5f;
     [SerializeField] private float offsetY;
     [SerializeField] private Vector3 startPosition = new Vector3(0, 0, -10);
-    
+
     private Tween cameraTween;
     private float currentTargetY;
     private const float TargetOrigin = -5f;
+
+    public event Action<float, float> moveCamera;
 
     void Start()
     {
@@ -37,6 +40,8 @@ public class CameraFollower : MonoBehaviour
             Vector3 targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
 
             cameraTween = transform.DOMove(targetPos, moveDuration).SetEase(Ease.OutCubic);
+
+            moveCamera?.Invoke(newY, moveDuration);
         }
     }
 }
