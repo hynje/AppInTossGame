@@ -20,6 +20,7 @@ public class CameraFollower : MonoBehaviour
     {
         transform.position = startPosition;
         currentTargetY = startPosition.y;
+        targetPos = startPosition;
     }
 
     public void MoveCameraToY(float newY)
@@ -46,7 +47,6 @@ public class CameraFollower : MonoBehaviour
             if (Vector3.Distance(transform.position, targetPos) < 0.1f)
             {
                 transform.position = targetPos; // 위치 보정
-
             }
         }
     }
