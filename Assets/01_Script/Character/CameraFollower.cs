@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class CameraFollower : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class CameraFollower : MonoBehaviour
     private Vector3 currentVelocity; // 현재 이동 속도 (Lerp 시 사용)
     private float currentTargetY;
     private Vector3 targetPos;
+
+    public event Action<float, float> moveCamera;
 
     void Start()
     {
@@ -25,29 +28,29 @@ public class CameraFollower : MonoBehaviour
 
     public void MoveCameraToY(float newY)
     {
-        if (newY > currentTargetY)
+        if (Mathf.Abs(currentTargetY - newY) > 0.1f)
         {
             currentTargetY = newY;
             targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
+            
+            moveCamera?.Invoke(newY, moveDuration);
         }
     }
 
     void LateUpdate()
     {
         // Lerp를 이용하여 카메라 이동 (부드럽게 이동)
-        if (targetPos != null)
-        {
-            transform.position = new Vector3(
-                 transform.position.x,
-                 Mathf.Lerp(transform.position.y, targetPos.y, Time.deltaTime / moveDuration),
-                 transform.position.z
-             );
+        transform.position = new Vector3(
+             transform.position.x,
+             Mathf.Lerp(transform.position.y, targetPos.y, Time.deltaTime / moveDuration),
+             transform.position.z
+         );
 
-            // 이동이 완료된 후에는 targetPos를 업데이트할 필요 없음
-            if (Vector3.Distance(transform.position, targetPos) < 0.1f)
-            {
-                transform.position = targetPos; // 위치 보정
-            }
+        // 이동이 완료된 후에는 targetPos를 업데이트할 필요 없음
+        if (Vector3.Distance(transform.position, targetPos) < 0.1f)
+        {
+            transform.position = targetPos; // 위치 보정
         }
+        
     }
 }
