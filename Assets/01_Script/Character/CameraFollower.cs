@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class CameraFollower : MonoBehaviour
 {
@@ -13,8 +14,9 @@ public class CameraFollower : MonoBehaviour
     private Vector3 targetPos;
 
     public event Action<float, float> moveCamera;
+    private Coroutine moveCoroutine;
 
-    void Start()
+    private void Start()
     {
         ResetCamera();
     }
@@ -28,29 +30,31 @@ public class CameraFollower : MonoBehaviour
 
     public void MoveCameraToY(float newY)
     {
-        if (Mathf.Abs(currentTargetY - newY) > 0.1f)
-        {
-            currentTargetY = newY;
-            targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
-            
-            moveCamera?.Invoke(newY, moveDuration);
-        }
-    }
-
-    void LateUpdate()
-    {
-        // Lerp를 이용하여 카메라 이동 (부드럽게 이동)
-        transform.position = new Vector3(
-             transform.position.x,
-             Mathf.Lerp(transform.position.y, targetPos.y, Time.deltaTime / moveDuration),
-             transform.position.z
-         );
-
-        // 이동이 완료된 후에는 targetPos를 업데이트할 필요 없음
-        if (Vector3.Distance(transform.position, targetPos) < 0.1f)
-        {
-            transform.position = targetPos; // 위치 보정
-        }
+        if (!(Mathf.Abs(currentTargetY - newY) > 0.1f)) return;
         
+        currentTargetY = newY;
+        targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
+        
+        if (moveCoroutine != null) StopCoroutine(moveCoroutine);
+        moveCoroutine = StartCoroutine(MoveCameraCoroutine(targetPos));
+            
+        moveCamera?.Invoke(newY, moveDuration);
+    }
+    
+    private IEnumerator MoveCameraCoroutine(Vector3 destination)
+    {
+        Vector3 startPos = transform.position;
+        float elapsed = 0f;
+
+        while (elapsed < moveDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / moveDuration);
+            transform.position = Vector3.Lerp(startPos, destination, t);
+            yield return null;
+        }
+
+        transform.position = destination;
+        moveCoroutine = null;
     }
 }
