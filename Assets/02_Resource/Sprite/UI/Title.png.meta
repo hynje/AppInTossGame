@@ -35,6 +35,12 @@ TextureImporter:
   - first:
       213: 1883129450418887258
     second: Title_10
+  - first:
+      213: 831226060202523121
+    second: Title_11
+  - first:
+      213: -5611296808718163769
+    second: Title_12
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -146,10 +152,10 @@ TextureImporter:
       name: Title_0
       rect:
         serializedVersion: 2
-        x: 91
-        y: 631
-        width: 234
-        height: 289
+        x: 9
+        y: 86
+        width: 30
+        height: 22
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,10 +174,10 @@ TextureImporter:
       name: Title_1
       rect:
         serializedVersion: 2
-        x: 267
-        y: 32
-        width: 289
-        height: 681
+        x: 42
+        y: 66
+        width: 34
+        height: 24
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -190,10 +196,10 @@ TextureImporter:
       name: Title_2
       rect:
         serializedVersion: 2
-        x: 340
-        y: 703
-        width: 173
-        height: 128
+        x: 44
+        y: 90
+        width: 30
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -212,10 +218,10 @@ TextureImporter:
       name: Title_3
       rect:
         serializedVersion: 2
-        x: 599
-        y: 636
-        width: 149
-        height: 169
+        x: 86
+        y: 86
+        width: 22
+        height: 22
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -234,10 +240,10 @@ TextureImporter:
       name: Title_4
       rect:
         serializedVersion: 2
-        x: 746
-        y: 552
-        width: 220
-        height: 371
+        x: 110
+        y: 86
+        width: 10
+        height: 22
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -256,10 +262,10 @@ TextureImporter:
       name: Title_5
       rect:
         serializedVersion: 2
-        x: 87
-        y: 472
-        width: 235
-        height: 155
+        x: 7
+        y: 66
+        width: 34
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -278,10 +284,10 @@ TextureImporter:
       name: Title_6
       rect:
         serializedVersion: 2
-        x: 628
-        y: 497
-        width: 194
-        height: 135
+        x: 88
+        y: 66
+        width: 28
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -300,10 +306,10 @@ TextureImporter:
       name: Title_7
       rect:
         serializedVersion: 2
-        x: 827
-        y: 207
-        width: 107
-        height: 295
+        x: 7
+        y: 28
+        width: 20
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -322,10 +328,10 @@ TextureImporter:
       name: Title_8
       rect:
         serializedVersion: 2
-        x: 103
-        y: 250
-        width: 157
-        height: 207
+        x: 29
+        y: 20
+        width: 12
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -344,10 +350,10 @@ TextureImporter:
       name: Title_9
       rect:
         serializedVersion: 2
-        x: 472
-        y: 179
-        width: 225
-        height: 306
+        x: 45
+        y: 20
+        width: 36
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -366,10 +372,10 @@ TextureImporter:
       name: Title_10
       rect:
         serializedVersion: 2
-        x: 703
-        y: 221
-        width: 122
-        height: 249
+        x: 48
+        y: 38
+        width: 30
+        height: 24
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -380,6 +386,50 @@ TextureImporter:
       bones: []
       spriteID: a5a5b460248322a10800000000000000
       internalID: 1883129450418887258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Title_11
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 26
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f93b6e92bb198b00800000000000000
+      internalID: 831226060202523121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Title_12
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 20
+        width: 6
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0221b484ba022b0800000000000000
+      internalID: -5611296808718163769
       vertices: []
       indices: 
       edges: []
@@ -401,6 +451,8 @@ TextureImporter:
       Title_0: -7352339073622421304
       Title_1: 578584420991164872
       Title_10: 1883129450418887258
+      Title_11: 831226060202523121
+      Title_12: -5611296808718163769
       Title_2: -2586058674264470982
       Title_3: -7455755055849233376
       Title_4: -2920429353955323833
