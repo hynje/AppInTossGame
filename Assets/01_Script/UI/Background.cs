@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Background : MonoBehaviour
@@ -24,11 +23,14 @@ public class Background : MonoBehaviour
 
     private void OnBecameInvisible()
     {
-        Vector3 camRange = cam.WorldToViewportPoint(this.transform.position);
-
-        if (camRange.y < 0)
+        if (Application.isPlaying)
         {
-            transform.position = new Vector3(transform.position.x, transform.position.y + 30f);
+            Vector3 camRange = cam.WorldToViewportPoint(this.transform.position);
+
+            if (camRange.y < 0)
+            {
+                transform.position = new Vector3(transform.position.x, transform.position.y + 30f);
+            }
         }
     }
 
