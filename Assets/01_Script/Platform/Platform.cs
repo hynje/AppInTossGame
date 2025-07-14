@@ -79,10 +79,13 @@ public class Platform : MonoBehaviour
     ///// </summary>
     private void OnBecameInvisible()
     {
-        float y = Camera.main.WorldToViewportPoint(transform.position).y;
-        if (y < 0)
+        if (Application.isPlaying)
         {
-            _manager.Release(this);
+            float y = Camera.main.WorldToViewportPoint(transform.position).y;
+            if (y < 0)
+            {
+                _manager.Release(this);
+            }
         }
     }
 }
