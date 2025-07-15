@@ -35,6 +35,9 @@ TextureImporter:
   - first:
       213: -6264258568678072142
     second: Sprite_10
+  - first:
+      213: -5169381219432646030
+    second: Sprite_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -147,7 +150,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 97
+        y: 113
         width: 14
         height: 14
       alignment: 0
@@ -169,7 +172,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 22
-        y: 87
+        y: 103
         width: 20
         height: 21
       alignment: 0
@@ -191,7 +194,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 51
-        y: 84
+        y: 100
         width: 24
         height: 25
       alignment: 0
@@ -212,10 +215,10 @@ TextureImporter:
       name: Sprite_3
       rect:
         serializedVersion: 2
-        x: 90
-        y: 89
-        width: 13
-        height: 16
+        x: 81
+        y: 100
+        width: 24
+        height: 25
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -234,10 +237,10 @@ TextureImporter:
       name: Sprite_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 81
-        width: 14
-        height: 14
+        x: 110
+        y: 106
+        width: 13
+        height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -257,9 +260,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 54
-        width: 30
-        height: 20
+        y: 97
+        width: 14
+        height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -278,8 +281,8 @@ TextureImporter:
       name: Sprite_6
       rect:
         serializedVersion: 2
-        x: 33
-        y: 54
+        x: 2
+        y: 63
         width: 30
         height: 20
       alignment: 0
@@ -300,10 +303,10 @@ TextureImporter:
       name: Sprite_7
       rect:
         serializedVersion: 2
-        x: 72
-        y: 45
-        width: 34
-        height: 34
+        x: 34
+        y: 63
+        width: 30
+        height: 20
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -322,13 +325,13 @@ TextureImporter:
       name: Sprite_8
       rect:
         serializedVersion: 2
-        x: 10
-        y: 8
-        width: 28
-        height: 30
+        x: 73
+        y: 54
+        width: 34
+        height: 34
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 5, y: 7, z: 5, w: 5}
+      border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -344,13 +347,13 @@ TextureImporter:
       name: Sprite_9
       rect:
         serializedVersion: 2
-        x: 48
-        y: 8
+        x: 11
+        y: 17
         width: 28
-        height: 28
+        height: 30
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 5, y: 5, z: 5, w: 5}
+      border: {x: 5, y: 7, z: 5, w: 5}
       customData: 
       outline: []
       physicsShape: []
@@ -366,13 +369,13 @@ TextureImporter:
       name: Sprite_10
       rect:
         serializedVersion: 2
-        x: 82
-        y: 8
-        width: 24
-        height: 25
+        x: 49
+        y: 17
+        width: 28
+        height: 28
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 5, y: 5, z: 5, w: 5}
       customData: 
       outline: []
       physicsShape: []
@@ -384,11 +387,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Sprite_11
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 19
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a34236b2ba248b0800000000000000
+      internalID: -5169381219432646030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 0150b4edcb642184782f4f84dbd1c344
+    spriteID: 7403f332101eec849b5f9c93638986a4
     internalID: 0
     vertices: []
     indices: 
@@ -401,6 +426,7 @@ TextureImporter:
       Sprite_0: -6251451809504726511
       Sprite_1: -5666552777093224069
       Sprite_10: -6264258568678072142
+      Sprite_11: -5169381219432646030
       Sprite_2: 7183195401824034768
       Sprite_3: 6366529046394908241
       Sprite_4: 175962787396787636

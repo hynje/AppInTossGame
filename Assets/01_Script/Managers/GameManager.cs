@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -87,4 +88,22 @@ public class GameManager : MonoBehaviour
         Debug.Log("<color=orange>[GameManager]</color> PlayerPrefs cleared.");
     }
 
+
+
+    // 상점 UI에서 클릭된 아이템 이름과 가격이 값으로 들어옴
+    // 아이템 이름과 가격은 UI_Market 스크립트에서 설정해주고 있음
+    // __SCENE_ROOT -> __UI -> UI -> MarketUI
+    public void OnItemButtonClick(KeyValuePair<string, int> kvp)
+    {
+        // kvp.key   = 선택된 아이템 이름(string)
+        // kvp.value = 선택된 아이템 가격(value)
+
+        Debug.Log(kvp.Key + " 아이템이 선택됨, 가격 : " + kvp.Value.ToString());
+    }
+
+    // 필요 변수
+    // 1. 누적 스코어 값
+    // 2. 구매 내역
+
+    public int AccPoint = 0; // 임시
 }
