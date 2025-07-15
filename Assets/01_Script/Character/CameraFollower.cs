@@ -1,21 +1,23 @@
 using UnityEngine;
-using DG.Tweening;
 using System;
+using System.Collections;
 
 public class CameraFollower : MonoBehaviour
 {
-    [SerializeField] private Transform target;
-    [SerializeField] private float moveDuration = 0.5f;
-    [SerializeField] private float offsetY;
-    [SerializeField] private Vector3 startPosition = new Vector3(0, 0, -10);
+    [SerializeField] private Transform target; // 카메라가 따라갈 대상
+    [SerializeField] private float moveDuration = 0.5f; // 카메라 이동 시간
+    [SerializeField] private float offsetY; // Y 오프셋
+    [SerializeField] private Vector3 startPosition = new Vector3(0, 0, -10); // 카메라 초기 위치
 
-    private Tween cameraTween;
+    private Vector3 currentVelocity; // 현재 이동 속도 (Lerp 시 사용)
     private float currentTargetY;
-    private const float TargetOrigin = -5f;
+    private Vector3 targetPos;
 
     public event Action<float, float> moveCamera;
+    private Coroutine moveCoroutine;
+    [SerializeField] private AnimationCurve moveCurve;
 
-    void Start()
+    private void Start()
     {
         ResetCamera();
     }
@@ -23,25 +25,40 @@ public class CameraFollower : MonoBehaviour
     public void ResetCamera()
     {
         transform.position = startPosition;
-        currentTargetY = TargetOrigin;
+        currentTargetY = startPosition.y;
+        targetPos = startPosition;
     }
 
     public void MoveCameraToY(float newY)
     {
+        if (!(Mathf.Abs(currentTargetY - newY) > 0.1f)) return;
+        
+        currentTargetY = newY;
+        targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
+        
+        if (moveCoroutine != null) StopCoroutine(moveCoroutine);
+        moveCoroutine = StartCoroutine(MoveCameraCoroutine(targetPos));
 
-        if (newY > currentTargetY)
+        float oldPosY = transform.position.y;
+            
+        moveCamera?.Invoke(targetPos.y-oldPosY, moveDuration);
+    }
+    
+    private IEnumerator MoveCameraCoroutine(Vector3 destination)
+    {
+        Vector3 startPos = transform.position;
+        float elapsed = 0f;
+
+        while (elapsed < moveDuration)
         {
-            currentTargetY = newY;
-
-            // 트윈 중복 실행 방지
-            if (cameraTween != null && cameraTween.IsActive())
-                cameraTween.Kill();
-
-            Vector3 targetPos = new Vector3(transform.position.x, newY + offsetY, transform.position.z);
-
-            cameraTween = transform.DOMove(targetPos, moveDuration).SetEase(Ease.OutCubic);
-
-            moveCamera?.Invoke(newY, moveDuration);
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / moveDuration);
+            float curvedT = moveCurve.Evaluate(t);
+            transform.position = Vector3.Lerp(startPos, destination, curvedT);
+            yield return null;
         }
+
+        transform.position = destination;
+        moveCoroutine = null;
     }
 }

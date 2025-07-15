@@ -1,3 +1,6 @@
+using DG.Tweening;
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Background : MonoBehaviour
@@ -14,28 +17,58 @@ public class Background : MonoBehaviour
     private void Start()
     {
         GameManager.I.OnRestart += InitializeBackground;
+        cam.GetComponent<CameraFollower>().moveCamera += ScrollBackground;
     }
 
     private void OnDisable()
     {
-        GameManager.I.OnRestart -= InitializeBackground;
+        if (cam != null)
+        {
+            cam.GetComponent<CameraFollower>().moveCamera -= ScrollBackground;
+        }
+        if (GameManager.I != null)
+        {
+            GameManager.I.OnRestart -= InitializeBackground;
+        }
     }
 
     private void OnBecameInvisible()
     {
-        if (Application.isPlaying)
-        {
-            Vector3 camRange = cam.WorldToViewportPoint(this.transform.position);
+        if (!Application.isPlaying || !gameObject.activeInHierarchy) return;
 
-            if (camRange.y < 0)
-            {
-                transform.position = new Vector3(transform.position.x, transform.position.y + 30f);
-            }
-        }
+        StartCoroutine(WaitAndReuse());
     }
 
     private void InitializeBackground()
     {
         transform.position = startPos;
+    }
+
+    /// <summary>
+    /// 이벤트 구독을 통해 캐릭터가 플랫폼을 올라가 카메라가 올라가면
+    /// 배경이 스크롤하여 자연스러운 배경 이동처럼 보이게 하는 함수
+    /// </summary>
+    /// <param name="destination"></param>
+    /// <param name="duration"></param>
+    private void ScrollBackground(float destination, float duration)
+    {
+        Vector3 newPosition = new Vector3(transform.position.x, transform.position.y + destination / 2, transform.position.z);
+        transform.DOMove(newPosition, duration).SetEase(Ease.OutCubic);
+    }
+
+    IEnumerator WaitAndReuse()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        // 카메라 범위 아래로 배경이 사라지면 위로 올려 재사용하는 코드
+        if (Application.isPlaying)
+        {
+            Vector3 camRange = cam.WorldToViewportPoint(transform.position);
+
+            if (camRange.y < 0)
+            {
+                transform.position = new Vector3(transform.position.x, transform.position.y + 30f, transform.position.z);
+            }
+        }
     }
 }
