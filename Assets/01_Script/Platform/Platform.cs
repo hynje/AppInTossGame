@@ -32,7 +32,7 @@ public class Platform : MonoBehaviour
     ///// </summary>
     private void OnBecameInvisible()
     {
-        if (Application.isPlaying)
+        if (Application.isPlaying && gameObject.activeInHierarchy)
         {
             float y = _cam.WorldToViewportPoint(transform.position).y;
             if (y < 0)
