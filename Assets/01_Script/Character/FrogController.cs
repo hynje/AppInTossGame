@@ -71,7 +71,7 @@ public class FrogController : MonoBehaviour
     
     [Header("Skin")]
     [SerializeField] private SpriteLibraryAsset[] skinAssets;
-    public enum SkinType { GreenFrog, PinkFrog }
+    public enum SkinType { GreenFrog, PinkFrog, Cat }
     private SkinType skinType;
     [SerializeField] SkinType selectedSkinAsset;
     
@@ -165,6 +165,7 @@ public class FrogController : MonoBehaviour
         {
             SkinType.GreenFrog => skinAssets[(int)newSkinType],
             SkinType.PinkFrog => skinAssets[(int)newSkinType],
+            SkinType.Cat => skinAssets[(int)newSkinType],
             _ => sl.spriteLibraryAsset
         };
     }

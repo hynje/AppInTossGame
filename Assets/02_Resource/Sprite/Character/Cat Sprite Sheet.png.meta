@@ -294,189 +294,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Character_Cat_Idle_0
+      name: Cat Sprite Sheet_Idle0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 288
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e43b69f656ced93d0800000000000000
-      internalID: -3198140239955184818
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_1
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 288
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea3e508e261facf80800000000000000
-      internalID: -8085384773888515154
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_2
-      rect:
-        serializedVersion: 2
-        x: 73
-        y: 288
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5b2c10a6bfe4f2750800000000000000
-      internalID: 6282326846927389365
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_3
-      rect:
-        serializedVersion: 2
-        x: 105
-        y: 288
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c3e19cfdfa2e7a6a0800000000000000
-      internalID: -6437927897301180868
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_4
-      rect:
-        serializedVersion: 2
-        x: 9
-        y: 256
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 96dad86cc44e93780800000000000000
-      internalID: -8702673786516951703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_5
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 256
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f419f6915c62b0520800000000000000
-      internalID: 2669269832124305743
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_6
-      rect:
-        serializedVersion: 2
-        x: 73
-        y: 256
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4ac9470247474e140800000000000000
-      internalID: 4748047949264886948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Idle_7
-      rect:
-        serializedVersion: 2
-        x: 105
-        y: 256
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c9c308d512007c9c0800000000000000
-      internalID: -3907154008418009956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_8
-      rect:
-        serializedVersion: 2
-        x: 9
+        x: 0
         y: 224
-        width: 13
-        height: 12
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -492,13 +316,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_9
+      name: Cat Sprite Sheet_Idle1
       rect:
         serializedVersion: 2
-        x: 41
+        x: 32
         y: 224
-        width: 13
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -514,13 +338,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_10
+      name: Cat Sprite Sheet_Idle2
       rect:
         serializedVersion: 2
-        x: 73
+        x: 64
         y: 224
-        width: 13
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -536,13 +360,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_11
+      name: Cat Sprite Sheet_Idle3
       rect:
         serializedVersion: 2
-        x: 105
+        x: 96
         y: 224
-        width: 13
-        height: 12
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -558,13 +382,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_12
+      name: Cat Sprite Sheet_Idle4
       rect:
         serializedVersion: 2
-        x: 9
+        x: 0
         y: 192
-        width: 13
-        height: 12
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -580,13 +404,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_13
+      name: Cat Sprite Sheet_Idle5
       rect:
         serializedVersion: 2
-        x: 41
+        x: 32
         y: 192
-        width: 13
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -602,13 +426,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_14
+      name: Cat Sprite Sheet_Idle6
       rect:
         serializedVersion: 2
-        x: 73
+        x: 64
         y: 192
-        width: 13
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -624,13 +448,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_15
+      name: Cat Sprite Sheet_Idle7
       rect:
         serializedVersion: 2
-        x: 105
+        x: 96
         y: 192
-        width: 13
-        height: 12
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -646,629 +470,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Character_Pressed_0
+      name: Cat Sprite Sheet_Dead0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 160
-        width: 13
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c24b99457a1f27ce0800000000000000
-      internalID: -1408798032432352212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Pressed_2
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 161
-        width: 14
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8f611278deb090fc0800000000000000
-      internalID: -3528275718265825544
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Pressed_3
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 163
-        width: 16
-        height: 9
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 13cc366af7c3319b0800000000000000
-      internalID: -5110674633185309647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_19
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 161
-        width: 16
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2e1c629b88a02d310800000000000000
-      internalID: 1428215614168023522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Pressed_1
-      rect:
-        serializedVersion: 2
-        x: 135
-        y: 160
-        width: 16
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9345c9074b92e2e20800000000000000
-      internalID: 3327643029633520697
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_21
-      rect:
-        serializedVersion: 2
-        x: 168
-        y: 161
-        width: 15
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4c6595960d376c560800000000000000
-      internalID: 7333676382177285828
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_22
-      rect:
-        serializedVersion: 2
-        x: 201
-        y: 162
-        width: 15
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 059437b373345c7f0800000000000000
-      internalID: -592993871429678768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_23
-      rect:
-        serializedVersion: 2
-        x: 234
-        y: 161
-        width: 13
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 468969300e398ac80800000000000000
-      internalID: -8311230521970091932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_24
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 128
-        width: 13
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4bfd8339f6dd6c570800000000000000
-      internalID: 8486714019107364788
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_25
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 131
-        width: 15
-        height: 9
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2f667f517cccbbe80800000000000000
-      internalID: -8161704744239798542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_26
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 132
-        width: 17
-        height: 9
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a9091c706ae7b7800800000000000000
-      internalID: 611221425998631066
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_27
-      rect:
-        serializedVersion: 2
-        x: 104
-        y: 131
-        width: 16
-        height: 9
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8957b7f043962b3b0800000000000000
-      internalID: -5498216522746989160
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_28
-      rect:
-        serializedVersion: 2
-        x: 137
-        y: 128
-        width: 14
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 353dcf42b09bcd9b0800000000000000
-      internalID: -5053961224300211373
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_29
-      rect:
-        serializedVersion: 2
-        x: 169
-        y: 129
-        width: 14
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f2198e3b6c8d17960800000000000000
-      internalID: 7598092394284224815
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_30
-      rect:
-        serializedVersion: 2
-        x: 202
-        y: 131
-        width: 13
-        height: 9
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8541fb039bcd4fb60800000000000000
-      internalID: 7779085144320578648
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_31
-      rect:
-        serializedVersion: 2
-        x: 234
-        y: 129
-        width: 13
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d760e331824a22780800000000000000
-      internalID: -8709218237352638851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_32
-      rect:
-        serializedVersion: 2
-        x: 8
-        y: 96
-        width: 16
-        height: 8
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d33be8a981d8ea360800000000000000
-      internalID: 7182833592514294589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_33
-      rect:
-        serializedVersion: 2
-        x: 40
-        y: 96
-        width: 16
-        height: 8
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d77ec83c983e63920800000000000000
-      internalID: 2969811185128236925
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_34
-      rect:
-        serializedVersion: 2
-        x: 72
-        y: 96
-        width: 16
-        height: 8
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 34970c0405696fdb0800000000000000
-      internalID: -4758450684842444477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_35
-      rect:
-        serializedVersion: 2
-        x: 104
-        y: 96
-        width: 16
-        height: 8
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1256552635bbc5640800000000000000
-      internalID: 5070133247318779169
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_36
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 64
-        width: 13
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7cdb39331f6f1ef40800000000000000
-      internalID: 5756153314569076167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_37
-      rect:
-        serializedVersion: 2
-        x: 42
-        y: 64
-        width: 13
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d4ec5507c263e8ca0800000000000000
-      internalID: -6012808888001900979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_38
-      rect:
-        serializedVersion: 2
-        x: 75
-        y: 64
-        width: 13
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 04c0528dfa3dff310800000000000000
-      internalID: 1441103157980892224
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_39
-      rect:
-        serializedVersion: 2
-        x: 106
-        y: 64
-        width: 15
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5b18954dd8e135f30800000000000000
-      internalID: 4563024441958302133
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_40
-      rect:
-        serializedVersion: 2
-        x: 138
-        y: 64
-        width: 14
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5c5732a408fbd9470800000000000000
-      internalID: 8403083037463770565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_41
-      rect:
-        serializedVersion: 2
-        x: 170
-        y: 64
-        width: 13
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1952362891458c80800000000000000
-      internalID: -8321172614765455077
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_42
-      rect:
-        serializedVersion: 2
-        x: 9
+        x: 64
         y: 32
-        width: 12
-        height: 12
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 07aec4b59761cb530800000000000000
-      internalID: 3871994490110405232
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Jump
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 32
-        width: 15
-        height: 16
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4a31f1f89a0aa0a10800000000000000
-      internalID: 1876488844864328612
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_44
-      rect:
-        serializedVersion: 2
-        x: 73
-        y: 35
-        width: 15
-        height: 14
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1284,101 +492,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Character_Cat_Fall
+      name: Cat Sprite Sheet_Dead1
       rect:
         serializedVersion: 2
-        x: 105
-        y: 36
-        width: 14
-        height: 14
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 71b91e35c982b11a0800000000000000
-      internalID: -6837826957344662761
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Landing_0
-      rect:
-        serializedVersion: 2
-        x: 137
+        x: 224
         y: 32
-        width: 13
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f098b7b58793205b0800000000000000
-      internalID: -5403693413797492465
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Landing_1
-      rect:
-        serializedVersion: 2
-        x: 169
-        y: 32
-        width: 13
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 48c5083051a87c270800000000000000
-      internalID: 8270731063546895492
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Character_Cat_Landing_2
-      rect:
-        serializedVersion: 2
-        x: 201
-        y: 32
-        width: 13
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 70dbce814076eb620800000000000000
-      internalID: 2791782086311984391
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_49
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 0
-        width: 13
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1394,13 +514,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_50
+      name: Cat Sprite Sheet_Pressed0
       rect:
         serializedVersion: 2
-        x: 41
+        x: 0
         y: 0
-        width: 15
-        height: 10
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1416,35 +536,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_51
+      name: Cat Sprite Sheet_Pressed1
       rect:
         serializedVersion: 2
-        x: 73
+        x: 64
         y: 0
-        width: 15
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d1f021e08751530b0800000000000000
-      internalID: -5749665743892246755
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_52
-      rect:
-        serializedVersion: 2
-        x: 105
-        y: 0
-        width: 15
-        height: 10
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1460,35 +558,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_53
+      name: Cat Sprite Sheet_Pressed2
       rect:
         serializedVersion: 2
-        x: 135
+        x: 128
         y: 0
-        width: 17
-        height: 11
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ca99185ac4c0514b0800000000000000
-      internalID: -5470452649037817428
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_54
-      rect:
-        serializedVersion: 2
-        x: 167
-        y: 0
-        width: 17
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1504,35 +580,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cat Sprite Sheet_55
+      name: Cat Sprite Sheet_Pressed3
       rect:
         serializedVersion: 2
-        x: 201
+        x: 192
         y: 0
-        width: 15
-        height: 10
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fa206064a71c7e160800000000000000
-      internalID: 7054820072204141231
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cat Sprite Sheet_56
-      rect:
-        serializedVersion: 2
-        x: 234
-        y: 0
-        width: 13
-        height: 11
+        width: 32
+        height: 32
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1543,6 +597,116 @@ TextureImporter:
       bones: []
       spriteID: 80dddc0b8ca2635d0800000000000000
       internalID: -3083229853440418552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat Sprite Sheet_Jump
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e0dff520e2044c6193c2fdca6d723f9
+      internalID: 1657570524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat Sprite Sheet_Fall
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d9b51dcf03e48ee85668b26dd23819
+      internalID: 461069709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat Sprite Sheet_Landing0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 32
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7568230d8cb96409e9d2ebb9880e6072
+      internalID: 630305805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat Sprite Sheet_Landing1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 32
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26becc261fdda4d75b0a93cdbbe9351d
+      internalID: 1129541321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat Sprite Sheet_Landing2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 32
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6631ec640513743a580fb413a53a64c9
+      internalID: -1473005475
       vertices: []
       indices: 
       edges: []
@@ -1561,15 +725,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Cat Sprite Sheet_10: -3888352909816150408
-      Cat Sprite Sheet_11: 7450207527434579333
-      Cat Sprite Sheet_12: 8050233002413941646
-      Cat Sprite Sheet_13: 3289041812342118043
-      Cat Sprite Sheet_14: -6595367500878952511
-      Cat Sprite Sheet_15: -9144848080983089650
+      Cat Sprite Sheet_16: 879377770
+      Cat Sprite Sheet_17: 171207585
+      Cat Sprite Sheet_18: 551736487
       Cat Sprite Sheet_19: 1428215614168023522
+      Cat Sprite Sheet_20: -934080512
       Cat Sprite Sheet_21: 7333676382177285828
       Cat Sprite Sheet_22: -592993871429678768
       Cat Sprite Sheet_23: -8311230521970091932
@@ -1579,6 +741,7 @@ TextureImporter:
       Cat Sprite Sheet_27: -5498216522746989160
       Cat Sprite Sheet_28: -5053961224300211373
       Cat Sprite Sheet_29: 7598092394284224815
+      Cat Sprite Sheet_3: 600847926
       Cat Sprite Sheet_30: 7779085144320578648
       Cat Sprite Sheet_31: -8709218237352638851
       Cat Sprite Sheet_32: 7182833592514294589
@@ -1592,34 +755,34 @@ TextureImporter:
       Cat Sprite Sheet_40: 8403083037463770565
       Cat Sprite Sheet_41: -8321172614765455077
       Cat Sprite Sheet_42: 3871994490110405232
-      Cat Sprite Sheet_44: -2870838284671053672
-      Cat Sprite Sheet_49: -2725485676893061207
-      Cat Sprite Sheet_50: -6088386225155938815
+      Cat Sprite Sheet_46: 563813112
+      Cat Sprite Sheet_47: 1416900258
+      Cat Sprite Sheet_48: -867828862
       Cat Sprite Sheet_51: -5749665743892246755
-      Cat Sprite Sheet_52: 3724745331111355787
       Cat Sprite Sheet_53: -5470452649037817428
-      Cat Sprite Sheet_54: -6919130230713360175
       Cat Sprite Sheet_55: 7054820072204141231
-      Cat Sprite Sheet_56: -3083229853440418552
-      Cat Sprite Sheet_8: 8507631493772405997
-      Cat Sprite Sheet_9: -7104921894174400132
-      Character_Cat_Fall: -6837826957344662761
-      Character_Cat_Idle_0: -3198140239955184818
-      Character_Cat_Idle_1: -8085384773888515154
-      Character_Cat_Idle_2: 6282326846927389365
-      Character_Cat_Idle_3: -6437927897301180868
-      Character_Cat_Idle_4: -8702673786516951703
-      Character_Cat_Idle_5: 2669269832124305743
-      Character_Cat_Idle_6: 4748047949264886948
-      Character_Cat_Idle_7: -3907154008418009956
-      Character_Cat_Jump: 1876488844864328612
-      Character_Cat_Landing_0: -5403693413797492465
-      Character_Cat_Landing_1: 8270731063546895492
-      Character_Cat_Landing_2: 2791782086311984391
-      Character_Pressed_0: -1408798032432352212
-      Character_Pressed_1: 3327643029633520697
-      Character_Pressed_2: -3528275718265825544
-      Character_Pressed_3: -5110674633185309647
+      Cat Sprite Sheet_57: 1066670932
+      Cat Sprite Sheet_6: -1567153792
+      Cat Sprite Sheet_7: 1251047460
+      Cat Sprite Sheet_Dead0: -2870838284671053672
+      Cat Sprite Sheet_Dead1: -2725485676893061207
+      Cat Sprite Sheet_Fall: 461069709
+      Cat Sprite Sheet_Idle0: 8507631493772405997
+      Cat Sprite Sheet_Idle1: -7104921894174400132
+      Cat Sprite Sheet_Idle2: -3888352909816150408
+      Cat Sprite Sheet_Idle3: 7450207527434579333
+      Cat Sprite Sheet_Idle4: 8050233002413941646
+      Cat Sprite Sheet_Idle5: 3289041812342118043
+      Cat Sprite Sheet_Idle6: -6595367500878952511
+      Cat Sprite Sheet_Idle7: -9144848080983089650
+      Cat Sprite Sheet_Jump: 1657570524
+      Cat Sprite Sheet_Landing0: 671472948
+      Cat Sprite Sheet_Landing1: 1129541321
+      Cat Sprite Sheet_Landing2: 1271305654
+      Cat Sprite Sheet_Pressed0: -6088386225155938815
+      Cat Sprite Sheet_Pressed1: 3724745331111355787
+      Cat Sprite Sheet_Pressed2: -6919130230713360175
+      Cat Sprite Sheet_Pressed3: -3083229853440418552
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
