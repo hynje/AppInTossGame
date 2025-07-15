@@ -73,7 +73,8 @@ MonoBehaviour:
   skinAssets:
   - {fileID: 7108339969198208228, guid: 91b922101047d41a0a1dfa4c360b335c, type: 3}
   - {fileID: 7108339969198208228, guid: 3693099812aee462ba38baf7e98e3ba0, type: 3}
-  selectedSkinAsset: 1
+  - {fileID: 7108339969198208228, guid: 324297d44d9fe4aabae3103a0c405e3b, type: 3}
+  selectedSkinAsset: 2
 --- !u!212 &3114020011160772329
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -215,10 +216,10 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.25904194}
+  m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
