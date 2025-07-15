@@ -38,8 +38,10 @@ public class CameraFollower : MonoBehaviour
         
         if (moveCoroutine != null) StopCoroutine(moveCoroutine);
         moveCoroutine = StartCoroutine(MoveCameraCoroutine(targetPos));
+
+        float oldPosY = transform.position.y;
             
-        moveCamera?.Invoke(newY, moveDuration);
+        moveCamera?.Invoke(targetPos.y-oldPosY, moveDuration);
     }
     
     private IEnumerator MoveCameraCoroutine(Vector3 destination)
