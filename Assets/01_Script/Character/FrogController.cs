@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.U2D.Animation;
 
 public class FrogController : MonoBehaviour
 {
@@ -45,6 +46,7 @@ public class FrogController : MonoBehaviour
     private Rigidbody2D rb;
     private BoxCollider2D playerCollider;
     private SpriteRenderer sr;
+    private SpriteLibrary sl;
     private Animator anim;
 
     private Camera mainCamera;
@@ -64,15 +66,22 @@ public class FrogController : MonoBehaviour
     private Vector3 savedPosition;
     private const int MultiScore = 2;
 
-    [Header("VFX")]
+    [Header("VFX")] 
     [SerializeField] private Animator jumpVFX;
-    //[SerializeField] private ParticleSystem landVFX;
-
+    
+    [Header("Skin")]
+    [SerializeField] private SpriteLibraryAsset[] skinAssets;
+    public enum SkinType { GreenFrog, PinkFrog }
+    private SkinType skinType;
+    [SerializeField] SkinType selectedSkinAsset;
+    
+    
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         playerCollider = GetComponent<BoxCollider2D>();
         sr = GetComponent<SpriteRenderer>();
+        sl = GetComponent<SpriteLibrary>();
         anim = GetComponent<Animator>();
         mainCamera = Camera.main;
         cameraFollower = mainCamera?.GetComponent<CameraFollower>();
@@ -80,6 +89,7 @@ public class FrogController : MonoBehaviour
 
     private void Start()
     {
+        ChangeCharacterSkin(selectedSkinAsset);
         GameManager.I.OnRestart += InitFrog;
         dotCount = baseDotCount;
         GameObject dotParentObj = GameObject.Find("DotParent");
@@ -131,6 +141,9 @@ public class FrogController : MonoBehaviour
 
     private void InitFrog()
     {
+        // todo : 현재는 테스트용 
+        ChangeCharacterSkin(selectedSkinAsset);
+            
         cameraFollower.ResetCamera();
         transform.position = startPosition;
 
@@ -146,6 +159,16 @@ public class FrogController : MonoBehaviour
         savedPosition = transform.position; // 초기 위치 저장
     }
 
+    public void ChangeCharacterSkin(SkinType newSkinType)
+    {
+        sl.spriteLibraryAsset = newSkinType switch
+        {
+            SkinType.GreenFrog => skinAssets[(int)newSkinType],
+            SkinType.PinkFrog => skinAssets[(int)newSkinType],
+            _ => sl.spriteLibraryAsset
+        };
+    }
+    
     private void SetState(State newState)
     {
         if (state == newState) return; // 동일한 상태로의 전환은 무시
