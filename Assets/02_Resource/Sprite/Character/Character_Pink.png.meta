@@ -1,0 +1,868 @@
+fileFormatVersion: 2
+guid: d19154828a7d24745857df7b3baa3782
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4877787488769353125
+    second: froglet_frog_pink_sheet_all_0
+  - first:
+      213: -1033339069293314458
+    second: froglet_frog_pink_sheet_all_1
+  - first:
+      213: 8539520371618986180
+    second: froglet_frog_pink_sheet_all_2
+  - first:
+      213: 4695656130480497587
+    second: froglet_frog_pink_sheet_all_3
+  - first:
+      213: -3515939506452855043
+    second: froglet_frog_pink_sheet_all_4
+  - first:
+      213: -2559456144617126219
+    second: froglet_frog_pink_sheet_all_5
+  - first:
+      213: -1946835375979123099
+    second: froglet_frog_pink_sheet_all_6
+  - first:
+      213: -3042099689967857030
+    second: froglet_frog_pink_sheet_all_7
+  - first:
+      213: 6187547892835918216
+    second: froglet_frog_pink_sheet_all_8
+  - first:
+      213: -2930690528996805370
+    second: froglet_frog_pink_sheet_all_9
+  - first:
+      213: -1349628413939122865
+    second: froglet_frog_pink_sheet_all_10
+  - first:
+      213: -3714390260527865179
+    second: froglet_frog_pink_sheet_all_11
+  - first:
+      213: 2708602680598666566
+    second: froglet_frog_pink_sheet_all_12
+  - first:
+      213: -603037708008304397
+    second: froglet_frog_pink_sheet_all_13
+  - first:
+      213: -4543728175954787565
+    second: froglet_frog_pink_sheet_all_14
+  - first:
+      213: -4496068650820976584
+    second: froglet_frog_pink_sheet_all_15
+  - first:
+      213: 8377633381684223826
+    second: froglet_frog_pink_sheet_all_16
+  - first:
+      213: 5650291490544068817
+    second: froglet_frog_pink_sheet_all_17
+  - first:
+      213: -6694906512197706409
+    second: froglet_frog_pink_sheet_all_18
+  - first:
+      213: 3929585531036913976
+    second: froglet_frog_pink_sheet_all_19
+  - first:
+      213: -3676510931987357403
+    second: froglet_frog_pink_sheet_all_20
+  - first:
+      213: 6812405702184645847
+    second: froglet_frog_pink_sheet_all_21
+  - first:
+      213: 8469971102715062584
+    second: froglet_frog_pink_sheet_all_22
+  - first:
+      213: -3340540664073786912
+    second: froglet_frog_pink_sheet_all_23
+  - first:
+      213: -5328290360231247044
+    second: froglet_frog_pink_sheet_all_24
+  - first:
+      213: 3189343453224122362
+    second: froglet_frog_pink_sheet_all_25
+  - first:
+      213: -8519458541730009831
+    second: froglet_frog_pink_sheet_all_26
+  - first:
+      213: -5978252559934858153
+    second: froglet_frog_pink_sheet_all_27
+  - first:
+      213: 462780718316392703
+    second: froglet_frog_pink_sheet_all_28
+  - first:
+      213: -2187840594625873185
+    second: froglet_frog_pink_sheet_all_29
+  - first:
+      213: 5497305865216556955
+    second: froglet_frog_pink_sheet_all_30
+  - first:
+      213: -2561069144076963361
+    second: froglet_frog_pink_sheet_all_31
+  - first:
+      213: 2166718259192377409
+    second: froglet_frog_pink_sheet_all_32
+  - first:
+      213: 2627367804372477006
+    second: froglet_frog_pink_sheet_all_33
+  - first:
+      213: -6959420573612194163
+    second: froglet_frog_pink_sheet_all_34
+  - first:
+      213: -4809702951321335280
+    second: froglet_frog_pink_sheet_all_35
+  - first:
+      213: -8651524279992378658
+    second: froglet_frog_pink_sheet_all_36
+  - first:
+      213: -5408096050963937392
+    second: froglet_frog_pink_sheet_all_37
+  - first:
+      213: -5476559860365485369
+    second: froglet_frog_pink_sheet_all_38
+  - first:
+      213: -4889323213070751058
+    second: froglet_frog_pink_sheet_all_39
+  - first:
+      213: -4176709608895501552
+    second: froglet_frog_pink_sheet_all_40
+  - first:
+      213: -4221252401762418946
+    second: froglet_frog_pink_sheet_all_41
+  - first:
+      213: 929372857489067898
+    second: froglet_frog_pink_sheet_all_42
+  - first:
+      213: -872761197128801644
+    second: froglet_frog_pink_sheet_all_43
+  - first:
+      213: -7475258937558005251
+    second: froglet_frog_pink_sheet_all_44
+  - first:
+      213: 2939797157778719257
+    second: froglet_frog_pink_sheet_all_45
+  - first:
+      213: 3330843137595788622
+    second: froglet_frog_pink_sheet_all_46
+  - first:
+      213: -4909764556749059915
+    second: froglet_frog_pink_sheet_all_47
+  - first:
+      213: -2776398837065233453
+    second: froglet_frog_pink_sheet_all_48
+  - first:
+      213: 8563365559628708112
+    second: froglet_frog_pink_sheet_all_49
+  - first:
+      213: 5124301669417873333
+    second: froglet_frog_pink_sheet_all_50
+  - first:
+      213: 6387818314946631724
+    second: froglet_frog_pink_sheet_all_51
+  - first:
+      213: 2828139529344994544
+    second: froglet_frog_pink_sheet_all_52
+  - first:
+      213: -3885470561895758940
+    second: froglet_frog_pink_sheet_all_53
+  - first:
+      213: 4676628936720889931
+    second: froglet_frog_pink_sheet_all_54
+  - first:
+      213: 8987192818737004780
+    second: froglet_frog_pink_sheet_all_55
+  - first:
+      213: 2549314401894563838
+    second: froglet_frog_pink_sheet_all_56
+  - first:
+      213: 620036485877698217
+    second: froglet_frog_pink_sheet_all_57
+  - first:
+      213: -9080797840247286248
+    second: froglet_frog_pink_sheet_all_58
+  - first:
+      213: -907751182682212626
+    second: froglet_frog_pink_sheet_all_59
+  - first:
+      213: 4487623234804485656
+    second: froglet_frog_pink_sheet_all_60
+  - first:
+      213: 8879860662114300186
+    second: froglet_frog_pink_sheet_all_61
+  - first:
+      213: 2997831803803039938
+    second: froglet_frog_pink_sheet_all_62
+  - first:
+      213: 6224000371727518533
+    second: froglet_frog_pink_sheet_all_63
+  - first:
+      213: 1999138258551930359
+    second: froglet_frog_pink_sheet_all_64
+  - first:
+      213: 8439133970546140133
+    second: froglet_frog_pink_sheet_all_65
+  - first:
+      213: 6798018827178747117
+    second: froglet_frog_pink_sheet_all_66
+  - first:
+      213: -1366543854284002376
+    second: froglet_frog_pink_sheet_all_67
+  - first:
+      213: 1020626453172889487
+    second: froglet_frog_pink_sheet_all_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Character_Pink_Idle0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50fe7ed11d97340c6b24b2d0a3eed64b
+      internalID: -25220844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 565b25024ed5247a4bc92f42d1ff1943
+      internalID: -1344672596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4855976fd20cd4c76b7e617fd156b2f2
+      internalID: 1944625354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29294fe97a38c4101a123153e162afd1
+      internalID: 2081094326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a8dc5f18edb4339a1e45b4c3f9bbb6
+      internalID: 239038547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4d8e14330249498f810b658b4a98022
+      internalID: 1684058108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7da9d744a69d84046993f40af14cf621
+      internalID: -1057414208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Idle7
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1261fa05bb7bf43f58b3ef78e67fbfc2
+      internalID: 619349425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Pressed0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5362ebbe3fa0d4b7d8cf745021485994
+      internalID: 1022489849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Pressed1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32f68098dfbfd46c99cb8742bf1e1d50
+      internalID: 1507523476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Pressed2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3036bbbbd00d479393c0cf8988742f2
+      internalID: -733572590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Jump
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0259c220ba8df41ecb48883049f3f524
+      internalID: -1975128317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Fall
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 114
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f206440e25b14fce852a688906c1ecf
+      internalID: 2139990543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Landing0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97d386606adcb41fc846fb688e5528b6
+      internalID: 606494279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Landing1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e1bb29672a3e48c3928c87093dd7378
+      internalID: -278968704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Landing2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff8cf376aa6c54fec980755c955728b0
+      internalID: 112176796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Pressed3
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a9c5f136e7f043978529f87eed84a41
+      internalID: -1916521218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Dead0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d786b84278874b788e4bc66b71aec3b
+      internalID: -660856968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Dead2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e9bf800c5a241b3ba8cb467de3594e
+      internalID: 1560979587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character_Pink_Dead1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c6fadf6be494c168c27f20f317a957
+      internalID: -1542994607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9529bfd97f52a4a4eb952495ca23d6cc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      - key: SpriteEditor.SliceOnImport
+        value: False
+    nameFileIdTable:
+      Character_Ping_13: -904386828
+      Character_Ping_14: -1142167407
+      Character_Ping_19: -1088468376
+      Character_Ping_20: 1109439176
+      Character_Ping_21: -903678341
+      Character_Ping_22: 2070480287
+      Character_Ping_23: -2078839677
+      Character_Ping_24: 578269305
+      Character_Ping_25: -2066350747
+      Character_Ping_26: 466750480
+      Character_Ping_27: -176578198
+      Character_Ping_28: 1471458829
+      Character_Ping_29: 1109494321
+      Character_Ping_30: 1834553950
+      Character_Ping_31: -357624033
+      Character_Ping_32: 1518507212
+      Character_Ping_33: -1444224986
+      Character_Ping_34: -249990050
+      Character_Ping_35: -1849690982
+      Character_Ping_36: -1709755711
+      Character_Ping_37: -1756780064
+      Character_Ping_38: 1119475924
+      Character_Ping_39: -714724455
+      Character_Ping_40: 698939646
+      Character_Ping_41: 777384673
+      Character_Ping_42: 507780551
+      Character_Ping_43: 1990059895
+      Character_Ping_44: -274974840
+      Character_Ping_45: 453948585
+      Character_Ping_46: 1611247072
+      Character_Ping_47: 702616097
+      Character_Ping_48: -920140156
+      Character_Ping_49: 780791203
+      Character_Ping_50: 1212909121
+      Character_Ping_51: 1741966351
+      Character_Ping_52: -699941792
+      Character_Ping_53: 1467733942
+      Character_Ping_54: 225475879
+      Character_Ping_55: 1873479237
+      Character_Ping_56: -1273482233
+      Character_Ping_57: 775221293
+      Character_Ping_58: -385929210
+      Character_Ping_59: 1928109044
+      Character_Ping_61: -1304424649
+      Character_Ping_62: -888251753
+      Character_Ping_63: -1259907281
+      Character_Ping_64: -689565103
+      Character_Ping_65: 2085158805
+      Character_Ping_66: -2007130535
+      Character_Ping_67: 2059795984
+      Character_Ping_69: -2020346972
+      Character_Ping_70: 1413734203
+      Character_Ping_71: -886052504
+      Character_Ping_72: 1671707641
+      Character_Pink_Dead0: -660856968
+      Character_Pink_Dead1: -1542994607
+      Character_Pink_Dead2: 1560979587
+      Character_Pink_Fall: 2139990543
+      Character_Pink_Idle0: -25220844
+      Character_Pink_Idle1: -1344672596
+      Character_Pink_Idle2: 1944625354
+      Character_Pink_Idle3: 2081094326
+      Character_Pink_Idle4: 239038547
+      Character_Pink_Idle5: 1684058108
+      Character_Pink_Idle6: -1057414208
+      Character_Pink_Idle7: 619349425
+      Character_Pink_Jump: -1975128317
+      Character_Pink_Landing0: 606494279
+      Character_Pink_Landing1: -278968704
+      Character_Pink_Landing2: 112176796
+      Character_Pink_Pressed0: 1022489849
+      Character_Pink_Pressed1: 1507523476
+      Character_Pink_Pressed2: -733572590
+      Character_Pink_Pressed3: -1916521218
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

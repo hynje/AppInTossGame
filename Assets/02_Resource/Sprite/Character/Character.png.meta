@@ -519,7 +519,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Character_Press_0
+      name: Character_Pressed_0
       rect:
         serializedVersion: 2
         x: 0
@@ -541,7 +541,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Character_Press_1
+      name: Character_Pressed_1
       rect:
         serializedVersion: 2
         x: 16
@@ -563,7 +563,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Character_Pressed_0
+      name: Character_Pressed_2
       rect:
         serializedVersion: 2
         x: 32
@@ -695,7 +695,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Character_Pressed_1
+      name: Character_Pressed_3
       rect:
         serializedVersion: 2
         x: 32
@@ -864,10 +864,10 @@ TextureImporter:
       Character_Landing_0: 1737412558246731724
       Character_Landing_1: -7904700090360122693
       Character_Landing_2: 2250609068651981613
-      Character_Press_0: 3663873800218158768
-      Character_Press_1: 1879468920936531165
-      Character_Pressed_0: 40843185749886244
-      Character_Pressed_1: 7939121506629780653
+      Character_Pressed_0: 3663873800218158768
+      Character_Pressed_1: 1879468920936531165
+      Character_Pressed_2: 40843185749886244
+      Character_Pressed_3: 7939121506629780653
       Character_Pressed_5: -154006226611386810
       Character_Pressed_6: -5638898302856167017
       Character_Pressed_7: -5537005245035792594
