@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SocialPlatforms.Impl;
@@ -8,14 +9,15 @@ public class UIManager : MonoBehaviour
     #region VARIABLES
     [Header("UI ���")]
     private UI_Title        _title;
-    private UI_Tutorial    _tutorial;
+    private UI_Tutorial     _tutorial;
     private UI_InGame       _inGame;
     private UI_GameOver     _gameOver;
     private UI_SettingPanel _settingPanel;
+    private UI_Market       _market;
 
     [Header("��ư")]
     private Button _settingButton;
-    private Button _exitButton;
+    private Button _marketButton;
     #endregion
 
 
@@ -38,12 +40,17 @@ public class UIManager : MonoBehaviour
         _gameOver = transform.GetChild(3).GetComponent<UI_GameOver>();
         _gameOver.SetManager(this);
 
-
         _settingPanel = transform.GetChild(4).GetComponent<UI_SettingPanel>();
         _settingPanel.SetManager(this);
 
-        _settingButton = transform.GetChild(5).GetComponent<Button>();
+        _market = transform.GetChild(5).GetComponent<UI_Market>();
+        _market.SetManager(this);
+
+        _settingButton = transform.GetChild(6).GetComponent<Button>();
         _settingButton.onClick.AddListener(OnSettingButtonClick);
+
+        _marketButton = transform.GetChild(7).GetComponent<Button>();
+        _marketButton.onClick.AddListener(OnMarketButtonClick);
     }
 
     private void Start()
@@ -67,8 +74,22 @@ public class UIManager : MonoBehaviour
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
     }
 
+    public void OnMarketButtonClick()
+    {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
+        _market.gameObject.SetActive(!_market.gameObject.activeSelf);
+    }
+
+    public void OnItemButtonClick(KeyValuePair<string, int> kvp)
+    {
+        GameManager.I.OnItemButtonClick(kvp);
+    }
+
     public void OpenTutorial()
     {
+        _marketButton.gameObject.SetActive(false);
+
         _title.gameObject.SetActive(false);
 
         // ── 인게임 바로 ON ───────────────────────────────
@@ -96,6 +117,7 @@ public class UIManager : MonoBehaviour
         _tutorial.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
+        _marketButton.gameObject.SetActive(false);
 
         GameManager.I.Restart();
     }
@@ -108,6 +130,8 @@ public class UIManager : MonoBehaviour
         _gameOver.gameObject.SetActive(true);
         _gameOver.SetScore(GameManager.I.CurrentScore);
         _gameOver.SetHighScore(GameManager.I.HighScore);
+
+        _marketButton.gameObject.SetActive(true);
     }
 
     // GameManager�� �����
