@@ -5284,7 +5284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1194171623}
   moveDuration: 0.3
-  offsetY: 3
+  offsetY: 4
   startPosition: {x: 0, y: 0, z: -10}
   moveCurve:
     serializedVersion: 2
@@ -7864,6 +7864,10 @@ PrefabInstance:
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: selectedSkinAsset
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character
@@ -7907,6 +7911,10 @@ PrefabInstance:
     - target: {fileID: 3632335078511139560, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269698863126689722, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
