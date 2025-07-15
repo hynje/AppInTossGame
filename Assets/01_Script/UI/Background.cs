@@ -52,8 +52,8 @@ public class Background : MonoBehaviour
     /// <param name="duration"></param>
     private void ScrollBackground(float destination, float duration)
     {
-        Vector3 newPosition = new Vector3(transform.position.x, transform.position.y + destination / 2, transform.position.z);
-        transform.DOMove(newPosition, duration).SetEase(Ease.OutCubic);
+        Vector3 newPosition = new Vector3(transform.position.x, transform.position.y + destination * 3 / 4, transform.position.z);
+        transform.DOMove(newPosition, duration).SetEase(Ease.OutSine);
     }
 
     IEnumerator WaitAndReuse()
