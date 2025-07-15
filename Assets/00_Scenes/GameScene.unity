@@ -5284,7 +5284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1194171623}
   moveDuration: 0.3
-  offsetY: 3
+  offsetY: 4
   startPosition: {x: 0, y: 0, z: -10}
   moveCurve:
     serializedVersion: 2
