@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^0.0.30"
+  },
+  "name": "hypergame_1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "bedrock dev",
+    "build": "bedrock build",
+    "deploy": "ait deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ocy-likelion/HyperGame_1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ocy-likelion/HyperGame_1/issues"
+  },
+  "homepage": "https://github.com/ocy-likelion/HyperGame_1#readme"
+}

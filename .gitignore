@@ -68,6 +68,10 @@ crashlytics-build.properties
 # JetBrains Rider / IntelliJ
 .idea/
 
+node_modules/
+TemplateData/
+
+
 # Packed Addressables
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 
@@ -84,3 +88,5 @@ Assets/ImportedAssets/VSeries/vInspector/vInspector Data.asset
 Assets/ImportedAssets/VSeries/vInspector/vInspector Data.asset.meta
 Assets/ImportedAssets/VSeries/vFolders/vFolders Palette.asset.meta
 Assets/ImportedAssets/VSeries/vFolders/vFolders Palette.asset
+
+.bedrock
