@@ -140,6 +140,8 @@ public class AudioManager : MonoBehaviour
     {
         muteBgm = onOff;
         bgmSource.mute = muteBgm;
+        if (!muteBgm && !bgmSource.isPlaying && bgmSource.clip != null)
+            bgmSource.Play();
         PlayerPrefs.SetInt(KEY_MUTE_BGM, muteBgm ? 1 : 0);
         PlayerPrefs.Save();
         //if (muteBgm) bgmSource.Stop();
