@@ -91,6 +91,7 @@ public class FrogController : MonoBehaviour
     {
         ChangeCharacterSkin(selectedSkinAsset);
         GameManager.I.OnRestart += InitFrog;
+        GameManager.I.OnCharacterSkinChanged += ChangeCharacterSkin;
         dotCount = baseDotCount;
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
@@ -141,9 +142,6 @@ public class FrogController : MonoBehaviour
 
     private void InitFrog()
     {
-        // todo : 현재는 테스트용 
-        ChangeCharacterSkin(selectedSkinAsset);
-            
         cameraFollower.ResetCamera();
         transform.position = startPosition;
 
