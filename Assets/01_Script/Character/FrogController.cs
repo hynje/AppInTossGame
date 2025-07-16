@@ -159,13 +159,19 @@ public class FrogController : MonoBehaviour
 
     public void ChangeCharacterSkin(SkinType newSkinType)
     {
-        sl.spriteLibraryAsset = newSkinType switch
+        selectedSkinAsset = newSkinType;
+        switch (newSkinType)
         {
-            SkinType.GreenFrog => skinAssets[(int)newSkinType],
-            SkinType.PinkFrog => skinAssets[(int)newSkinType],
-            SkinType.Cat => skinAssets[(int)newSkinType],
-            _ => sl.spriteLibraryAsset
-        };
+            case SkinType.GreenFrog:
+                sl.spriteLibraryAsset = skinAssets[0];
+                break;
+            case SkinType.PinkFrog:
+                sl.spriteLibraryAsset = skinAssets[1];
+                break;
+            case SkinType.Cat:
+                sl.spriteLibraryAsset = skinAssets[2];
+                break;
+        }
     }
     
     private void SetState(State newState)
@@ -238,7 +244,7 @@ public class FrogController : MonoBehaviour
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
 
-            switch (skinType)
+            switch (selectedSkinAsset)
             {
                 case SkinType.GreenFrog:
                     AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
