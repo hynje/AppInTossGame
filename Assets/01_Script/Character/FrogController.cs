@@ -239,7 +239,19 @@ public class FrogController : MonoBehaviour
         {
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
-            AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
+
+            switch (skinType)
+            {
+                case SkinType.GreenFrog:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
+                    break;
+                case SkinType.PinkFrog:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
+                    break;
+                case SkinType.Cat:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Meow);
+                    break;
+            }
         }
     }
 
