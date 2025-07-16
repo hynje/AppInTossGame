@@ -26,6 +26,7 @@ public class AudioBase
             public const string Jump = "jump";
             public const string Collision = "collision";
             public const string Crawk = "crawk";
+            public const string Meow = "meow";
             public const string Death = "DeathSound";
         }
 

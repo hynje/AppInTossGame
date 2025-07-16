@@ -7860,6 +7860,10 @@ PrefabInstance:
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: selectedSkinAsset
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character

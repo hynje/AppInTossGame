@@ -9,7 +9,8 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         I = this;                             // 단일 씬이라 중복 걱정 없음
-        _highScore = PlayerPrefs.GetInt(Key, 0);
+        _highScore = PlayerPrefs.GetInt(KeyHighScore, 0);
+        Gold       = PlayerPrefs.GetInt(KeyGold, 0);
         SoftReset();                          // 첫 로딩도 초기화
         AudioManager.PlayBgm(AudioBase.BGM.Main);
     }
@@ -17,10 +18,14 @@ public class GameManager : MonoBehaviour
     /* ---------- 상태 ---------- */
     public  int  CurrentScore { get; private set; }
     public  int  HighScore    => _highScore;
+    
+    public  int  Gold         { get; private set; }
     public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
     public event Action<int> OnHighScoreChanged;
+    
+    public event Action<int> OnGoldChanged;
     public event Action      OnGameOver;
 
     public event Action OnRestart;
@@ -42,7 +47,7 @@ public class GameManager : MonoBehaviour
         if (CurrentScore > _highScore)
         {
             _highScore = CurrentScore;
-            PlayerPrefs.SetInt(Key, _highScore);
+            PlayerPrefs.SetInt(KeyHighScore, _highScore);
             PlayerPrefs.Save();              // WebGL flush
             OnHighScoreChanged?.Invoke(_highScore);
         }
@@ -52,6 +57,14 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
         IsGameOver = true;
+        
+        // 골드 추가
+        Gold += CurrentScore; 
+        PlayerPrefs.SetInt(KeyGold, Gold);
+        PlayerPrefs.Save();
+        OnGoldChanged?.Invoke(Gold);
+        //
+        
         Time.timeScale = 0f;
         
         OnGameOver?.Invoke();
@@ -60,7 +73,8 @@ public class GameManager : MonoBehaviour
     public void Restart() => SoftReset();
 
     /* ---------- 내부 ---------- */
-    const string Key = "HighScore";
+    const string KeyHighScore = "HighScore";
+    const string KeyGold      = "Gold";
     int _highScore;
 
     void SoftReset()
@@ -82,7 +96,8 @@ public class GameManager : MonoBehaviour
     
     public void ClearPlayerPrefs()
     {
-        PlayerPrefs.DeleteKey(Key);      // 하이스코어
+        PlayerPrefs.DeleteKey(KeyHighScore);      // 하이스코어
+        PlayerPrefs.DeleteKey(KeyGold);
         PlayerPrefs.DeleteKey("MuteBgm");         // 오디오 토글
         PlayerPrefs.DeleteKey("MuteSfx");
         PlayerPrefs.Save();
