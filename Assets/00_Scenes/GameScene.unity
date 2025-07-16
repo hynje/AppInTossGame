@@ -212,7 +212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 794115759350255942, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -12
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 794115759350255942, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_LocalPosition.z
@@ -249,10 +249,6 @@ PrefabInstance:
     - target: {fileID: 2538047492182459409, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_Name
       value: Water_Surface
-      objectReference: {fileID: 0}
-    - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: _frogController
@@ -12702,6 +12698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3fd70a581f4c434ba42249c68045d73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AccPoint: 0
 --- !u!1 &2029325039
 GameObject:
   m_ObjectHideFlags: 0
