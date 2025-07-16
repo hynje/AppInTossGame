@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
 
     public event Action OnRestart;
 
+    public event Action<FrogController.SkinType> OnCharacterSkinChanged;
+
     private void Start()
     {
         IsGameOver = true;
@@ -114,6 +116,7 @@ public class GameManager : MonoBehaviour
         // kvp.value = 선택된 아이템 가격(value)
 
         Debug.Log(kvp.Key + " 아이템이 선택됨, 가격 : " + kvp.Value.ToString());
+        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value);
     }
 
     // 필요 변수
