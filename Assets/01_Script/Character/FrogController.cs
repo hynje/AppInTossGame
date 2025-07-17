@@ -189,7 +189,7 @@ public class FrogController : MonoBehaviour
         {
             case State.Idle:
                 rb.sharedMaterial = nonBounceMaterial;
-                anim.ResetTrigger(Land);
+                ResetAnimParameters();
                 isPressed = false;
                 break;
             case State.Pressed:
@@ -580,5 +580,13 @@ public class FrogController : MonoBehaviour
     {
         foreach (GameObject dot in dots)
             dot.SetActive(false);
+    }
+    
+    // 애니메이터 변수 초기화 함수
+    private void ResetAnimParameters()
+    {
+        anim.SetFloat(PressAmount,0f);
+        anim.ResetTrigger(Land);
+        anim.ResetTrigger(Jump);
     }
 }
