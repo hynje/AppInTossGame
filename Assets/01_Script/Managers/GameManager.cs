@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
         I = this;                             // 단일 씬이라 중복 걱정 없음
         _highScore = PlayerPrefs.GetInt(KeyHighScore, 0);
         Gold       = PlayerPrefs.GetInt(KeyGold, 0);
+        Skin = PlayerPrefs.GetInt(KeySkin, 0);
         SoftReset();                          // 첫 로딩도 초기화
         AudioManager.PlayBgm(AudioBase.BGM.Main);
     }
@@ -20,6 +21,7 @@ public class GameManager : MonoBehaviour
     public  int  HighScore    => _highScore;
     
     public  int  Gold         { get; private set; }
+    public int Skin { get; private set; }
     public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
@@ -77,6 +79,7 @@ public class GameManager : MonoBehaviour
     /* ---------- 내부 ---------- */
     const string KeyHighScore = "HighScore";
     const string KeyGold      = "Gold";
+    const string KeySkin      = "Skin";
     int _highScore;
 
     void SoftReset()
@@ -118,6 +121,9 @@ public class GameManager : MonoBehaviour
         // kvp.value = 선택된 아이템 가격(value)
 
         Debug.Log(kvp.Key + " 아이템이 선택됨, 가격 : " + kvp.Value.ToString());
+        Skin = kvp.Value;
+        PlayerPrefs.SetInt(KeySkin, Skin);
+        PlayerPrefs.Save();
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
     }
 
