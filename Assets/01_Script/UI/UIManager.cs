@@ -73,6 +73,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
+        GameManager.I.SettingPanelState(true);
+
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
 
         ButtonActivation(false);
@@ -121,6 +123,8 @@ public class UIManager : MonoBehaviour
 
     public void GameStart()
     {
+        _isPlayingGame = true;
+
         _tutorial.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
@@ -132,6 +136,8 @@ public class UIManager : MonoBehaviour
     // GameManager�� �����
     public void GameOver()
     {
+        _isPlayingGame = false;
+
         _inGame.gameObject.SetActive(false);
 
         _gameOver.gameObject.SetActive(true);
@@ -139,9 +145,7 @@ public class UIManager : MonoBehaviour
         _gameOver.SetHighScore(GameManager.I.HighScore);
 
         _marketButton.gameObject.SetActive(true);
-
-        _isPlayingGame = false;
-    }
+    }   
 
     // GameManager�� �����
     public void SetScore(int score)
