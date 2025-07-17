@@ -116,7 +116,7 @@ public class GameManager : MonoBehaviour
         // kvp.value = 선택된 아이템 가격(value)
 
         Debug.Log(kvp.Key + " 아이템이 선택됨, 가격 : " + kvp.Value.ToString());
-        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value);
+        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
     }
 
     // 필요 변수
