@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
 
     public event Action<FrogController.SkinType> OnCharacterSkinChanged;
 
+    public bool IsSettingPanelOpen { get; private set; }
+
     private void Start()
     {
         IsGameOver = true;
@@ -119,9 +121,8 @@ public class GameManager : MonoBehaviour
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value);
     }
 
-    // 필요 변수
-    // 1. 누적 스코어 값
-    // 2. 구매 내역
-
-    public int AccPoint = 0; // 임시
+    public void SettingPanelState(bool value)
+    {
+        IsSettingPanelOpen = value;
+    }
 }

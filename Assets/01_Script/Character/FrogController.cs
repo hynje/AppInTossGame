@@ -239,7 +239,7 @@ public class FrogController : MonoBehaviour
     private void UpdateIdleState()
     {
         // Idle 상태: 마우스 클릭을 기다림
-        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded)
+        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded && GameManager.I.IsSettingPanelOpen == false)
         {
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
@@ -262,7 +262,7 @@ public class FrogController : MonoBehaviour
     private void UpdatePressedState()
     {
         // Pressed 상태: 마우스 드래그 중
-        if (Input.GetMouseButton(0)) // 마우스를 누르고 있는 동안
+        if (Input.GetMouseButton(0) && GameManager.I.IsSettingPanelOpen == false) // 마우스를 누르고 있는 동안
         {
             endPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 현재 마우스 위치 업데이트
 
@@ -279,7 +279,7 @@ public class FrogController : MonoBehaviour
             force = CalcJumpForce(); // 점프 힘 계산
             ShowTrajectory(force); // 궤적 보여주기
         }
-        else if (Input.GetMouseButtonUp(0)) // 마우스를 뗏을 때 (점프 실행)
+        else if (Input.GetMouseButtonUp(0) && GameManager.I.IsSettingPanelOpen == false) // 마우스를 뗏을 때 (점프 실행)
         {
             endPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 최종 마우스 뗀 위치 저장
             force = CalcJumpForce(); // 최종 점프 힘 계산

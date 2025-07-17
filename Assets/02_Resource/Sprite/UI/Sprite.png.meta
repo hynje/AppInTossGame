@@ -347,8 +347,8 @@ TextureImporter:
       name: Sprite_9
       rect:
         serializedVersion: 2
-        x: 11
-        y: 17
+        x: 6
+        y: 28
         width: 28
         height: 30
       alignment: 0
@@ -369,8 +369,8 @@ TextureImporter:
       name: Sprite_10
       rect:
         serializedVersion: 2
-        x: 49
-        y: 17
+        x: 44
+        y: 28
         width: 28
         height: 28
       alignment: 0
@@ -391,8 +391,8 @@ TextureImporter:
       name: Sprite_11
       rect:
         serializedVersion: 2
-        x: 94
-        y: 19
+        x: 75
+        y: 26
         width: 24
         height: 25
       alignment: 0
@@ -405,6 +405,28 @@ TextureImporter:
       bones: []
       spriteID: 27a34236b2ba248b0800000000000000
       internalID: -5169381219432646030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_12
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 4
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f03204d445b9704ca4a00a94332991b
+      internalID: 1451434482
       vertices: []
       indices: 
       edges: []
@@ -427,6 +449,7 @@ TextureImporter:
       Sprite_1: -5666552777093224069
       Sprite_10: -6264258568678072142
       Sprite_11: -5169381219432646030
+      Sprite_12: 1451434482
       Sprite_2: 7183195401824034768
       Sprite_3: 6366529046394908241
       Sprite_4: 175962787396787636

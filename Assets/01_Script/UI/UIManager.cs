@@ -26,6 +26,8 @@ public class UIManager : MonoBehaviour
 
     public GameObject _water;
 
+    private bool _isPlayingGame = false;
+
     #region MONOBEHAVIOUR
     private void Awake()
     {
@@ -72,6 +74,8 @@ public class UIManager : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
+
+        ButtonActivation(false);
     }
 
     public void OnMarketButtonClick()
@@ -79,6 +83,8 @@ public class UIManager : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _market.gameObject.SetActive(!_market.gameObject.activeSelf);
+     
+        ButtonActivation(false);
     }
 
     public void OnItemButtonClick(KeyValuePair<string, int> kvp)
@@ -98,6 +104,7 @@ public class UIManager : MonoBehaviour
 
         _gameOver.gameObject.SetActive(false);
         GameManager.I.Restart();
+        _isPlayingGame = true;
 
         // ── 튜토리얼 오버레이 ────────────────────────────
         _tutorial.gameObject.SetActive(true);
@@ -132,6 +139,8 @@ public class UIManager : MonoBehaviour
         _gameOver.SetHighScore(GameManager.I.HighScore);
 
         _marketButton.gameObject.SetActive(true);
+
+        _isPlayingGame = false;
     }
 
     // GameManager�� �����
@@ -144,6 +153,16 @@ public class UIManager : MonoBehaviour
     public void SetHighScore(int score)
     {
         _inGame.SetHighScore(score);
+    }
+
+    public void ButtonActivation(bool value)
+    {
+        _settingButton.gameObject.SetActive(value);
+
+        if(_isPlayingGame == false)
+        {
+            _marketButton.gameObject.SetActive(value);
+        }
     }
     #endregion
 }
