@@ -241,6 +241,10 @@ public class FrogController : MonoBehaviour
         // Idle 상태: 마우스 클릭을 기다림
         if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded && GameManager.I.IsSettingPanelOpen == false)
         {
+            if (Input.mousePosition.y >= Screen.height * 0.8)
+            {
+                return;
+            }
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
 
