@@ -12931,7 +12931,6 @@ MonoBehaviour:
   _characterObjectName: Frog Character
   PCount: 0
   _platformPrefab: {fileID: 8287017208468397447, guid: ab05f348d2d10144e8e04c6109cecdc7, type: 3}
-  _movingPlatformPrefab: {fileID: 7294320842494784458, guid: d794657ed5a2ac54c88e429044402b94, type: 3}
 --- !u!4 &2082816074796375967
 Transform:
   m_ObjectHideFlags: 0

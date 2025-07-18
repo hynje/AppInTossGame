@@ -1,31 +1,36 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.U2D;
 
 public class Platform : MonoBehaviour
 {
     #region Setting Values
     [Header("플랫폼 기본 정보")]
-    [SerializeField] protected float _length = 4f;
-    [SerializeField] protected float _height = 0.5f;
-    [SerializeField] protected Vector2 _position = Vector2.zero;
-    [SerializeField] protected float _velocity = 0;
-    protected const float minVelocity = 2f;
-    protected const float MaxVelocity = 10f;
+    [SerializeField] private float _length = 4f;
+    [SerializeField] private float _height = 0.5f;
+    [SerializeField] private Vector2 _position = Vector2.zero;
 
     // 플랫폼 길이 변경을 위한 컴포넌트 및 오브젝트 풀 정보
-    protected SpriteRenderer _renderer;
-    protected IObjectPool<Platform> _manager;
-    protected Transform _character;
-    protected Camera _cam;
+    private SpriteRenderer _renderer;
+    private GameObject _childObj;
+    private IObjectPool<Platform> _manager;
+    private Transform _character;
+    private Camera _cam;
     #endregion
 
     #region MonoBehaviour
-    protected void Awake()
+    private void Awake()
     {
-        _renderer = GetComponent<SpriteRenderer>();
+        _childObj = transform.GetChild(0).gameObject;
+        _renderer = _childObj.GetComponent<SpriteRenderer>();
     }
 
-    protected virtual void OnBecameInvisible()
+    ///// <summary>
+    ///// 오브젝트가 카메라 범위를 나갔을 때, 카메라보다 아래의 플랫폼을 제거하는 함수
+    ///// </summary>
+    private void OnBecameInvisible()
     {
         if (Application.isPlaying && gameObject.activeInHierarchy)
         {
@@ -39,7 +44,7 @@ public class Platform : MonoBehaviour
     #endregion
 
     #region Property
-    public virtual float Length
+    public float Length
     {
         get
         {
@@ -52,7 +57,7 @@ public class Platform : MonoBehaviour
         }
     }
 
-    public virtual Vector2 Position
+    public Vector2 Position
     {
         get
         {
@@ -68,7 +73,7 @@ public class Platform : MonoBehaviour
     #endregion
 
     #region Set Func
-    protected void SetPoint()
+    private void SetPoint()
     {
         var pos = Vector2.zero;
         var rx = _length / 2;
@@ -77,34 +82,24 @@ public class Platform : MonoBehaviour
         _renderer.size = new Vector2(_length, _height);
     }
 
-    protected virtual void SetPosition(Vector2 pos)
+    private void SetPosition(Vector2 pos)
     {
         transform.position = pos;
     }
 
-    public virtual void SetManagerPool(IObjectPool<Platform> man)
+    public void SetManagerPool(IObjectPool<Platform> man)
     {
         _manager = man;
     }
 
-    public IObjectPool<Platform> GetManagerPool()
-    {
-        return _manager;
-    }
-
-    public virtual void SetCharacter(Transform character)
+    public void SetCharacter(Transform character)
     {
         _character = character;
     }
 
-    public virtual void SetCamera(Camera cam)
+    public void SetCamera(Camera cam)
     {
         _cam = cam;
-    }
-
-    public virtual void SetVelocity(int score)
-    {
-        _velocity = 0f;
     }
     #endregion
 }
