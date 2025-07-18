@@ -28,9 +28,14 @@ public class UIManager : MonoBehaviour
 
     private bool _isPlayingGame = false;
 
+    private Animator _animator;
+
     #region MONOBEHAVIOUR
     private void Awake()
     {
+        _animator = transform.GetComponent<Animator>();
+        _animator.updateMode = AnimatorUpdateMode.UnscaledTime;     
+
         _title = transform.GetChild(0).GetComponent<UI_Title>();
         _title.SetManager(this);
 
@@ -159,6 +164,7 @@ public class UIManager : MonoBehaviour
     // GameManager�� �����
     public void GameOver()
     {
+
         _isPlayingGame = false;
 
         _inGame.gameObject.SetActive(false);
@@ -166,6 +172,7 @@ public class UIManager : MonoBehaviour
         _gameOver.gameObject.SetActive(true);
         _gameOver.SetScore(GameManager.I.CurrentScore);
         _gameOver.SetHighScore(GameManager.I.HighScore);
+        _animator.SetTrigger("GameOver");
 
         _marketButton.gameObject.SetActive(true);
     }   
@@ -191,5 +198,14 @@ public class UIManager : MonoBehaviour
             _marketButton.gameObject.SetActive(value);
         }
     }
+
+
+
+    public void PlayGoldSound()
+    {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+    }
+
+
     #endregion
 }
