@@ -11,9 +11,18 @@ public class GameManager : MonoBehaviour
         I = this;                             // 단일 씬이라 중복 걱정 없음
         _highScore = PlayerPrefs.GetInt(KeyHighScore, 0);
         Gold       = PlayerPrefs.GetInt(KeyGold, 0);
-        Skin = PlayerPrefs.GetInt(KeySkin, 0);
         SoftReset();                          // 첫 로딩도 초기화
         AudioManager.PlayBgm(AudioBase.BGM.Main);
+
+        Option1 = (PlayerPrefs.GetInt(KeyOption1, 0) != 0);
+        Option2 = (PlayerPrefs.GetInt(KeyOption2, 0) != 0);
+        IsPurchased.Add(true);
+        IsPurchased.Add(Option1);
+        IsPurchased.Add(Option2);
+
+        Skin = PlayerPrefs.GetInt(KeySkin, 0);
+
+        CurrentCharacterIndex = PlayerPrefs.GetInt(KeyCurrentCharacterIndex, 0);
     }
 
     /* ---------- 상태 ---------- */
@@ -36,9 +45,17 @@ public class GameManager : MonoBehaviour
 
     public bool IsSettingPanelOpen { get; private set; }
 
+    public List<bool> IsPurchased = new List<bool>();
+    public bool Option1 { get; private set; }
+    public bool Option2 { get; private set; }
+
+    public int CurrentCharacterIndex { get; private set; }
+
     private void Start()
     {
         IsGameOver = true;
+
+        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
     }
 
     /* ---------- 퍼블릭 API ---------- */
@@ -82,6 +99,10 @@ public class GameManager : MonoBehaviour
     const string KeySkin      = "Skin";
     int _highScore;
 
+    const string KeyOption1 = "Option1";
+    const string KeyOption2 = "Option2";
+    const string KeyCurrentCharacterIndex = "CurrentCharacterIndex";
+
     void SoftReset()
     {
         FindObjectOfType<RisingWater>()?.SoftReset();
@@ -101,6 +122,11 @@ public class GameManager : MonoBehaviour
     
     public void ClearPlayerPrefs()
     {
+        PlayerPrefs.DeleteKey(KeySkin);
+        PlayerPrefs.DeleteKey(KeyOption1);
+        PlayerPrefs.DeleteKey(KeyOption2);
+        PlayerPrefs.DeleteKey(KeyCurrentCharacterIndex);
+
         PlayerPrefs.DeleteKey(KeyHighScore);      // 하이스코어
         PlayerPrefs.DeleteKey(KeyGold);
         PlayerPrefs.DeleteKey("MuteBgm");         // 오디오 토글
@@ -112,6 +138,9 @@ public class GameManager : MonoBehaviour
 
 
 
+
+
+
     // 상점 UI에서 클릭된 아이템 이름과 가격이 값으로 들어옴
     // 아이템 이름과 가격은 UI_Market 스크립트에서 설정해주고 있음
     // __SCENE_ROOT -> __UI -> UI -> MarketUI
@@ -120,15 +149,57 @@ public class GameManager : MonoBehaviour
         // kvp.key   = 선택된 아이템 이름(string)
         // kvp.value = 선택된 아이템 가격(value)
 
-        Debug.Log(kvp.Key + " 아이템이 선택됨, 가격 : " + kvp.Value.ToString());
         Skin = kvp.Value;
         PlayerPrefs.SetInt(KeySkin, Skin);
+
+        if (kvp.Value == 100)
+        {
+            PlayerPrefs.SetInt(KeyOption1, 1);
+
+            CurrentCharacterIndex = 1;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 1);
+
+            if (IsPurchased[1] == false)
+            {
+                Gold -= kvp.Value;
+                IsPurchased[1] = true;
+            }
+        }
+        else if(kvp.Value == 1000)
+        {
+            PlayerPrefs.SetInt(KeyOption2, 1);
+
+            CurrentCharacterIndex = 2;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 2);
+
+            if (IsPurchased[2] == false)
+            {
+                Gold -= kvp.Value;
+                IsPurchased[2] = true;
+            }
+        }
+        else
+        {
+            // 기본 캐릭터를 선택
+            CurrentCharacterIndex = 0;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 0);
+        }
+
         PlayerPrefs.Save();
+
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
     }
 
     public void SettingPanelState(bool value)
     {
         IsSettingPanelOpen = value;
+    }
+
+    
+
+
+    public void AddScor123e()
+    {
+        Gold += 100;
     }
 }

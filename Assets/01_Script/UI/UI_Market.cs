@@ -20,6 +20,8 @@ public class UI_Market : MonoBehaviour
         public Image           ItemSprite;
         public TextMeshProUGUI ItemName;
         public TextMeshProUGUI ItemCost;
+        public GameObject      Selected;
+        public GameObject      Purchased;
     }
 
     [Header("옵션 리스트")]
@@ -62,6 +64,9 @@ public class UI_Market : MonoBehaviour
                 option.ItemButton = item.GetComponent<Button>();
                 int buttonIndex = i;
                 option.ItemButton.onClick.AddListener(() => OnItemButtonClick(buttonIndex));
+
+                option.Selected  = item.GetChild(4).gameObject;
+                option.Purchased = item.GetChild(5).gameObject;
             }
             _marketOptions.Add(option);
         }
@@ -115,53 +120,36 @@ public class UI_Market : MonoBehaviour
         {
             _currentPoint.text = GameManager.I.Gold.ToString();
         }
-        // 가격이 맞지 않는 옵션은 비활성화
-        // 옵션인덱스1, 2만 해당
+        
+        
+        // 가격이 더 비싸면 버튼은 비활성화
+        // 골드가 더 많다면 버튼은 활성화
+        for(int i = 1; i <= 2; ++i)
         {
-            for (int i = 1; i <= 2; ++i)
+            if (int.Parse(_marketOptions[i].ItemCost.text) > GameManager.I.Gold)
             {
-                if (int.Parse(_marketOptions[i].ItemCost.text) > GameManager.I.Gold)
-                {
-                    _marketOptions[i].ItemButton.interactable = false;
-                }
-                else
-                {
-                    _marketOptions[i].ItemButton.interactable = true;
-                }
+                _marketOptions[i].ItemButton.interactable = false;
+            }
+            else
+            {
+                _marketOptions[i].ItemButton.interactable = true;
             }
         }
-        // 구매 한 옵션은 활성화
-        // 구매하지 않은 옵션은 비활성화
-        {
-            //for(int i = 0; i < 3; ++i)
-            //{
-            //    if (GameManager.I.IsPurchased[i] == true)
-            //    {
-            //        _marketOptions[i].ItemButton.interactable = true;
-            //    }
-            //    else
-            //    {
-            //        _marketOptions[i].ItemButton.interactable = false;
-            //    }
-            //}
-        }
-        // 현재 사용중인 캐릭터의 버튼은 비활성화
-        // 그렇지 않은 캐릭터의 버튼은 활성화
-        {
-            //int currentCharacterIndex = GameManager.I.CurrentCharacterIndex;
 
-            //for (int i = 0; i < 3; ++i)
-            //{
-            //    if (i == GameManager.I.CurrentCharacterIndex)
-            //    {
-            //        _marketOptions[i].ItemButton.interactable = false;
-            //    }
-            //    else
-            //    {
-            //        _marketOptions[i].ItemButton.interactable = true;
-            //    }
-            //}
+        // 이미 구매한 이력이 있다면 버튼은 활성화 + 구매완료 UI 표시해주기
+        for(int i = 0; i < 3; ++i)
+        {
+            if (GameManager.I.IsPurchased[i] == true)
+            {
+                _marketOptions[i].ItemButton.interactable = true;
+                _marketOptions[i].Purchased.gameObject.SetActive(true);
+            }
         }
+
+        // 현재 사용중인 캐릭터의 버튼은 비활성화 + 선택됨 UI 표시해주기
+        _marketOptions[GameManager.I.CurrentCharacterIndex].ItemButton.interactable = false;
+        _marketOptions[GameManager.I.CurrentCharacterIndex].Selected.SetActive(true);
+        _marketOptions[GameManager.I.CurrentCharacterIndex].Purchased.SetActive(false);
     }
     #endregion
 }

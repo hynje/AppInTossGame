@@ -20,7 +20,7 @@ public class UIManager : MonoBehaviour
     private Button _marketButton;
     #endregion
 
-
+    private RectTransform rectTransform;
 
     private EventTrigger trigger;
 
@@ -53,6 +53,8 @@ public class UIManager : MonoBehaviour
 
         _marketButton = transform.GetChild(7).GetComponent<Button>();
         _marketButton.onClick.AddListener(OnMarketButtonClick);
+
+        rectTransform = _settingButton.GetComponent<RectTransform>();
     }
 
     private void Start()
@@ -61,6 +63,27 @@ public class UIManager : MonoBehaviour
         GameManager.I.OnScoreChanged     += SetScore;
         GameManager.I.OnHighScoreChanged += SetHighScore;
         GameManager.I.OnGameOver         += GameOver;
+    }
+
+
+
+    private void Update()
+    {
+        //if (Input.GetMouseButton(0))
+        //{
+        //    Vector2 localMousePosition;
+        //    RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        //        rectTransform,
+        //        Input.mousePosition,
+        //        null,
+        //        out localMousePosition
+        //    );
+
+        //    if (rectTransform.rect.Contains(localMousePosition))
+        //    {
+        //        GameManager.I.SettingPanelState(true);
+        //    }
+        //}
     }
     #endregion
 
