@@ -9,25 +9,53 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         I = this;                             // 단일 씬이라 중복 걱정 없음
-        _highScore = PlayerPrefs.GetInt(Key, 0);
+        _highScore = PlayerPrefs.GetInt(KeyHighScore, 0);
+        Gold       = PlayerPrefs.GetInt(KeyGold, 0);
         SoftReset();                          // 첫 로딩도 초기화
         AudioManager.PlayBgm(AudioBase.BGM.Main);
+
+        Option1 = (PlayerPrefs.GetInt(KeyOption1, 0) != 0);
+        Option2 = (PlayerPrefs.GetInt(KeyOption2, 0) != 0);
+        IsPurchased.Add(true);
+        IsPurchased.Add(Option1);
+        IsPurchased.Add(Option2);
+
+        Skin = PlayerPrefs.GetInt(KeySkin, 0);
+
+        CurrentCharacterIndex = PlayerPrefs.GetInt(KeyCurrentCharacterIndex, 0);
     }
 
     /* ---------- 상태 ---------- */
     public  int  CurrentScore { get; private set; }
     public  int  HighScore    => _highScore;
+    
+    public  int  Gold         { get; private set; }
+    public int Skin { get; private set; }
     public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
     public event Action<int> OnHighScoreChanged;
+    
+    public event Action<int> OnGoldChanged;
     public event Action      OnGameOver;
 
     public event Action OnRestart;
 
+    public event Action<FrogController.SkinType> OnCharacterSkinChanged;
+
+    public bool IsSettingPanelOpen { get; private set; }
+
+    public List<bool> IsPurchased = new List<bool>();
+    public bool Option1 { get; private set; }
+    public bool Option2 { get; private set; }
+
+    public int CurrentCharacterIndex { get; private set; }
+
     private void Start()
     {
         IsGameOver = true;
+
+        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
     }
 
     /* ---------- 퍼블릭 API ---------- */
@@ -40,7 +68,7 @@ public class GameManager : MonoBehaviour
         if (CurrentScore > _highScore)
         {
             _highScore = CurrentScore;
-            PlayerPrefs.SetInt(Key, _highScore);
+            PlayerPrefs.SetInt(KeyHighScore, _highScore);
             PlayerPrefs.Save();              // WebGL flush
             OnHighScoreChanged?.Invoke(_highScore);
         }
@@ -50,6 +78,14 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
         IsGameOver = true;
+        
+        // 골드 추가
+        Gold += CurrentScore; 
+        PlayerPrefs.SetInt(KeyGold, Gold);
+        PlayerPrefs.Save();
+        OnGoldChanged?.Invoke(Gold);
+        //
+        
         Time.timeScale = 0f;
         
         OnGameOver?.Invoke();
@@ -58,8 +94,14 @@ public class GameManager : MonoBehaviour
     public void Restart() => SoftReset();
 
     /* ---------- 내부 ---------- */
-    const string Key = "HighScore";
+    const string KeyHighScore = "HighScore";
+    const string KeyGold      = "Gold";
+    const string KeySkin      = "Skin";
     int _highScore;
+
+    const string KeyOption1 = "Option1";
+    const string KeyOption2 = "Option2";
+    const string KeyCurrentCharacterIndex = "CurrentCharacterIndex";
 
     void SoftReset()
     {
@@ -80,13 +122,22 @@ public class GameManager : MonoBehaviour
     
     public void ClearPlayerPrefs()
     {
-        PlayerPrefs.DeleteKey(Key);      // 하이스코어
+        PlayerPrefs.DeleteKey(KeySkin);
+        PlayerPrefs.DeleteKey(KeyOption1);
+        PlayerPrefs.DeleteKey(KeyOption2);
+        PlayerPrefs.DeleteKey(KeyCurrentCharacterIndex);
+
+        PlayerPrefs.DeleteKey(KeyHighScore);      // 하이스코어
+        PlayerPrefs.DeleteKey(KeyGold);
         PlayerPrefs.DeleteKey("MuteBgm");         // 오디오 토글
         PlayerPrefs.DeleteKey("MuteSfx");
         PlayerPrefs.Save();
 
         Debug.Log("<color=orange>[GameManager]</color> PlayerPrefs cleared.");
     }
+
+
+
 
 
 
@@ -98,12 +149,57 @@ public class GameManager : MonoBehaviour
         // kvp.key   = 선택된 아이템 이름(string)
         // kvp.value = 선택된 아이템 가격(value)
 
-        Debug.Log(kvp.Key + " 아이템이 선택됨, 가격 : " + kvp.Value.ToString());
+        Skin = kvp.Value;
+        PlayerPrefs.SetInt(KeySkin, Skin);
+
+        if (kvp.Value == 100)
+        {
+            PlayerPrefs.SetInt(KeyOption1, 1);
+
+            CurrentCharacterIndex = 1;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 1);
+
+            if (IsPurchased[1] == false)
+            {
+                Gold -= kvp.Value;
+                IsPurchased[1] = true;
+            }
+        }
+        else if(kvp.Value == 1000)
+        {
+            PlayerPrefs.SetInt(KeyOption2, 1);
+
+            CurrentCharacterIndex = 2;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 2);
+
+            if (IsPurchased[2] == false)
+            {
+                Gold -= kvp.Value;
+                IsPurchased[2] = true;
+            }
+        }
+        else
+        {
+            // 기본 캐릭터를 선택
+            CurrentCharacterIndex = 0;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 0);
+        }
+
+        PlayerPrefs.Save();
+
+        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
     }
 
-    // 필요 변수
-    // 1. 누적 스코어 값
-    // 2. 구매 내역
+    public void SettingPanelState(bool value)
+    {
+        IsSettingPanelOpen = value;
+    }
 
-    public int AccPoint = 0; // 임시
+    
+
+
+    public void AddScor123e()
+    {
+        Gold += 100;
+    }
 }

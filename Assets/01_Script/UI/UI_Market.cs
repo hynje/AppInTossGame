@@ -10,30 +10,25 @@ public class UI_Market : MonoBehaviour
     [Header("UI 매니저")]
     private UIManager _manager;
 
-    [Header("아이템 버튼")]
-    private Button _itemButton0;
-    private Button _itemButton1;
-    private Button _itemButton2;
-
     [Header("아이템 옵션")]
-    public Sprite _itemSprite0;
-    public Sprite _itemSprite1;
-    public Sprite _itemSprite2;
-    //public Sprite _itemSprite3;
-    public string _itemName0;
-    public string _itemName1;
-    public string _itemName2;
-    //public string _itemName3;
-    public int _itemCost0;
-    public int _itemCost1;
-    public int _itemCost2;
-    //public int _itemCost3;
+    public List<Sprite> ItemSprites = new List<Sprite>();
+    public List<string> ItemNames   = new List<string>();
+    public List<int>    ItemCosts   = new List<int>();
+    public class MarketOption
+    {
+        public Button          ItemButton;
+        public Image           ItemSprite;
+        public TextMeshProUGUI ItemName;
+        public TextMeshProUGUI ItemCost;
+        public GameObject      Selected;
+        public GameObject      Purchased;
+    }
+
+    [Header("옵션 리스트")]
+    private List<MarketOption> _marketOptions = new List<MarketOption>();
 
     [Header("현재 포인트")]
     private TextMeshProUGUI _currentPoint;
-
-    [Header("옵션 리스트")]
-    private List<KeyValuePair<string, int>> _itemOptions = new List<KeyValuePair<string, int>>();
     #endregion
 
 
@@ -46,75 +41,50 @@ public class UI_Market : MonoBehaviour
         {
             transform.GetChild(2).GetComponent<Button>().onClick.AddListener(OnReturnButtonClick);
         }
-        // UI 연결
+        // 현재 포인트 텍스트 연결
         {
-            Transform item0 = transform.GetChild(1).GetChild(0).transform;
-
-            item0.GetChild(0).GetChild(0).GetComponent<Image>().sprite = _itemSprite0;
-            item0.GetChild(1).GetComponent<TextMeshProUGUI>().text     = _itemName0;
-            item0.GetChild(2).GetComponent<TextMeshProUGUI>().text     = _itemCost0.ToString();
-
-            _itemButton0 = item0.GetComponent<Button>();
-            _itemButton0.onClick.AddListener(() => OnItemButtonClick(0));
+            _currentPoint = transform.GetChild(3).GetChild(1).GetComponent<TextMeshProUGUI>();
         }
-        {
-            Transform item1 = transform.GetChild(1).GetChild(1).transform;
-
-            item1.GetChild(0).GetChild(0).GetComponent<Image>().sprite = _itemSprite1;
-            item1.GetChild(1).GetComponent<TextMeshProUGUI>().text = _itemName1;
-            item1.GetChild(2).GetComponent<TextMeshProUGUI>().text = _itemCost1.ToString();
-
-            _itemButton1 = item1.GetComponent<Button>();
-            _itemButton1.onClick.AddListener(() => OnItemButtonClick(1));
-        }
-        {
-            Transform item2 = transform.GetChild(1).GetChild(2).transform;
-
-            item2.GetChild(0).GetChild(0).GetComponent<Image>().sprite = _itemSprite2;
-            item2.GetChild(1).GetComponent<TextMeshProUGUI>().text = _itemName2;
-            item2.GetChild(2).GetComponent<TextMeshProUGUI>().text = _itemCost2.ToString();
- 
-            _itemButton2 = item2.GetComponent<Button>();
-            _itemButton2.onClick.AddListener(() => OnItemButtonClick(2));
-        }
-        //{
-        //    Transform item3 = transform.GetChild(1).GetChild(3).transform;
-
-        //    item3.GetChild(0).GetChild(0).GetComponent<Image>().sprite = _itemSprite3;
-        //    item3.GetChild(1).GetComponent<TextMeshProUGUI>().text = _itemName3;
-        //    item3.GetChild(2).GetComponent<TextMeshProUGUI>().text = _itemCost3.ToString();
-
-        //    _itemButton2 = item3.GetComponent<Button>();
-        //    _itemButton2.onClick.AddListener(() => OnItemButtonClick(3));
-        //}
-
         // 데이터 연결
+        for(int i = 0; i < 3; ++i)
         {
-            _itemOptions.Add(new KeyValuePair<string, int>(_itemName0, _itemCost0));
-            _itemOptions.Add(new KeyValuePair<string, int>(_itemName1, _itemCost1));
-            _itemOptions.Add(new KeyValuePair<string, int>(_itemName2, _itemCost2));
-            //_itemOptions.Add(new KeyValuePair<string, int>(_itemName3, _itemCost3));
+            MarketOption option = new MarketOption();
+            {
+                Transform item = transform.GetChild(1).GetChild(i).transform;
+
+                option.ItemSprite        = item.GetChild(0).GetChild(0).GetComponent<Image>();
+                option.ItemSprite.sprite = ItemSprites[i];
+
+                option.ItemName      = item.GetChild(1).GetComponent<TextMeshProUGUI>();
+                option.ItemName.text = ItemNames[i];
+
+                option.ItemCost      = item.GetChild(2).GetComponent<TextMeshProUGUI>();
+                option.ItemCost.text = ItemCosts[i].ToString();
+
+                option.ItemButton = item.GetComponent<Button>();
+                int buttonIndex = i;
+                option.ItemButton.onClick.AddListener(() => OnItemButtonClick(buttonIndex));
+
+                option.Selected  = item.GetChild(4).gameObject;
+                option.Purchased = item.GetChild(5).gameObject;
+            }
+            _marketOptions.Add(option);
         }
     }
 
     private void Start()
     {
-        // 현재 포인트 텍스트 연결
-        {
-            _currentPoint = transform.GetChild(3).GetChild(1).GetComponent<TextMeshProUGUI>();
-            _currentPoint.text = GameManager.I.AccPoint.ToString();
-        }
-        // 버튼 활성화
-        {
-            if(_itemCost1 > GameManager.I.AccPoint)
-            {
-                _itemButton1.interactable = false;
-            }
-            if(_itemCost2 > GameManager.I.AccPoint)
-            {
-                _itemButton2.interactable = false;
-            }
-        }
+        UpdateMarketItem();
+    }
+
+    private void OnEnable()
+    {
+        UpdateMarketItem();
+    }
+
+    private void OnDisable()
+    {
+        _manager.ButtonActivation(true);
     }
     #endregion
 
@@ -130,7 +100,11 @@ public class UI_Market : MonoBehaviour
 
     private void OnItemButtonClick(int idx)
     {
-        _manager.OnItemButtonClick(_itemOptions[idx]);
+        KeyValuePair<string, int> kvp = new KeyValuePair<string, int>(_marketOptions[idx].ItemName.text, int.Parse(_marketOptions[idx].ItemCost.text));
+
+        _manager.OnItemButtonClick(kvp);
+
+        UpdateMarketItem();
     }
 
     public void OnReturnButtonClick()
@@ -138,6 +112,44 @@ public class UI_Market : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         gameObject.SetActive(false);
+    }
+
+    private void UpdateMarketItem()
+    {
+        // 현재 포인트 텍스트 연결
+        {
+            _currentPoint.text = GameManager.I.Gold.ToString();
+        }
+        
+        
+        // 가격이 더 비싸면 버튼은 비활성화
+        // 골드가 더 많다면 버튼은 활성화
+        for(int i = 1; i <= 2; ++i)
+        {
+            if (int.Parse(_marketOptions[i].ItemCost.text) > GameManager.I.Gold)
+            {
+                _marketOptions[i].ItemButton.interactable = false;
+            }
+            else
+            {
+                _marketOptions[i].ItemButton.interactable = true;
+            }
+        }
+
+        // 이미 구매한 이력이 있다면 버튼은 활성화 + 구매완료 UI 표시해주기
+        for(int i = 0; i < 3; ++i)
+        {
+            if (GameManager.I.IsPurchased[i] == true)
+            {
+                _marketOptions[i].ItemButton.interactable = true;
+                _marketOptions[i].Purchased.gameObject.SetActive(true);
+            }
+        }
+
+        // 현재 사용중인 캐릭터의 버튼은 비활성화 + 선택됨 UI 표시해주기
+        _marketOptions[GameManager.I.CurrentCharacterIndex].ItemButton.interactable = false;
+        _marketOptions[GameManager.I.CurrentCharacterIndex].Selected.SetActive(true);
+        _marketOptions[GameManager.I.CurrentCharacterIndex].Purchased.SetActive(false);
     }
     #endregion
 }

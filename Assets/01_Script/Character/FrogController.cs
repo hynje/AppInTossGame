@@ -71,10 +71,8 @@ public class FrogController : MonoBehaviour
     
     [Header("Skin")]
     [SerializeField] private SpriteLibraryAsset[] skinAssets;
-    public enum SkinType { GreenFrog, PinkFrog, Cat }
-    private SkinType skinType;
-    [SerializeField] SkinType selectedSkinAsset;
-    
+    public enum SkinType { GreenFrog = 0, PinkFrog = 100, Cat = 1000 }
+    private SkinType selectedSkinAsset;
     
     private void Awake()
     {
@@ -91,6 +89,7 @@ public class FrogController : MonoBehaviour
     {
         ChangeCharacterSkin(selectedSkinAsset);
         GameManager.I.OnRestart += InitFrog;
+        GameManager.I.OnCharacterSkinChanged += ChangeCharacterSkin;
         dotCount = baseDotCount;
         GameObject dotParentObj = GameObject.Find("DotParent");
         if (dotParentObj == null)
@@ -141,9 +140,6 @@ public class FrogController : MonoBehaviour
 
     private void InitFrog()
     {
-        // todo : 현재는 테스트용 
-        ChangeCharacterSkin(selectedSkinAsset);
-            
         cameraFollower.ResetCamera();
         transform.position = startPosition;
 
@@ -161,13 +157,19 @@ public class FrogController : MonoBehaviour
 
     public void ChangeCharacterSkin(SkinType newSkinType)
     {
-        sl.spriteLibraryAsset = newSkinType switch
+        selectedSkinAsset = newSkinType;
+        switch (newSkinType)
         {
-            SkinType.GreenFrog => skinAssets[(int)newSkinType],
-            SkinType.PinkFrog => skinAssets[(int)newSkinType],
-            SkinType.Cat => skinAssets[(int)newSkinType],
-            _ => sl.spriteLibraryAsset
-        };
+            case SkinType.GreenFrog:
+                sl.spriteLibraryAsset = skinAssets[0];
+                break;
+            case SkinType.PinkFrog:
+                sl.spriteLibraryAsset = skinAssets[1];
+                break;
+            case SkinType.Cat:
+                sl.spriteLibraryAsset = skinAssets[2];
+                break;
+        }
     }
     
     private void SetState(State newState)
@@ -186,7 +188,7 @@ public class FrogController : MonoBehaviour
         {
             case State.Idle:
                 rb.sharedMaterial = nonBounceMaterial;
-                anim.ResetTrigger(Land);
+                ResetAnimParameters();
                 isPressed = false;
                 break;
             case State.Pressed:
@@ -235,18 +237,35 @@ public class FrogController : MonoBehaviour
     private void UpdateIdleState()
     {
         // Idle 상태: 마우스 클릭을 기다림
-        if (Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded)
+        if (GameManager.I.IsSettingPanelOpen == false && Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded)
         {
+            if (Input.mousePosition.y >= Screen.height * 0.8)
+            {
+                return;
+            }
+
             startPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 클릭 시작점 저장
             SetState(State.Pressed); // Pressed 상태로 전환
-            AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
+
+            switch (selectedSkinAsset)
+            {
+                case SkinType.GreenFrog:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
+                    break;
+                case SkinType.PinkFrog:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
+                    break;
+                case SkinType.Cat:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Meow);
+                    break;
+            }
         }
     }
 
     private void UpdatePressedState()
     {
         // Pressed 상태: 마우스 드래그 중
-        if (Input.GetMouseButton(0)) // 마우스를 누르고 있는 동안
+        if (GameManager.I.IsSettingPanelOpen == false &&  Input.GetMouseButton(0)) // 마우스를 누르고 있는 동안
         {
             endPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 현재 마우스 위치 업데이트
 
@@ -263,7 +282,7 @@ public class FrogController : MonoBehaviour
             force = CalcJumpForce(); // 점프 힘 계산
             ShowTrajectory(force); // 궤적 보여주기
         }
-        else if (Input.GetMouseButtonUp(0)) // 마우스를 뗏을 때 (점프 실행)
+        else if (GameManager.I.IsSettingPanelOpen == false &&  Input.GetMouseButtonUp(0)) // 마우스를 뗏을 때 (점프 실행)
         {
             endPoint = mainCamera.ScreenToWorldPoint(Input.mousePosition); // 최종 마우스 뗀 위치 저장
             force = CalcJumpForce(); // 최종 점프 힘 계산
@@ -271,7 +290,7 @@ public class FrogController : MonoBehaviour
             rb.AddForce(force, ForceMode2D.Impulse); // 플레이어에게 힘 가하기
             SetState(State.Jumping); // Jumping 상태로 전환
         }
-        else // 마우스를 떼지 않았는데 Input.GetMouseButton(0)도 false인 경우 (예: 창 밖으로 드래그)
+        else if(GameManager.I.IsSettingPanelOpen == false) // 마우스를 떼지 않았는데 Input.GetMouseButton(0)도 false인 경우 (예: 창 밖으로 드래그)
         {
             SetState(State.Idle); // 드래그가 취소된 것으로 간주하고 Idle 상태로 돌아감
         }
@@ -565,5 +584,13 @@ public class FrogController : MonoBehaviour
     {
         foreach (GameObject dot in dots)
             dot.SetActive(false);
+    }
+    
+    // 애니메이터 변수 초기화 함수
+    private void ResetAnimParameters()
+    {
+        anim.SetFloat(PressAmount,0f);
+        anim.ResetTrigger(Land);
+        anim.ResetTrigger(Jump);
     }
 }
