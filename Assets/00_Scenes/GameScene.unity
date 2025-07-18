@@ -12702,7 +12702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3fd70a581f4c434ba42249c68045d73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AccPoint: 0
+  IsPurchased: 
 --- !u!1 &2029325039
 GameObject:
   m_ObjectHideFlags: 0
@@ -12935,6 +12935,7 @@ MonoBehaviour:
   _characterObjectName: Frog Character
   PCount: 0
   _platformPrefab: {fileID: 8287017208468397447, guid: ab05f348d2d10144e8e04c6109cecdc7, type: 3}
+  _movingPlatformPrefab: {fileID: 7294320842494784458, guid: d794657ed5a2ac54c88e429044402b94, type: 3}
 --- !u!4 &2082816074796375967
 Transform:
   m_ObjectHideFlags: 0
