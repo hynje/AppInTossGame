@@ -34,6 +34,8 @@ public class AudioBase
         {
             public const string Click1 = "ButtonClick1";
             public const string Click2 = "ButtonClick2";
+            public const string Coin = "coin";
+            public const string Coins = "coins";
         }
         
     }

@@ -90,6 +90,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: cd7dafe023ffd4143bf75a331c94b177, type: 3}
   - {fileID: 8300000, guid: 387de1d2092e74ace89695b8868f89a0, type: 3}
   - {fileID: 8300000, guid: eb78a935c4a094c23a25d0e095d0e553, type: 3}
+  - {fileID: 8300000, guid: f5f600ba5862a49e6ab828f2f6301c70, type: 3}
+  - {fileID: 8300000, guid: cb6ace243f62f44459eff46b81e82370, type: 3}
 --- !u!82 &6424854352111569885
 AudioSource:
   m_ObjectHideFlags: 0
