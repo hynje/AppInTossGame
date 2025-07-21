@@ -212,7 +212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 794115759350255942, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -12
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 794115759350255942, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_LocalPosition.z
@@ -249,10 +249,6 @@ PrefabInstance:
     - target: {fileID: 2538047492182459409, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: m_Name
       value: Water_Surface
-      objectReference: {fileID: 0}
-    - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: _frogController
@@ -5284,7 +5280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1194171623}
   moveDuration: 0.3
-  offsetY: 3
+  offsetY: 4
   startPosition: {x: 0, y: 0, z: -10}
   moveCurve:
     serializedVersion: 2
@@ -7864,6 +7860,10 @@ PrefabInstance:
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
+    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: selectedSkinAsset
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character
@@ -12702,6 +12702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3fd70a581f4c434ba42249c68045d73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsPurchased: 
 --- !u!1 &2029325039
 GameObject:
   m_ObjectHideFlags: 0
@@ -12934,6 +12935,7 @@ MonoBehaviour:
   _characterObjectName: Frog Character
   PCount: 0
   _platformPrefab: {fileID: 8287017208468397447, guid: ab05f348d2d10144e8e04c6109cecdc7, type: 3}
+  _movingPlatformPrefab: {fileID: 7294320842494784458, guid: d794657ed5a2ac54c88e429044402b94, type: 3}
 --- !u!4 &2082816074796375967
 Transform:
   m_ObjectHideFlags: 0
@@ -13908,6 +13910,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 781127292}
     m_Modifications:
+    - target: {fileID: 860570937766715256, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 860570937766715256, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 860570937766715256, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 860570937766715256, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 974130430945711561, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -13996,6 +14014,38 @@ PrefabInstance:
       propertyPath: _water
       value: 
       objectReference: {fileID: 834168666}
+    - target: {fileID: 4587370680658755202, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587370680658755202, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587370680658755202, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587370680658755202, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7280446162661531773, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7280446162661531773, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7280446162661531773, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7280446162661531773, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7601406279675767693, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_Name
       value: UI
