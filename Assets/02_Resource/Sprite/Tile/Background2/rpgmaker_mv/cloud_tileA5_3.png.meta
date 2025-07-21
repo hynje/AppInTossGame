@@ -1,0 +1,297 @@
+fileFormatVersion: 2
+guid: 75b1565d767f76345bd98c6bbc1bafec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 270928923149668593
+    second: cloud_tileA5_3_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cloud_tileA5_3_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 144
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94fa694b483df9346b71a68fe591ad34
+      internalID: -936512111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7356ef86a3c5bf6478f1ba3c97956647
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":48.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      cloud_tileA5_3_0: 270928923149668593
+      cloud_tileA5_3_1: 1059290815
+      cloud_tileA5_3_10: -1097156753
+      cloud_tileA5_3_100: -353036213
+      cloud_tileA5_3_101: -1844528826
+      cloud_tileA5_3_102: -1356740787
+      cloud_tileA5_3_103: 1359017855
+      cloud_tileA5_3_104: 1103991909
+      cloud_tileA5_3_105: 1344916233
+      cloud_tileA5_3_106: -548238681
+      cloud_tileA5_3_107: -543196909
+      cloud_tileA5_3_108: -1783906650
+      cloud_tileA5_3_109: -379949811
+      cloud_tileA5_3_11: 1581712312
+      cloud_tileA5_3_110: 1941764910
+      cloud_tileA5_3_111: 149655441
+      cloud_tileA5_3_112: -1345954790
+      cloud_tileA5_3_113: 95662052
+      cloud_tileA5_3_12: 1452614727
+      cloud_tileA5_3_13: -179804549
+      cloud_tileA5_3_14: -1064891923
+      cloud_tileA5_3_15: -824714648
+      cloud_tileA5_3_16: 1165583495
+      cloud_tileA5_3_17: 865943580
+      cloud_tileA5_3_18: 1949233474
+      cloud_tileA5_3_19: 637395921
+      cloud_tileA5_3_2: 2136089955
+      cloud_tileA5_3_20: -924619017
+      cloud_tileA5_3_21: 855609830
+      cloud_tileA5_3_22: -1908202999
+      cloud_tileA5_3_23: 2024293224
+      cloud_tileA5_3_24: -2014149051
+      cloud_tileA5_3_25: 181147932
+      cloud_tileA5_3_26: 1046481890
+      cloud_tileA5_3_27: -1349922482
+      cloud_tileA5_3_28: 532010381
+      cloud_tileA5_3_29: 1630185587
+      cloud_tileA5_3_3: -1040655902
+      cloud_tileA5_3_30: -1928800318
+      cloud_tileA5_3_31: 1177763178
+      cloud_tileA5_3_32: -521843888
+      cloud_tileA5_3_33: -936512111
+      cloud_tileA5_3_34: 390577766
+      cloud_tileA5_3_35: -1896031662
+      cloud_tileA5_3_36: 403090407
+      cloud_tileA5_3_37: -1390119032
+      cloud_tileA5_3_38: -1397693056
+      cloud_tileA5_3_39: -479216923
+      cloud_tileA5_3_4: -241359799
+      cloud_tileA5_3_40: 184631818
+      cloud_tileA5_3_41: -1017223095
+      cloud_tileA5_3_42: -1499882904
+      cloud_tileA5_3_43: -1215875202
+      cloud_tileA5_3_44: 631783162
+      cloud_tileA5_3_45: -1065414477
+      cloud_tileA5_3_46: -901867293
+      cloud_tileA5_3_47: 961421675
+      cloud_tileA5_3_48: 1511915782
+      cloud_tileA5_3_49: 1928774978
+      cloud_tileA5_3_5: -1860352317
+      cloud_tileA5_3_50: -247227385
+      cloud_tileA5_3_51: -620564657
+      cloud_tileA5_3_52: -430332921
+      cloud_tileA5_3_53: 142478508
+      cloud_tileA5_3_54: 1757205011
+      cloud_tileA5_3_55: -1129143177
+      cloud_tileA5_3_56: 1786113196
+      cloud_tileA5_3_57: -649272334
+      cloud_tileA5_3_58: -760639205
+      cloud_tileA5_3_59: -1434652709
+      cloud_tileA5_3_6: 1335141552
+      cloud_tileA5_3_60: 1458751272
+      cloud_tileA5_3_61: 1041697656
+      cloud_tileA5_3_62: 161677831
+      cloud_tileA5_3_63: -1322723077
+      cloud_tileA5_3_64: -1365654039
+      cloud_tileA5_3_65: 280791327
+      cloud_tileA5_3_66: 1593364484
+      cloud_tileA5_3_67: 382986508
+      cloud_tileA5_3_68: 1415495064
+      cloud_tileA5_3_69: -918450440
+      cloud_tileA5_3_7: -2032634684
+      cloud_tileA5_3_70: -666479816
+      cloud_tileA5_3_71: -589619113
+      cloud_tileA5_3_72: 1883579588
+      cloud_tileA5_3_73: 1249255233
+      cloud_tileA5_3_74: 1858669462
+      cloud_tileA5_3_75: -1245388570
+      cloud_tileA5_3_76: 49533564
+      cloud_tileA5_3_77: 79211249
+      cloud_tileA5_3_78: 728214713
+      cloud_tileA5_3_79: -44249450
+      cloud_tileA5_3_8: -264258741
+      cloud_tileA5_3_80: -1604073
+      cloud_tileA5_3_81: -977090023
+      cloud_tileA5_3_82: -74436345
+      cloud_tileA5_3_83: -1484749056
+      cloud_tileA5_3_84: 13408284
+      cloud_tileA5_3_85: 227712423
+      cloud_tileA5_3_86: 1363073101
+      cloud_tileA5_3_87: -128079731
+      cloud_tileA5_3_88: 1235109997
+      cloud_tileA5_3_89: -525236900
+      cloud_tileA5_3_9: -978769690
+      cloud_tileA5_3_90: 118868754
+      cloud_tileA5_3_91: -1684508950
+      cloud_tileA5_3_92: -1689408948
+      cloud_tileA5_3_93: -441288316
+      cloud_tileA5_3_94: -324947631
+      cloud_tileA5_3_95: -1700195553
+      cloud_tileA5_3_96: -216413023
+      cloud_tileA5_3_97: 270689014
+      cloud_tileA5_3_98: 1540873963
+      cloud_tileA5_3_99: -2070580907
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
