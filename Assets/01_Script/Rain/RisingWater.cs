@@ -4,7 +4,7 @@ using UnityEngine;
 public class RisingWater : MonoBehaviour
 {
     [Header("Speed (pixels per second)")]
-    [SerializeField] float baseSpeedPx    = 4f;   // 초당 픽셀
+    [SerializeField] float baseSpeedPx    = 2f;   // 초당 픽셀
     [SerializeField] float accelPerScore  = 0.4f; // 점수 1↑마다 델타 PX/s
 
     [Header("Camera / Grid")]
