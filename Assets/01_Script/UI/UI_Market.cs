@@ -102,6 +102,8 @@ public class UI_Market : MonoBehaviour
     {
         KeyValuePair<string, int> kvp = new KeyValuePair<string, int>(_marketOptions[idx].ItemName.text, int.Parse(_marketOptions[idx].ItemCost.text));
 
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
         _manager.OnItemButtonClick(kvp);
 
         UpdateMarketItem();
