@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class UI_SettingPanel : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI 매니저")]
+    [Header("매니저")]
     private UIManager _manager;
 
     [Header("토글 이미지")]
@@ -37,6 +37,22 @@ public class UI_SettingPanel : MonoBehaviour
         _returnButton = transform.GetChild(1).GetChild(2).GetComponent<Button>();
         _returnButton.onClick.AddListener(OnReturnButtonClick);
     }
+
+    private void OnEnable()
+    {
+        GameManager.I.SettingPanelState(true);
+
+        Time.timeScale = 0f;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.I.SettingPanelState(false);
+
+        Time.timeScale = 1f;
+
+        _manager.ButtonActivation(true);
+    }
     #endregion
 
 
@@ -48,6 +64,7 @@ public class UI_SettingPanel : MonoBehaviour
     {
         _manager = manager;
     }
+
     public void OnToggleButtonClick()
     {
         _isOn = !_isOn;
