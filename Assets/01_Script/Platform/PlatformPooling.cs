@@ -187,7 +187,7 @@ public class PlatformPooling : MonoBehaviour
     {
         Platform nPlatform;
         MovingPlatform mPlatform;
-        if (index % 1 == 0 && index != 0)
+        if (index % 5 == 0 && index != 0)
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
