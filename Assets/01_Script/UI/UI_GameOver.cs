@@ -14,6 +14,11 @@ public class UI_GameOver : MonoBehaviour
 
     [Header("버튼")]
     private Button _restartButton;
+
+    [Header("이펙트 전용")]
+    private GameObject _scoreForEffect;
+    private TextMeshProUGUI _scoreTextForEffect;
+    private TextMeshProUGUI _numOfGold;
     #endregion
 
 
@@ -28,6 +33,12 @@ public class UI_GameOver : MonoBehaviour
 
         _restartButton = transform.GetChild(1).GetChild(2).GetComponent<Button>();
         _restartButton.onClick.AddListener(OnGameRestartButton);
+
+
+        _scoreForEffect = transform.GetChild(1).GetChild(5).gameObject;
+        _scoreTextForEffect = _scoreForEffect.GetComponent<TextMeshProUGUI>();
+
+        _numOfGold = transform.GetChild(1).GetChild(7).GetComponent<TextMeshProUGUI>();
     }
     #endregion
 
@@ -44,6 +55,8 @@ public class UI_GameOver : MonoBehaviour
     public void SetScore(int score)
     {
         _scoreText.text = score.ToString();
+        _scoreTextForEffect.text = score.ToString();
+        _numOfGold.text = score.ToString("+0;-0");
     }
 
     public void SetHighScore(int score)

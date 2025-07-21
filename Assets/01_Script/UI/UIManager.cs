@@ -20,15 +20,22 @@ public class UIManager : MonoBehaviour
     private Button _marketButton;
     #endregion
 
-
+    private RectTransform rectTransform;
 
     private EventTrigger trigger;
 
     public GameObject _water;
 
+    private bool _isPlayingGame = false;
+
+    private Animator _animator;
+
     #region MONOBEHAVIOUR
     private void Awake()
     {
+        _animator = transform.GetComponent<Animator>();
+        _animator.updateMode = AnimatorUpdateMode.UnscaledTime;     
+
         _title = transform.GetChild(0).GetComponent<UI_Title>();
         _title.SetManager(this);
 
@@ -51,6 +58,8 @@ public class UIManager : MonoBehaviour
 
         _marketButton = transform.GetChild(7).GetComponent<Button>();
         _marketButton.onClick.AddListener(OnMarketButtonClick);
+
+        rectTransform = _settingButton.GetComponent<RectTransform>();
     }
 
     private void Start()
@@ -59,6 +68,27 @@ public class UIManager : MonoBehaviour
         GameManager.I.OnScoreChanged     += SetScore;
         GameManager.I.OnHighScoreChanged += SetHighScore;
         GameManager.I.OnGameOver         += GameOver;
+    }
+
+
+
+    private void Update()
+    {
+        //if (Input.GetMouseButton(0))
+        //{
+        //    Vector2 localMousePosition;
+        //    RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        //        rectTransform,
+        //        Input.mousePosition,
+        //        null,
+        //        out localMousePosition
+        //    );
+
+        //    if (rectTransform.rect.Contains(localMousePosition))
+        //    {
+        //        GameManager.I.SettingPanelState(true);
+        //    }
+        //}
     }
     #endregion
 
@@ -71,7 +101,11 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
+        GameManager.I.SettingPanelState(true);
+
         _settingPanel.gameObject.SetActive(!_settingPanel.gameObject.activeSelf);
+
+        ButtonActivation(false);
     }
 
     public void OnMarketButtonClick()
@@ -79,6 +113,8 @@ public class UIManager : MonoBehaviour
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _market.gameObject.SetActive(!_market.gameObject.activeSelf);
+     
+        ButtonActivation(false);
     }
 
     public void OnItemButtonClick(KeyValuePair<string, int> kvp)
@@ -98,6 +134,7 @@ public class UIManager : MonoBehaviour
 
         _gameOver.gameObject.SetActive(false);
         GameManager.I.Restart();
+        _isPlayingGame = true;
 
         // ── 튜토리얼 오버레이 ────────────────────────────
         _tutorial.gameObject.SetActive(true);
@@ -114,6 +151,8 @@ public class UIManager : MonoBehaviour
 
     public void GameStart()
     {
+        _isPlayingGame = true;
+
         _tutorial.gameObject.SetActive(false);
         _inGame.gameObject.SetActive(true);
         _gameOver.gameObject.SetActive(false);
@@ -125,14 +164,18 @@ public class UIManager : MonoBehaviour
     // GameManager�� �����
     public void GameOver()
     {
+
+        _isPlayingGame = false;
+
         _inGame.gameObject.SetActive(false);
 
         _gameOver.gameObject.SetActive(true);
         _gameOver.SetScore(GameManager.I.CurrentScore);
         _gameOver.SetHighScore(GameManager.I.HighScore);
+        _animator.SetTrigger("GameOver");
 
         _marketButton.gameObject.SetActive(true);
-    }
+    }   
 
     // GameManager�� �����
     public void SetScore(int score)
@@ -144,6 +187,24 @@ public class UIManager : MonoBehaviour
     public void SetHighScore(int score)
     {
         _inGame.SetHighScore(score);
+    }
+
+    public void ButtonActivation(bool value)
+    {
+        _settingButton.gameObject.SetActive(value);
+
+        if(_isPlayingGame == false)
+        {
+            _marketButton.gameObject.SetActive(value);
+        }
+    }
+    public void PlayGoldSFX_1()
+    {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Coin);
+    }
+    public void PlayGoldSFX_2()
+    {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Coins);
     }
     #endregion
 }

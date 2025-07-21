@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Cloud Tileset_16
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -165645365, guid: dbe5bfd0bf6a9324a91d95fc754d65bc, type: 3}
+  m_Sprite: {fileID: -324658517, guid: 7e22104b01a92d44fb8ce83fbb566b65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
