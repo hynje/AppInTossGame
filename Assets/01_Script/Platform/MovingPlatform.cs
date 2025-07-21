@@ -65,7 +65,7 @@ public class MovingPlatform : Platform
 
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Platform"))
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Wall"))
         {
             Velocity = -Velocity;
         }

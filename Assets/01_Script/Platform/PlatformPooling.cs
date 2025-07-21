@@ -6,7 +6,7 @@ public class PlatformPooling : MonoBehaviour
     #region Setting Values
     public static PlatformPooling Instance;
 
-    /* <-- ¿ÀºêÁ§Æ® Ç® ¼¼ÆÃ --> */
+    /* <-- ì˜¤ë¸Œì íŠ¸ í’€ ì„¸íŒ… --> */
     private IObjectPool<Platform> _pool;
     private IObjectPool<MovingPlatform> _mpool;
 
@@ -19,8 +19,8 @@ public class PlatformPooling : MonoBehaviour
     private float leftSign = 1f;
     public int PCount = 0;
 
-    /* <-- ÇÃ·§Æû ¼¼ÆÃ°ª --> */
-    // ÇÃ·§Æû ÇÁ¸®ÆÕ µî·Ï
+    /* <-- í”Œë«í¼ ì„¸íŒ…ê°’ --> */
+    // í”Œë«í¼ í”„ë¦¬íŒ¹ ë“±ë¡
     [SerializeField] private Platform _platformPrefab;
     [SerializeField] private MovingPlatform _movingPlatformPrefab;
     private const float startPlatformLenght = 6f;
@@ -65,7 +65,7 @@ public class PlatformPooling : MonoBehaviour
     #endregion
 
     #region ObjectPool Func
-    // ÇÃ·§Æû »ı¼º ÇÔ¼ö
+    // í”Œë«í¼ ìƒì„± í•¨ìˆ˜
     private Platform MakePlatform()
     {
         Platform platform;
@@ -93,7 +93,7 @@ public class PlatformPooling : MonoBehaviour
         return platform;
     }
 
-    // Ç® ³» ¿ÀºêÁ§Æ® È°¼ºÈ­ ÇÔ¼ö
+    // í’€ ë‚´ ì˜¤ë¸Œì íŠ¸ í™œì„±í™” í•¨ìˆ˜
 
     private void HoldPlatform(Platform platform)
     {
@@ -105,7 +105,7 @@ public class PlatformPooling : MonoBehaviour
         platform.gameObject.SetActive(true);
     }
 
-    // Ç®¿¡ ¿ÀºêÁ§Æ® ¹İÈ¯ ÇÔ¼ö
+    // í’€ì— ì˜¤ë¸Œì íŠ¸ ë°˜í™˜ í•¨ìˆ˜
     private void ReleasePlatform(Platform platform)
     {
         platform.gameObject.SetActive(false);
@@ -116,7 +116,7 @@ public class PlatformPooling : MonoBehaviour
         platform.gameObject.SetActive(false);
     }
 
-    // ÃÖ´ë ¼ö¸¦ ³Ñ¾î°¡´Â ¿ÀºêÁ§Æ® ÆÄ±« ÇÔ¼ö
+    // ìµœëŒ€ ìˆ˜ë¥¼ ë„˜ì–´ê°€ëŠ” ì˜¤ë¸Œì íŠ¸ íŒŒê´´ í•¨ìˆ˜
     private void DestroyPlatform(Platform platform)
     {
         Destroy(platform.gameObject);
@@ -130,11 +130,11 @@ public class PlatformPooling : MonoBehaviour
 
     #region Event Functions
     /// <summary>
-    /// °ÔÀÓÀ» ½ÃÀÛÇÒ ¶§ ÃÊ±â ÇÃ·§Æû ¼¼ÆÃÀ» ÇÏ´Â ÇÔ¼ö
+    /// ê²Œì„ì„ ì‹œì‘í•  ë•Œ ì´ˆê¸° í”Œë«í¼ ì„¸íŒ…ì„ í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     public void InitializePlatform()
     {
-        // ¿ÀºêÁ§Æ® Ç® ºñ¿ì±â ¹× ÃÊ±âÈ­
+        // ì˜¤ë¸Œì íŠ¸ í’€ ë¹„ìš°ê¸° ë° ì´ˆê¸°í™”
         if (transform.childCount != 0)
         {
             for (int i = 0; i < transform.childCount; i++)
@@ -161,7 +161,7 @@ public class PlatformPooling : MonoBehaviour
     }
 
     /// <summary>
-    /// Á¡¼ö°¡ ¹Ù²î¸é ´ÙÀ½¿¡ »ı¼ºµÉ ÇÃ·§ÆûÀÇ ±æÀÌ¸¦ Á¤ÇØÁÖ´Â ÇÔ¼ö
+    /// ì ìˆ˜ê°€ ë°”ë€Œë©´ ë‹¤ìŒì— ìƒì„±ë  í”Œë«í¼ì˜ ê¸¸ì´ë¥¼ ì •í•´ì£¼ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="score"></param>
     private void ChangeScore(int score)
@@ -180,14 +180,14 @@ public class PlatformPooling : MonoBehaviour
     }
 
     /// <summary>
-    /// Àü´Ş¹ŞÀº °ª¿¡ µû¶ó »õ·Î¿î ÇÃ·§ÆûÀ» »ı¼ºÇÏ´Â ÇÔ¼ö
+    /// ì „ë‹¬ë°›ì€ ê°’ì— ë”°ë¼ ìƒˆë¡œìš´ í”Œë«í¼ì„ ìƒì„±í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="index"></param>
     private void NextPlatform(int index)
     {
         Platform nPlatform;
         MovingPlatform mPlatform;
-        if (index % 5 == 0 && index != 0)
+        if (index % 1 == 0 && index != 0)
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
