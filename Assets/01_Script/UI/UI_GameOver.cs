@@ -56,7 +56,7 @@ public class UI_GameOver : MonoBehaviour
     {
         _scoreText.text = score.ToString();
         _scoreTextForEffect.text = score.ToString();
-        _numOfGold.text = score.ToString();
+        _numOfGold.text = score.ToString("+0;-0");
     }
 
     public void SetHighScore(int score)
