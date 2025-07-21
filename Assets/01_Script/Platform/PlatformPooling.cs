@@ -6,8 +6,10 @@ public class PlatformPooling : MonoBehaviour
     #region Setting Values
     public static PlatformPooling Instance;
 
-    /* <-- ¿ÀºêÁ§Æ® Ç® ¼¼ÆÃ --> */
+    /* <-- ì˜¤ë¸Œì íŠ¸ í’€ ì„¸íŒ… --> */
     private IObjectPool<Platform> _pool;
+    private IObjectPool<MovingPlatform> _mpool;
+
     [SerializeField] private string _characterObjectName = "Frog Character";
     private Transform _character;
     private Camera _cam;
@@ -17,9 +19,10 @@ public class PlatformPooling : MonoBehaviour
     private float leftSign = 1f;
     public int PCount = 0;
 
-    /* <-- ÇÃ·§Æû ¼¼ÆÃ°ª --> */
-    // ÇÃ·§Æû ÇÁ¸®ÆÕ µî·Ï
+    /* <-- í”Œë«í¼ ì„¸íŒ…ê°’ --> */
+    // í”Œë«í¼ í”„ë¦¬íŒ¹ ë“±ë¡
     [SerializeField] private Platform _platformPrefab;
+    [SerializeField] private MovingPlatform _movingPlatformPrefab;
     private const float startPlatformLenght = 6f;
     private Vector2 startPlatformPosition = new Vector2(0f, -5f);
     private const float maxPlatformLenght = 3f;
@@ -40,7 +43,8 @@ public class PlatformPooling : MonoBehaviour
         }
         Instance = this;
 
-        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount,maxSize: maxCount);
+        _pool = new ObjectPool<Platform>(MakePlatform, HoldPlatform, ReleasePlatform, DestroyPlatform, defaultCapacity: initCount, maxSize: maxCount);
+        _mpool = new ObjectPool<MovingPlatform>(MakeMPlatform, HoldMPlatform, ReleaseMPlatform, DestroyMPlatform, defaultCapacity: 0, maxSize: maxCount);
     }
 
     private void Start()
@@ -61,31 +65,64 @@ public class PlatformPooling : MonoBehaviour
     #endregion
 
     #region ObjectPool Func
-    // ÇÃ·§Æû »ı¼º ÇÔ¼ö
+    // í”Œë«í¼ ìƒì„± í•¨ìˆ˜
     private Platform MakePlatform()
     {
-        Platform platform = Instantiate(_platformPrefab, transform).GetComponent<Platform>();
+        Platform platform;
+
+        platform = Instantiate(_platformPrefab, transform);
+
         platform.SetManagerPool(_pool);
         platform.SetCharacter(_character);
         platform.SetCamera(_cam);
+
         return platform;
     }
 
-    // Ç® ³» ¿ÀºêÁ§Æ® È°¼ºÈ­ ÇÔ¼ö
+    private MovingPlatform MakeMPlatform()
+    {
+        MovingPlatform platform;
+
+        platform = Instantiate(_movingPlatformPrefab, transform);
+
+        platform.SetVelocity(PCount);
+        platform.SetManagerPool(_mpool);
+        platform.SetCharacter(_character);
+        platform.SetCamera(_cam);
+
+        return platform;
+    }
+
+    // í’€ ë‚´ ì˜¤ë¸Œì íŠ¸ í™œì„±í™” í•¨ìˆ˜
 
     private void HoldPlatform(Platform platform)
     {
         platform.gameObject.SetActive(true);
     }
 
-    // Ç®¿¡ ¿ÀºêÁ§Æ® ¹İÈ¯ ÇÔ¼ö
+    private void HoldMPlatform(MovingPlatform platform)
+    {
+        platform.gameObject.SetActive(true);
+    }
+
+    // í’€ì— ì˜¤ë¸Œì íŠ¸ ë°˜í™˜ í•¨ìˆ˜
     private void ReleasePlatform(Platform platform)
     {
         platform.gameObject.SetActive(false);
     }
 
-    // ÃÖ´ë ¼ö¸¦ ³Ñ¾î°¡´Â ¿ÀºêÁ§Æ® ÆÄ±« ÇÔ¼ö
+    private void ReleaseMPlatform(MovingPlatform platform)
+    {
+        platform.gameObject.SetActive(false);
+    }
+
+    // ìµœëŒ€ ìˆ˜ë¥¼ ë„˜ì–´ê°€ëŠ” ì˜¤ë¸Œì íŠ¸ íŒŒê´´ í•¨ìˆ˜
     private void DestroyPlatform(Platform platform)
+    {
+        Destroy(platform.gameObject);
+    }
+
+    private void DestroyMPlatform(MovingPlatform platform)
     {
         Destroy(platform.gameObject);
     }
@@ -93,22 +130,24 @@ public class PlatformPooling : MonoBehaviour
 
     #region Event Functions
     /// <summary>
-    /// °ÔÀÓÀ» ½ÃÀÛÇÒ ¶§ ÃÊ±â ÇÃ·§Æû ¼¼ÆÃÀ» ÇÏ´Â ÇÔ¼ö
+    /// ê²Œì„ì„ ì‹œì‘í•  ë•Œ ì´ˆê¸° í”Œë«í¼ ì„¸íŒ…ì„ í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     public void InitializePlatform()
     {
-        // ¿ÀºêÁ§Æ® Ç® ºñ¿ì±â ¹× ÃÊ±âÈ­
+        // ì˜¤ë¸Œì íŠ¸ í’€ ë¹„ìš°ê¸° ë° ì´ˆê¸°í™”
         if (transform.childCount != 0)
         {
             for (int i = 0; i < transform.childCount; i++)
             {
-                var pObj = transform.GetChild(i).gameObject.GetComponent<Platform>();
+                var pObj = transform.GetChild(i).gameObject;
 
-                Destroy(pObj.gameObject);
+                Destroy(pObj);
             }
 
             PCount = 0;
         }
+        _pool.Clear();
+        _mpool.Clear();
         _currentScore = 0;
 
         var startPlatform = _pool.Get();
@@ -122,7 +161,7 @@ public class PlatformPooling : MonoBehaviour
     }
 
     /// <summary>
-    /// Á¡¼ö°¡ ¹Ù²î¸é ´ÙÀ½¿¡ »ı¼ºµÉ ÇÃ·§ÆûÀÇ ±æÀÌ¸¦ Á¤ÇØÁÖ´Â ÇÔ¼ö
+    /// ì ìˆ˜ê°€ ë°”ë€Œë©´ ë‹¤ìŒì— ìƒì„±ë  í”Œë«í¼ì˜ ê¸¸ì´ë¥¼ ì •í•´ì£¼ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="score"></param>
     private void ChangeScore(int score)
@@ -141,30 +180,27 @@ public class PlatformPooling : MonoBehaviour
     }
 
     /// <summary>
-    /// Àü´Ş¹ŞÀº °ª¿¡ µû¶ó »õ·Î¿î ÇÃ·§ÆûÀ» »ı¼ºÇÏ´Â ÇÔ¼ö
+    /// ì „ë‹¬ë°›ì€ ê°’ì— ë”°ë¼ ìƒˆë¡œìš´ í”Œë«í¼ì„ ìƒì„±í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="index"></param>
     private void NextPlatform(int index)
     {
-        var nextPlatform = _pool.Get();
-
-        if (index % 2 == 0)
+        Platform nPlatform;
+        MovingPlatform mPlatform;
+        if (index % 5 == 0 && index != 0)
         {
-            leftSign = 1f;
-        }
+            mPlatform = _mpool.Get();
+            mPlatform.SetVelocity(PCount);
+            mPlatform.Length = Mathf.Ceil(nextPlatformLenght);
+            mPlatform.Position = new Vector2(0, startPoint + index * interval);
+        } 
         else
         {
-            leftSign = -1f;
+            nPlatform = _pool.Get();
+            nPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
+            edgeLenght = nPlatform.Length - 0.5f;
+            nPlatform.Position = new Vector2(Random.Range(-edgeLenght, edgeLenght), startPoint + index * interval);
         }
-
-        if (Random.Range(1, 100) >= 80)
-        {
-            leftSign = -leftSign;
-        }
-
-        nextPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
-        edgeLenght = nextPlatform.Length - 0.5f;
-        nextPlatform.Position = new Vector2(Random.Range(/*nextPlatformLenght / 2*/-edgeLenght, edgeLenght)/* * leftSign */, startPoint + index * interval);
     }
     #endregion
 }
