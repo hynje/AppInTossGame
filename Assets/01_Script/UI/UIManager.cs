@@ -198,14 +198,13 @@ public class UIManager : MonoBehaviour
             _marketButton.gameObject.SetActive(value);
         }
     }
-
-
-
-    public void PlayGoldSound()
+    public void PlayGoldSFX_1()
     {
-        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Coin);
     }
-
-
+    public void PlayGoldSFX_2()
+    {
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Coins);
+    }
     #endregion
 }
