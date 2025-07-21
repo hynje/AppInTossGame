@@ -65,16 +65,9 @@ public class MovingPlatform : Platform
 
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Wall") || collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Wall"))
         {
-            foreach (var contact in collision.contacts)
-            {
-                if (Mathf.Abs(contact.normal.x) > 0.9f)
-                {
-                    Velocity = -Velocity;
-                    break;
-                }
-            }
+            Velocity = -Velocity;
         }
     }
 
