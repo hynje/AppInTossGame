@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
         IsPurchased.Add(true);
         IsPurchased.Add(Option1);
         IsPurchased.Add(Option2);
+        IsPurchased.Add(Option3);
 
         Skin = PlayerPrefs.GetInt(KeySkin, 0);
 
@@ -50,13 +51,14 @@ public class GameManager : MonoBehaviour
     public List<bool> IsPurchased = new List<bool>();
     public bool Option1 { get; private set; }
     public bool Option2 { get; private set; }
+    public bool Option3 { get; private set; }
 
     public int CurrentCharacterIndex { get; private set; }
 
     private void Start()
     {
         IsGameOver = true;
-
+        Gold += 3000;
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
     }
 
@@ -103,6 +105,7 @@ public class GameManager : MonoBehaviour
 
     const string KeyOption1 = "Option1";
     const string KeyOption2 = "Option2";
+    const string KeyOption3 = "Option3";
     const string KeyCurrentCharacterIndex = "CurrentCharacterIndex";
 
     void SoftReset()
@@ -167,7 +170,7 @@ public class GameManager : MonoBehaviour
                 IsPurchased[1] = true;
             }
         }
-        else if(kvp.Value == 1000)
+        else if(kvp.Value == 500)
         {
             PlayerPrefs.SetInt(KeyOption2, 1);
 
@@ -178,6 +181,19 @@ public class GameManager : MonoBehaviour
             {
                 Gold -= kvp.Value;
                 IsPurchased[2] = true;
+            }
+        }
+        else if(kvp.Value == 1000)
+        {
+            PlayerPrefs.SetInt(KeyOption3, 1);
+
+            CurrentCharacterIndex = 3;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 3);
+
+            if (IsPurchased[3] == false)
+            {
+                Gold -= kvp.Value;
+                IsPurchased[3] = true;
             }
         }
         else
