@@ -5,6 +5,8 @@ public class MovingPlatform : Platform
 {
     protected new IObjectPool<MovingPlatform> _manager;
     private Rigidbody2D rg;
+    private CircleCollider2D _left;
+    private CircleCollider2D _right;
     private bool isMove = false;
     private int flag = 0;
 
@@ -21,6 +23,13 @@ public class MovingPlatform : Platform
         {
             _velocity = value;
         }
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        _left = transform.GetChild(0).gameObject.GetComponent<CircleCollider2D>();
+        _right = transform.GetChild(1).gameObject.GetComponent<CircleCollider2D>();
     }
 
     private void Start()
@@ -63,7 +72,7 @@ public class MovingPlatform : Platform
         }
     }
 
-    public void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Wall"))
         {
@@ -101,5 +110,16 @@ public class MovingPlatform : Platform
     public new IObjectPool<MovingPlatform> GetManagerPool()
     {
         return _manager;
+    }
+
+    protected override void SetPoint()
+    {
+        base.SetPoint();
+        float radius = (_character.GetComponent<BoxCollider2D>().size.x) / 2;
+        _left.radius = radius;
+        _right.radius = radius;
+
+        _left.transform.position = new Vector2(transform.position.x - Length / 2 - radius, transform.position.y);
+        _right.transform.position = new Vector2(transform.position.x + Length / 2 + radius, transform.position.y);
     }
 }
