@@ -15,9 +15,6 @@ public class BackgroundManager : MonoBehaviour
         set => skin = value;
     }
 
-    [Header("벽 타일 오브젝트")] public GameObject WallObjectGrid;
-    [Header("배경 타일 오브젝트")] public GameObject BackgroundGrid;
-
     [Header("기본 벽 스킨")] public TilemapRenderer TileRenderer1;
     [Header("구름 벽 스킨")] public TilemapRenderer TileRenderer2;
 
