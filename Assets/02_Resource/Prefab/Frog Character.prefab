@@ -74,7 +74,7 @@ MonoBehaviour:
   - {fileID: 7108339969198208228, guid: 91b922101047d41a0a1dfa4c360b335c, type: 3}
   - {fileID: 7108339969198208228, guid: 3693099812aee462ba38baf7e98e3ba0, type: 3}
   - {fileID: 7108339969198208228, guid: 324297d44d9fe4aabae3103a0c405e3b, type: 3}
-  selectedSkinAsset: 2
+  - {fileID: 7108339969198208228, guid: 492dbc97967ab46faaa0ec483a81bdea, type: 3}
 --- !u!212 &3114020011160772329
 SpriteRenderer:
   m_ObjectHideFlags: 0
