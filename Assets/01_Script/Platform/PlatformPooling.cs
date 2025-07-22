@@ -188,9 +188,9 @@ public class PlatformPooling : MonoBehaviour
         Platform nPlatform;
         MovingPlatform mPlatform;
 
-        float dice = Random.Range(0f, 1f);
+        float dice = Mathf.Round(Random.Range(0f, 1f) * 100) * 0.01f;
 
-        if (index != 0 && index >= 10 && dice > 0.15f)
+        if (index != 0 && index >= 10 && dice < 0.15f)
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
