@@ -23,7 +23,12 @@ public class PlatformPooling : MonoBehaviour
     private const int maxCount = 10;
     private const int initCount = 5;
     private float leftSign = 1f;
-    public SkinType skin = SkinType.Basic;
+    private SkinType skin = SkinType.Basic;
+    public SkinType Skin
+    {
+        set => skin = value;
+        get => skin;
+    }
     public int PCount = 0;
 
     /* <-- 플랫폼 세팅값 --> */
@@ -64,7 +69,9 @@ public class PlatformPooling : MonoBehaviour
 
         GameManager.I.OnRestart += InitializePlatform;
         GameManager.I.OnScoreChanged += ChangeScore;
+        GameManager.I.OnPlatformSkinChanged += SetPlatformSkin;
         InitializePlatform();
+        SetPlatformSkin(Skin);
     }
 
     private void OnDisable()
@@ -236,6 +243,12 @@ public class PlatformPooling : MonoBehaviour
             edgeLenght = nPlatform.Length - 0.5f;
             nPlatform.Position = new Vector2(Random.Range(-edgeLenght, edgeLenght), startPoint + index * interval);
         }
+    }
+
+    public void SetPlatformSkin(SkinType newSkin)
+    {
+        Skin = newSkin;
+        InitializePlatform();
     }
     #endregion
 }
