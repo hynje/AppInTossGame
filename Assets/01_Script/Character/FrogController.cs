@@ -71,7 +71,7 @@ public class FrogController : MonoBehaviour
     
     [Header("Skin")]
     [SerializeField] private SpriteLibraryAsset[] skinAssets;
-    public enum SkinType { GreenFrog = 0, PinkFrog = 100, Cat = 1000 }
+    public enum SkinType { GreenFrog = 0, PinkFrog = 100, Cat = 500, Armadillo = 1000 }
     private SkinType selectedSkinAsset;
     
     private void Awake()
@@ -169,6 +169,9 @@ public class FrogController : MonoBehaviour
             case SkinType.Cat:
                 sl.spriteLibraryAsset = skinAssets[2];
                 break;
+            case SkinType.Armadillo:
+                sl.spriteLibraryAsset = skinAssets[3];
+                break;
         }
     }
     
@@ -257,6 +260,9 @@ public class FrogController : MonoBehaviour
                     break;
                 case SkinType.Cat:
                     AudioManager.PlaySfx(AudioBase.SFX.Player.Meow);
+                    break;
+                case SkinType.Armadillo:
+                    AudioManager.PlaySfx(AudioBase.SFX.Player.Armadillo);
                     break;
             }
         }

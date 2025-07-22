@@ -250,6 +250,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Water_Surface
       objectReference: {fileID: 0}
+    - target: {fileID: 2538047492182459409, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5132589269619716543, guid: 150cd70aaab5a4baeb6ee50927db3699, type: 3}
       propertyPath: _frogController
       value: 
@@ -7860,10 +7864,14 @@ PrefabInstance:
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: selectedSkinAsset
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 3085512581612716715, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: m_SpriteLibraryAsset
+      value: 
+      objectReference: {fileID: 7108339969198208228, guid: 492dbc97967ab46faaa0ec483a81bdea, type: 3}
+    - target: {fileID: 3114020011160772329, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8302594009530093923, guid: d5a7c620bf00f40529bd538f69f8f807, type: 3}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character
@@ -12875,7 +12883,7 @@ GameObject:
   - component: {fileID: 1284450850269677026}
   - component: {fileID: 5788328504689096907}
   - component: {fileID: 7675069639334192831}
-  m_Layer: 11
+  m_Layer: 10
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14014,6 +14022,10 @@ PrefabInstance:
       propertyPath: _water
       value: 
       objectReference: {fileID: 834168666}
+    - target: {fileID: 2705940452501525149, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4587370680658755202, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -14030,6 +14042,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: ItemCosts.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: ItemNames.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: ItemSprites.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'ItemCosts.Array.data[2]'
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'ItemCosts.Array.data[3]'
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'ItemNames.Array.data[3]'
+      value: "\uB51C\uB85C"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'ItemSprites.Array.data[3]'
+      value: 
+      objectReference: {fileID: -2227989706052715761, guid: d5a7c620bf00f40529bd538f69f8f807, type: 3}
     - target: {fileID: 7280446162661531773, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -14054,6 +14094,38 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1868559293}
+    - target: {fileID: 8296599958898205379, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8296599958898205379, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8296599958898205379, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8296599958898205379, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8323853174988170570, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8323853174988170570, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8323853174988170570, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8323853174988170570, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14101,31 +14173,31 @@ CompositeCollider2D:
   - m_Collider: {fileID: 1284450850269677026}
     m_ColliderPaths:
     - - X: 30000000
-        Y: 149600528
+        Y: 75000000
       - X: 25000000
-        Y: 149600528
+        Y: 75000000
       - X: 25000000
-        Y: -149600528
+        Y: -75000000
       - X: 30000000
-        Y: -149600528
+        Y: -75000000
     - - X: -25000000
-        Y: 149600528
+        Y: 75000000
       - X: -30000000
-        Y: 149600528
+        Y: 75000000
       - X: -30000000
-        Y: -149600528
+        Y: -75000000
       - X: -25000000
-        Y: -149600528
+        Y: -75000000
   m_CompositePaths:
     m_Paths:
-    - - {x: 2.999971, y: -14.960053}
-      - {x: 2.999971, y: 14.960053}
-      - {x: 2.5, y: 14.960024}
-      - {x: 2.5000293, y: -14.960053}
-    - - {x: -2.5000293, y: -14.960053}
-      - {x: -2.5000293, y: 14.960053}
-      - {x: -3, y: 14.960024}
-      - {x: -2.999971, y: -14.960053}
+    - - {x: 2.999971, y: -7.5}
+      - {x: 2.999971, y: 7.5}
+      - {x: 2.5, y: 7.4999704}
+      - {x: 2.5000293, y: -7.5}
+    - - {x: -2.5000293, y: -7.5}
+      - {x: -2.5000293, y: 7.5}
+      - {x: -3, y: 7.4999704}
+      - {x: -2.999971, y: -7.5}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -14139,8 +14211,8 @@ Transform:
   m_GameObject: {fileID: 703449337175394334}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0272, z: 0}
-  m_LocalScale: {x: 1, y: 1.9946737, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3826605379542274530}
