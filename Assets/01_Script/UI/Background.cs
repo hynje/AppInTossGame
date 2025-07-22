@@ -17,7 +17,14 @@ public class Background : MonoBehaviour
     private void Start()
     {
         GameManager.I.OnRestart += InitializeBackground;
-        cam.GetComponent<CameraFollower>().moveCamera += ScrollBackground;
+    }
+
+    private void OnEnable()
+    {
+        if (cam != null)
+        {
+            cam.GetComponent<CameraFollower>().moveCamera += ScrollBackground;
+        }
     }
 
     private void OnDisable()
