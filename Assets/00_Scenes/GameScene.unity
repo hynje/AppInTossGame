@@ -12883,7 +12883,7 @@ GameObject:
   - component: {fileID: 1284450850269677026}
   - component: {fileID: 5788328504689096907}
   - component: {fileID: 7675069639334192831}
-  m_Layer: 10
+  m_Layer: 11
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
