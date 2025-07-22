@@ -187,11 +187,14 @@ public class PlatformPooling : MonoBehaviour
     {
         Platform nPlatform;
         MovingPlatform mPlatform;
-        if (index % 5 == 0 && index != 0)
+
+        float dice = Mathf.Round(Random.Range(0f, 1f) * 100) * 0.01f;
+
+        if (index != 0 && index >= 10 && dice < 0.15f)
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
-            mPlatform.Length = Mathf.Ceil(nextPlatformLenght);
+            mPlatform.Length = Mathf.Ceil(nextPlatformLenght - 1);
             mPlatform.Position = new Vector2(0, startPoint + index * interval);
         } 
         else

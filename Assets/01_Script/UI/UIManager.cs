@@ -117,9 +117,14 @@ public class UIManager : MonoBehaviour
         ButtonActivation(false);
     }
 
-    public void OnItemButtonClick(KeyValuePair<string, int> kvp)
+    public void OnCharactorButtonClick(KeyValuePair<string, int> kvp)
     {
         GameManager.I.OnItemButtonClick(kvp);
+    }
+
+    public void OnPlatformButtonClick(KeyValuePair<string, int> kvp)
+    {
+
     }
 
     public void OpenTutorial()
