@@ -20,7 +20,7 @@ public class Platform : MonoBehaviour
     #endregion
 
     #region MonoBehaviour
-    protected void Awake()
+    protected virtual void Awake()
     {
         _renderer = GetComponent<SpriteRenderer>();
     }
@@ -68,7 +68,7 @@ public class Platform : MonoBehaviour
     #endregion
 
     #region Set Func
-    protected void SetPoint()
+    protected virtual void SetPoint()
     {
         var pos = Vector2.zero;
         var rx = _length / 2;
