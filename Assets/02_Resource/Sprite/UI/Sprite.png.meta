@@ -150,7 +150,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 113
+        y: 135
         width: 14
         height: 14
       alignment: 0
@@ -172,7 +172,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 22
-        y: 103
+        y: 125
         width: 20
         height: 21
       alignment: 0
@@ -194,7 +194,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 51
-        y: 100
+        y: 122
         width: 24
         height: 25
       alignment: 0
@@ -216,7 +216,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 81
-        y: 100
+        y: 122
         width: 24
         height: 25
       alignment: 0
@@ -238,7 +238,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 110
-        y: 106
+        y: 128
         width: 13
         height: 16
       alignment: 0
@@ -260,7 +260,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 97
+        y: 119
         width: 14
         height: 14
       alignment: 0
@@ -282,7 +282,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 63
+        y: 85
         width: 30
         height: 20
       alignment: 0
@@ -304,7 +304,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 34
-        y: 63
+        y: 85
         width: 30
         height: 20
       alignment: 0
@@ -326,7 +326,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 73
-        y: 54
+        y: 76
         width: 34
         height: 34
       alignment: 0
@@ -348,7 +348,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 28
+        y: 50
         width: 28
         height: 30
       alignment: 0
@@ -370,7 +370,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 44
-        y: 28
+        y: 50
         width: 28
         height: 28
       alignment: 0
@@ -391,8 +391,8 @@ TextureImporter:
       name: Sprite_11
       rect:
         serializedVersion: 2
-        x: 75
-        y: 26
+        x: 76
+        y: 48
         width: 24
         height: 25
       alignment: 0
@@ -413,12 +413,12 @@ TextureImporter:
       name: Sprite_12
       rect:
         serializedVersion: 2
-        x: 100
-        y: 4
+        x: 110
+        y: 41
         width: 24
         height: 24
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -427,6 +427,50 @@ TextureImporter:
       bones: []
       spriteID: 6f03204d445b9704ca4a00a94332991b
       internalID: 1451434482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_13
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 9
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 2, z: 4, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a394c3a443527b438afc355e93be2b3
+      internalID: 470609944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_14
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 9
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 2, y: 2, z: 4, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17cd22cbc5251cf4f854709bc19e59e8
+      internalID: 147045734
       vertices: []
       indices: 
       edges: []
@@ -450,6 +494,8 @@ TextureImporter:
       Sprite_10: -6264258568678072142
       Sprite_11: -5169381219432646030
       Sprite_12: 1451434482
+      Sprite_13: 470609944
+      Sprite_14: 147045734
       Sprite_2: 7183195401824034768
       Sprite_3: 6366529046394908241
       Sprite_4: 175962787396787636
