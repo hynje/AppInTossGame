@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
         IsPurchased.Add(Option3);
 
         IsPurchasedPlatform.Add(true);
-        IsPurchasedPlatform.Add(PlayerPrefs.GetInt(KeyHasPSkin[1]) != 0);
+        IsPurchasedPlatform.Add(PlayerPrefs.GetInt(KeyHasPSkin[1], 0) != 0);
 
         Skin = PlayerPrefs.GetInt(KeySkin, 0);
         PlatformSkin = PlayerPrefs.GetInt(KeyPSkin, 0);
