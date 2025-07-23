@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     
     public  int  Gold         { get; private set; }
     public int Skin { get; private set; }
+    public int PlatformSkin { get; private set; }
     public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
@@ -49,6 +50,7 @@ public class GameManager : MonoBehaviour
     public bool IsSettingPanelOpen { get; private set; }
 
     public List<bool> IsPurchased = new List<bool>();
+    public List<bool> IsPurchasedPlatform = new List<bool>();
     public bool Option1 { get; private set; }
     public bool Option2 { get; private set; }
     public bool Option3 { get; private set; }
@@ -101,6 +103,8 @@ public class GameManager : MonoBehaviour
     const string KeyHighScore = "HighScore";
     const string KeyGold      = "Gold";
     const string KeySkin      = "Skin";
+    const string KeyPSkin     = "PlatformSkin";
+
     int _highScore;
 
     const string KeyOption1 = "Option1";
@@ -131,6 +135,7 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.DeleteKey(KeyOption1);
         PlayerPrefs.DeleteKey(KeyOption2);
         PlayerPrefs.DeleteKey(KeyCurrentCharacterIndex);
+        PlayerPrefs.DeleteKey(KeyPSkin);
 
         PlayerPrefs.DeleteKey(KeyHighScore);      // 하이스코어
         PlayerPrefs.DeleteKey(KeyGold);
@@ -206,8 +211,35 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.Save();
 
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
-        //OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)kvp.Value);
-        //OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)kvp.Value);
+    }
+
+    public void OnPlatformItemButtonClick(KeyValuePair<string, int> kvp)
+    {
+        switch(kvp.Key)
+        {
+            case "우물 플랫폼":
+                PlatformSkin = 0;
+                break;
+            case "구름 플랫폼":
+                PlatformSkin = 1;
+                break;
+            default:
+                PlatformSkin = 0;
+                break;
+        }
+
+        if (!IsPurchasedPlatform[PlatformSkin])
+        {
+            Gold -= kvp.Value;
+            IsPurchasedPlatform[PlatformSkin] = true;
+        }
+
+        PlayerPrefs.SetInt(KeyPSkin, PlatformSkin);
+        
+        PlayerPrefs.Save();
+
+        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
+        OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
     }
 
     public void SettingPanelState(bool value)

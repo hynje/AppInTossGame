@@ -124,7 +124,7 @@ public class UIManager : MonoBehaviour
 
     public void OnPlatformButtonClick(KeyValuePair<string, int> kvp)
     {
-
+        GameManager.I.OnPlatformItemButtonClick(kvp);
     }
 
     public void OpenTutorial()
