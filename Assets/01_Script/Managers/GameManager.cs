@@ -43,6 +43,8 @@ public class GameManager : MonoBehaviour
     public event Action OnRestart;
 
     public event Action<FrogController.SkinType> OnCharacterSkinChanged;
+    public event Action<BackgroundManager.SkinType> OnBackgroundSkinChanged;
+    public event Action<PlatformPooling.SkinType> OnPlatformSkinChanged;
 
     public bool IsSettingPanelOpen { get; private set; }
 
@@ -204,6 +206,8 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.Save();
 
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
+        //OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)kvp.Value);
+        //OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)kvp.Value);
     }
 
     public void SettingPanelState(bool value)

@@ -3,6 +3,12 @@ using UnityEngine.Pool;
 
 public class PlatformPooling : MonoBehaviour
 {
+    public enum SkinType
+    {
+        Basic,
+        Cloud
+    }
+
     #region Setting Values
     public static PlatformPooling Instance;
 
@@ -17,12 +23,21 @@ public class PlatformPooling : MonoBehaviour
     private const int maxCount = 10;
     private const int initCount = 5;
     private float leftSign = 1f;
+    private SkinType skin = SkinType.Basic;
+    public SkinType Skin
+    {
+        set => skin = value;
+        get => skin;
+    }
     public int PCount = 0;
 
     /* <-- 플랫폼 세팅값 --> */
     // 플랫폼 프리팹 등록
-    [SerializeField] private Platform _platformPrefab;
-    [SerializeField] private MovingPlatform _movingPlatformPrefab;
+    [Header("기본 고정 플랫폼 프리팹"), SerializeField] private Platform _platformPrefab;
+    [Header("구름 고정 플랫폼 프리팹"), SerializeField] private Platform _cplatformPrefab;
+    [Header("기본 이동 플랫폼 프리팹"), SerializeField] private MovingPlatform _movingPlatformPrefab;
+    [Header("구름 이동 플랫폼 프리팹"), SerializeField] private MovingPlatform _cmovingPlatformPrefab;
+
     private const float startPlatformLenght = 6f;
     private Vector2 startPlatformPosition = new Vector2(0f, -5f);
     private const float maxPlatformLenght = 3f;
@@ -54,7 +69,9 @@ public class PlatformPooling : MonoBehaviour
 
         GameManager.I.OnRestart += InitializePlatform;
         GameManager.I.OnScoreChanged += ChangeScore;
+        GameManager.I.OnPlatformSkinChanged += SetPlatformSkin;
         InitializePlatform();
+        SetPlatformSkin(Skin);
     }
 
     private void OnDisable()
@@ -70,7 +87,18 @@ public class PlatformPooling : MonoBehaviour
     {
         Platform platform;
 
-        platform = Instantiate(_platformPrefab, transform);
+        switch (skin)
+        {
+            case SkinType.Basic:
+                platform = Instantiate(_platformPrefab, transform);
+                break;
+            case SkinType.Cloud:
+                platform = Instantiate(_cplatformPrefab, transform);
+                break;
+            default:
+                platform = Instantiate(_platformPrefab, transform);
+                break;
+        }
 
         platform.SetManagerPool(_pool);
         platform.SetCharacter(_character);
@@ -83,7 +111,18 @@ public class PlatformPooling : MonoBehaviour
     {
         MovingPlatform platform;
 
-        platform = Instantiate(_movingPlatformPrefab, transform);
+        switch (skin)
+        {
+            case SkinType.Basic:
+                platform = Instantiate(_movingPlatformPrefab, transform);
+                break;
+            case SkinType.Cloud:
+                platform = Instantiate(_cmovingPlatformPrefab, transform);
+                break;
+            default:
+                platform = Instantiate(_movingPlatformPrefab, transform);
+                break;
+        }
 
         platform.SetVelocity(PCount);
         platform.SetManagerPool(_mpool);
@@ -204,6 +243,12 @@ public class PlatformPooling : MonoBehaviour
             edgeLenght = nPlatform.Length - 0.5f;
             nPlatform.Position = new Vector2(Random.Range(-edgeLenght, edgeLenght), startPoint + index * interval);
         }
+    }
+
+    public void SetPlatformSkin(SkinType newSkin)
+    {
+        Skin = newSkin;
+        InitializePlatform();
     }
     #endregion
 }
