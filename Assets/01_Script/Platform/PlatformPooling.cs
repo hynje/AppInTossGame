@@ -49,6 +49,7 @@ public class PlatformPooling : MonoBehaviour
     private const float minPlatformLenght = 0.2f; // 플랫폼 최소 길이
     private const float inverseValue = 20f; // 플랫폼 길이 변경 간격
     private const float interval = 4f; // 플랫폼 간 간격
+    private const float range = 3.3f; // 플랫폼과 벽 사이 간격
     private float edgeLenght;
     private float nextPlatformLenght = maxPlatformLenght;
 
@@ -293,7 +294,7 @@ public class PlatformPooling : MonoBehaviour
             nPlatform = _pool.Get();
             nPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
             edgeLenght = nPlatform.Length - 0.5f;
-            nPlatform.Position = new Vector2(Random.Range(-edgeLenght, edgeLenght), startPoint + index * interval);
+            nPlatform.Position = new Vector2(Random.Range(edgeLenght - range, range - edgeLenght), startPoint + index * interval);
         }
     }
     #endregion
