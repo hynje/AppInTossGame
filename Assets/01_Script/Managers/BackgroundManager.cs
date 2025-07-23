@@ -32,22 +32,22 @@ public class BackgroundManager : MonoBehaviour
         switch (newSkin)
         {
             case SkinType.Basic:
-                TileRenderer2.gameObject.SetActive(true);
-                BackgroundRenderer2.gameObject.SetActive(true);
+                TileRenderer1.gameObject.SetActive(true);
+                BackgroundRenderer1.gameObject.SetActive(true);
 
                 TileRenderer2.gameObject.SetActive(false);
                 BackgroundRenderer2.gameObject.SetActive(false);
                 break;
             case SkinType.Cloud:
-                TileRenderer2.gameObject.SetActive(false);
-                BackgroundRenderer2.gameObject.SetActive(false);
+                TileRenderer1.gameObject.SetActive(false);
+                BackgroundRenderer1.gameObject.SetActive(false);
 
                 TileRenderer2.gameObject.SetActive(true);
                 BackgroundRenderer2.gameObject.SetActive(true);
                 break;
             default:
-                TileRenderer2.gameObject.SetActive(true);
-                BackgroundRenderer2.gameObject.SetActive(true);
+                TileRenderer1.gameObject.SetActive(true);
+                BackgroundRenderer1.gameObject.SetActive(true);
 
                 TileRenderer2.gameObject.SetActive(false);
                 BackgroundRenderer2.gameObject.SetActive(false);
