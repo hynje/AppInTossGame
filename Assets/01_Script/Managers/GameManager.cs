@@ -22,14 +22,11 @@ public class GameManager : MonoBehaviour
         IsPurchased.Add(Option2);
         IsPurchased.Add(Option3);
 
-<<<<<<< Updated upstream
         IsPurchasedPlatform.Add(true);
         IsPurchasedPlatform.Add(PlayerPrefs.GetInt(KeyHasPSkin[1], 0) != 0);
-=======
         PlatformOption1 = (PlayerPrefs.GetInt(KeyPlatformOption1, 0) != 0);
         IsPurchasedPlatform.Add(true);
         IsPurchasedPlatform.Add(PlatformOption1);
->>>>>>> Stashed changes
 
         Skin = PlayerPrefs.GetInt(KeySkin, 0);
         PlatformSkin = PlayerPrefs.GetInt(KeyPSkin, 0);
@@ -72,16 +69,10 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         IsGameOver = true;
-        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
-<<<<<<< Updated upstream
-        OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
-        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
-=======
 
-        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
+        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
         OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
-        Gold += 150;
->>>>>>> Stashed changes
+        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
     }
 
     /* ---------- 퍼블릭 API ---------- */
