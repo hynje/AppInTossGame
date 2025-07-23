@@ -98,7 +98,7 @@ public class UI_Market : MonoBehaviour
             _charactorOptions.Add(option);
         }
         // 플랫폼 데이터 연결
-        for (int i = 0; i < 3; ++i)
+        for (int i = 0; i < 2; ++i)
         {
             MarketOption option = new MarketOption();
             {
@@ -218,39 +218,34 @@ public class UI_Market : MonoBehaviour
                 _charactorOptions[GameManager.I.CurrentCharacterIndex].Selected.SetActive(true);
                 _charactorOptions[GameManager.I.CurrentCharacterIndex].Purchased.SetActive(false);
             }
-            {
-                // _platformOptions[GameManager.I.CurrentPlatformIndex].ItemButton.interactable = false;
-                // _platformOptions[GameManager.I.CurrentPlatformIndex].Selected.SetAcive(true);
-                // _platformOptions[GameManager.I.CurrentPlatformIndex].Purchased.SetActive(false);
-            }
         }
         // 플랫폼
         {
             // 가격이 더 비싸면 버튼은 비활성화
             // 골드가 더 많다면 버튼은 활성화
-            for (int i = 1; i <= 2; ++i)
+            for (int i = 1; i <= 1; ++i)
             {
                 if (int.Parse(_platformOptions[i].ItemCost.text) > GameManager.I.Gold)
                 {
-                    _platformOptions[i].ItemButton.interactable = true;
+                    _platformOptions[i].ItemButton.interactable = false;
                 }
             }
 
             // 이미 구매한 이력이 있다면 버튼은 활성화 + 구매완료 UI 표시해주기
-            for (int i = 0; i < 3; ++i)
+            for (int i = 0; i < 2; ++i)
             {
-                // if(GameManager.I.IsPlatformPurchased[i] == true)
-                // {
-                //      _platformOptions[i].ItemButton.interactable = true;
-                //      _platformOptions[i].Purchased.gameObject.SetActive(true);
-                // }
+                if(GameManager.I.IsPurchasedPlatform[i] == true)
+                {
+                     _platformOptions[i].ItemButton.interactable = true;
+                     _platformOptions[i].Purchased.gameObject.SetActive(true);
+                }
             }
 
             // 현재 사용중인 캐릭터의 버튼은 비활성화 + 선택됨 UI 표시해주기
             {
-                // _platformOptions[GameManager.I.CurrentPlatformIndex].ItemButton.interactable = false;
-                // _platformOptions[GameManager.I.CurrentPlatformIndex].Selected.SetAcive(true);
-                // _platformOptions[GameManager.I.CurrentPlatformIndex].Purchased.SetActive(false);
+                _platformOptions[GameManager.I.PlatformSkin].ItemButton.interactable = false;
+                _platformOptions[GameManager.I.PlatformSkin].Selected.SetActive(true);
+                _platformOptions[GameManager.I.PlatformSkin].Purchased.SetActive(false);
             }
         }
         

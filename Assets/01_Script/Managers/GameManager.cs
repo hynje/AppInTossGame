@@ -16,13 +16,20 @@ public class GameManager : MonoBehaviour
 
         Option1 = (PlayerPrefs.GetInt(KeyOption1, 0) != 0);
         Option2 = (PlayerPrefs.GetInt(KeyOption2, 0) != 0);
+        Option3 = (PlayerPrefs.GetInt(KeyOption3, 0) != 0);
         IsPurchased.Add(true);
         IsPurchased.Add(Option1);
         IsPurchased.Add(Option2);
         IsPurchased.Add(Option3);
 
+<<<<<<< Updated upstream
         IsPurchasedPlatform.Add(true);
         IsPurchasedPlatform.Add(PlayerPrefs.GetInt(KeyHasPSkin[1], 0) != 0);
+=======
+        PlatformOption1 = (PlayerPrefs.GetInt(KeyPlatformOption1, 0) != 0);
+        IsPurchasedPlatform.Add(true);
+        IsPurchasedPlatform.Add(PlatformOption1);
+>>>>>>> Stashed changes
 
         Skin = PlayerPrefs.GetInt(KeySkin, 0);
         PlatformSkin = PlayerPrefs.GetInt(KeyPSkin, 0);
@@ -58,16 +65,23 @@ public class GameManager : MonoBehaviour
     public bool Option1 { get; private set; }
     public bool Option2 { get; private set; }
     public bool Option3 { get; private set; }
+    public bool PlatformOption1 { get; private set; }
 
     public int CurrentCharacterIndex { get; private set; }
 
     private void Start()
     {
         IsGameOver = true;
-        Gold += 3000;
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
+<<<<<<< Updated upstream
         OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
         OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
+=======
+
+        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
+        OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
+        Gold += 150;
+>>>>>>> Stashed changes
     }
 
     /* ---------- 퍼블릭 API ---------- */
@@ -118,6 +132,7 @@ public class GameManager : MonoBehaviour
     const string KeyOption2 = "Option2";
     const string KeyOption3 = "Option3";
     const string KeyCurrentCharacterIndex = "CurrentCharacterIndex";
+    const string KeyPlatformOption1 = "PlatformOption1";
 
     void SoftReset()
     {
@@ -141,12 +156,14 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.DeleteKey(KeySkin);
         PlayerPrefs.DeleteKey(KeyOption1);
         PlayerPrefs.DeleteKey(KeyOption2);
+        PlayerPrefs.DeleteKey(KeyOption3);
         PlayerPrefs.DeleteKey(KeyCurrentCharacterIndex);
         PlayerPrefs.DeleteKey(KeyPSkin);
         for (int i = 0; i < KeyHasPSkin.Length; i++)
         {
             PlayerPrefs.DeleteKey(KeyHasPSkin[i]);
         }
+
 
         PlayerPrefs.DeleteKey(KeyHighScore);      // 하이스코어
         PlayerPrefs.DeleteKey(KeyGold);
@@ -232,7 +249,8 @@ public class GameManager : MonoBehaviour
                 PlatformSkin = 0;
                 break;
             case "구름 플랫폼":
-                PlatformSkin = 1;
+                PlayerPrefs.SetInt(KeyPlatformOption1, 1);
+                        PlatformSkin = 1;
                 break;
             default:
                 PlatformSkin = 0;
