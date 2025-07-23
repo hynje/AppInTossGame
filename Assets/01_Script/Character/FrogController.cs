@@ -213,6 +213,7 @@ public class FrogController : MonoBehaviour
             case State.Landing:
                 break;
             case State.Death:
+                rb.linearVelocity = Vector2.zero;
                 isDead = true;
                 StartCoroutine(DeathFrog()); // 죽음 상태로 전환
                 break;
