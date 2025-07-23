@@ -250,7 +250,7 @@ public class PlatformPooling : MonoBehaviour
     private void ChangeScore(int score)
     {
         nextPlatformLenght = Mathf.Clamp(maxPlatformLenght - (score / inverseValue), minPlatformLenght, maxPlatformLenght);
-        nextmPlatformLenght = Mathf.Clamp(maxmPlatformLenght - minusMultiple * (score / inverseValue), minmPlatformLenght, maxmPlatformLenght);
+        nextmPlatformLenght = Mathf.Clamp(maxmPlatformLenght - minusMultiple * Mathf.Ceil(score / inverseValue), minmPlatformLenght, maxmPlatformLenght);
         int x = score - _currentScore;
 
         for (int i = 0; i < x; i++)
