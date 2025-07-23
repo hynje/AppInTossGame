@@ -5692,22 +5692,6 @@ PrefabInstance:
       propertyPath: jumpVFX
       value: 
       objectReference: {fileID: 1038503944}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: skinAssets.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029780881899899181, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: 'skinAssets.Array.data[4]'
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 6a03bb2e51d8641c4a64cf8f46f5da07, type: 3}
-    - target: {fileID: 3085512581612716715, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_SpriteLibraryAsset
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 492dbc97967ab46faaa0ec483a81bdea, type: 3}
-    - target: {fileID: 3114020011160772329, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -8302594009530093923, guid: d5a7c620bf00f40529bd538f69f8f807, type: 3}
     - target: {fileID: 3326406147366189485, guid: 9d23ae5b022c244c29f210e179b0266f, type: 3}
       propertyPath: m_Name
       value: Frog Character
