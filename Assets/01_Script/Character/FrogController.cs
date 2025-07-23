@@ -65,6 +65,7 @@ public class FrogController : MonoBehaviour
     private float pressAmount;
     private Vector3 savedPosition;
     private const int MultiScore = 2;
+    private const float ScreenBlock = 0.86f;
 
     [Header("VFX")] 
     [SerializeField] private Animator jumpVFX;
@@ -242,7 +243,7 @@ public class FrogController : MonoBehaviour
         // Idle 상태: 마우스 클릭을 기다림
         if (GameManager.I.IsSettingPanelOpen == false && Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded)
         {
-            if (Input.mousePosition.y >= Screen.height * 0.8)
+            if (Input.mousePosition.y >= Screen.height * ScreenBlock)
             {
                 return;
             }
