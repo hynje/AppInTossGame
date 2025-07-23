@@ -186,7 +186,7 @@ public class GameManager : MonoBehaviour
         Skin = kvp.Value;
         PlayerPrefs.SetInt(KeySkin, Skin);
 
-        if (kvp.Value == 100)
+        if (kvp.Value == 50)
         {
             PlayerPrefs.SetInt(KeyOption1, 1);
 
@@ -199,7 +199,7 @@ public class GameManager : MonoBehaviour
                 IsPurchased[1] = true;
             }
         }
-        else if(kvp.Value == 300)
+        else if(kvp.Value == 100)
         {
             PlayerPrefs.SetInt(KeyOption2, 1);
 
@@ -212,7 +212,7 @@ public class GameManager : MonoBehaviour
                 IsPurchased[2] = true;
             }
         }
-        else if(kvp.Value == 500)
+        else if(kvp.Value == 200)
         {
             PlayerPrefs.SetInt(KeyOption3, 1);
 
@@ -225,7 +225,7 @@ public class GameManager : MonoBehaviour
                 IsPurchased[3] = true;
             }
         }
-        else if (kvp.Value == 1000)
+        else if (kvp.Value == 300)
         {
             PlayerPrefs.SetInt(KeyOption4, 1);
 
@@ -292,5 +292,6 @@ public class GameManager : MonoBehaviour
     public void AddScor123e()
     {
         Gold += 100;
+        PlayerPrefs.SetInt(KeyGold, Gold);
     }
 }
