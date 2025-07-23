@@ -20,9 +20,8 @@ public class PlatformPooling : MonoBehaviour
     private Transform _character;
     private Camera _cam;
     private int _currentScore = 0;
-    private const int maxCount = 10;
-    private const int initCount = 5;
-    private float leftSign = 1f;
+    private const int maxCount = 10; // 풀 최대 크기
+    private const int initCount = 5; // 풀 기본 생성 개수
     private SkinType skin = SkinType.Basic;
     public SkinType Skin
     {
@@ -38,15 +37,22 @@ public class PlatformPooling : MonoBehaviour
     [Header("기본 이동 플랫폼 프리팹"), SerializeField] private MovingPlatform _movingPlatformPrefab;
     [Header("구름 이동 플랫폼 프리팹"), SerializeField] private MovingPlatform _cmovingPlatformPrefab;
 
+    /* <-- 시작 발판 세팅값 --> */
     private const float startPlatformLenght = 6f;
     private Vector2 startPlatformPosition = new Vector2(0f, -5f);
-    private const float maxPlatformLenght = 3f;
-    private const float minPlatformLenght = 0.2f;
-    private const float inverseValue = 20f;
     private const float startPoint = -5f;
+
+    /* <-- 플랫폼 생성 세팅값 --> */
+    private const float maxPlatformLenght = 3f; // 플랫폼 최대 길이
+    private const float minPlatformLenght = 0.2f; // 플랫폼 최소 길이
+    private const float inverseValue = 20f; // 플랫폼 길이 변경 간격
+    private const float interval = 4f; // 플랫폼 간 간격
     private float edgeLenght;
-    private const float interval = 4f;
     private float nextPlatformLenght = maxPlatformLenght;
+
+    /* <-- 움직이는 플랫폼 생성 관련 --> */
+    private const float mPlatformChance = 0.15f;
+    private const int mPlatformSpawnPoint = 10;
     #endregion
 
     #region Monobehaviour
@@ -229,7 +235,7 @@ public class PlatformPooling : MonoBehaviour
 
         float dice = Mathf.Round(Random.Range(0f, 1f) * 100) * 0.01f;
 
-        if (index != 0 && index >= 10 && dice < 0.15f)
+        if (index != 0 && index >= mPlatformSpawnPoint && dice < mPlatformChance)
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
