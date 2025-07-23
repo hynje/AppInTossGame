@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SocialPlatforms.Impl;
@@ -30,6 +32,15 @@ public class UIManager : MonoBehaviour
 
     private Animator _animator;
 
+    [Header("로딩UI 변수")]
+    private Image _loadingUI;
+    private Image _frogImage;
+    private Image _gauge;
+    private Image _gaugeMother;
+
+    private Vector3 _startFrog;
+    private Vector3 _endFrog;
+
     #region MONOBEHAVIOUR
     private void Awake()
     {
@@ -60,6 +71,13 @@ public class UIManager : MonoBehaviour
         _marketButton.onClick.AddListener(OnMarketButtonClick);
 
         rectTransform = _settingButton.GetComponent<RectTransform>();
+
+
+        // 로딩UI
+        _loadingUI = transform.GetChild(9).GetComponent<Image>();
+        _frogImage = _loadingUI.transform.GetChild(0).GetChild(1).GetComponent<Image>();
+        _gauge = _loadingUI.transform.GetChild(0).GetChild(0).GetComponent<Image>();
+        _gaugeMother = _loadingUI.transform.GetChild(0).GetComponent<Image>();
     }
 
     private void Start()
@@ -68,6 +86,15 @@ public class UIManager : MonoBehaviour
         GameManager.I.OnScoreChanged     += SetScore;
         GameManager.I.OnHighScoreChanged += SetHighScore;
         GameManager.I.OnGameOver         += GameOver;
+
+        _startFrog = _frogImage.transform.localPosition;
+        _endFrog = _loadingUI.transform.GetChild(0).GetChild(2).GetComponent<Image>().transform.localPosition;
+
+        _animator.SetTrigger("Loading");
+
+        _gauge.fillAmount = 0;
+
+        StartCoroutine(Loading());
     }
 
 
@@ -111,6 +138,8 @@ public class UIManager : MonoBehaviour
     public void OnMarketButtonClick()
     {
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
+        _animator.Play("Idle");
 
         _market.gameObject.SetActive(!_market.gameObject.activeSelf);
      
@@ -213,6 +242,69 @@ public class UIManager : MonoBehaviour
     public void PlayGoldSFX_2()
     {
         AudioManager.PlaySfx(AudioBase.SFX.UI.Coins);
+    }
+
+
+    private IEnumerator Loading()
+    {
+        float elapsed = 0f;
+
+        while(elapsed < 2f)
+        {
+            float t = elapsed / 2f;
+
+            _frogImage.transform.localPosition = Vector2.Lerp(_startFrog, _endFrog, t);
+            _gauge.fillAmount = t;
+
+            elapsed += Time.deltaTime;
+
+            yield return null;
+        }
+
+        _frogImage.transform.localPosition = _endFrog;
+        elapsed = 0f;
+
+        while(elapsed < 0.5f)
+        {
+            float t = elapsed / 0.5f;
+
+            _frogImage.color = new Color(1, 1, 1, 1 - t);
+            _gaugeMother.color     = new Color(1, 1, 1, 1 - t);
+            _gauge.color     = new Color(1, 1, 1, 1 - t);
+
+            elapsed += Time.deltaTime;
+
+            yield return null;
+        }
+
+        _frogImage.color = new Color(1,1,1,0);
+        _gaugeMother.color = new Color(1, 1, 1, 0);
+        _gauge.color = new Color(1, 1, 1, 0);
+        _animator.SetTrigger("LoadingComplete");
+        elapsed = 0f;
+
+        while (elapsed < 0.3f)
+        {
+            elapsed += Time.deltaTime;
+
+            yield return null;
+        }
+
+        elapsed = 0f;
+
+        while (elapsed < 0.5f)
+        {
+            float t = elapsed / 0.5f;
+
+            _loadingUI.color = new Color(0, 0, 0, 1 - t);
+
+            elapsed += Time.deltaTime;
+
+            yield return null;
+        }
+
+        _loadingUI.color = new Color(0, 0, 0, 0);
+        _loadingUI.gameObject.SetActive(false);
     }
     #endregion
 }
