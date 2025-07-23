@@ -169,7 +169,6 @@ public class UIManager : MonoBehaviour
     // GameManager�� �����
     public void GameOver()
     {
-
         _isPlayingGame = false;
 
         _inGame.gameObject.SetActive(false);
@@ -177,7 +176,11 @@ public class UIManager : MonoBehaviour
         _gameOver.gameObject.SetActive(true);
         _gameOver.SetScore(GameManager.I.CurrentScore);
         _gameOver.SetHighScore(GameManager.I.HighScore);
-        _animator.SetTrigger("GameOver");
+
+        if(GameManager.I.CurrentScore != 0)
+        {
+            _animator.SetTrigger("GameOver");
+        }
 
         _marketButton.gameObject.SetActive(true);
     }   

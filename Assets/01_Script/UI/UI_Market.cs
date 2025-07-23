@@ -200,6 +200,10 @@ public class UI_Market : MonoBehaviour
                 {
                     _charactorOptions[i].ItemButton.interactable = false;
                 }
+                else
+                {
+                    _charactorOptions[i].ItemButton.interactable = true;
+                }
             }
 
             // 이미 구매한 이력이 있다면 버튼은 활성화 + 구매완료 UI 표시해주기
@@ -229,6 +233,10 @@ public class UI_Market : MonoBehaviour
                 {
                     _platformOptions[i].ItemButton.interactable = false;
                 }
+                else
+                {
+                    _platformOptions[i].ItemButton.interactable = true;
+                }
             }
 
             // 이미 구매한 이력이 있다면 버튼은 활성화 + 구매완료 UI 표시해주기
@@ -253,7 +261,9 @@ public class UI_Market : MonoBehaviour
 
     private void OnMarketButtonClick(int idx)
     {
-        switch(idx)
+        AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
+
+        switch (idx)
         {
             // 캐릭터 버튼
             case 0:

@@ -9536,16 +9536,24 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
-      propertyPath: 'CharacterCosts.Array.data[2]'
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
-      propertyPath: 'CharacterCosts.Array.data[3]'
+      propertyPath: 'PlatformCosts.Array.data[1]'
       value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'CharacterCosts.Array.data[1]'
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'CharacterCosts.Array.data[2]'
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'CharacterCosts.Array.data[3]'
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: 'CharacterCosts.Array.data[4]'
-      value: 1000
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: 'CharacterNames.Array.data[3]'
@@ -9590,6 +9598,14 @@ PrefabInstance:
     - target: {fileID: 6701294659375017348, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6855334091844257165, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1868559293}
+    - target: {fileID: 6855334091844257165, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AddScor123e
       objectReference: {fileID: 0}
     - target: {fileID: 7280446162661531773, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_AnchorMax.y
