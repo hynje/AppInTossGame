@@ -285,7 +285,7 @@ public class PlatformPooling : MonoBehaviour
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
-            mPlatform.Length = Mathf.Ceil(nextmPlatformLenght);
+            mPlatform.Length = nextmPlatformLenght;
             mPlatform.Position = new Vector2(0, startPoint + index * interval);
         }
         else
