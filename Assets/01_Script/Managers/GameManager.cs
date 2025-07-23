@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     {
         I = this;                             // 단일 씬이라 중복 걱정 없음
         _highScore = PlayerPrefs.GetInt(KeyHighScore, 0);
-        Gold       = PlayerPrefs.GetInt(KeyGold, 0);
+        Gold = PlayerPrefs.GetInt(KeyGold, 0);
         SoftReset();                          // 첫 로딩도 초기화
         AudioManager.PlayBgm(AudioBase.BGM.Main);
 
@@ -21,25 +21,29 @@ public class GameManager : MonoBehaviour
         IsPurchased.Add(Option2);
         IsPurchased.Add(Option3);
 
+        IsPurchasedPlatform.Add(true);
+        IsPurchasedPlatform.Add(PlayerPrefs.GetInt(KeyHasPSkin[1]) != 0);
+
         Skin = PlayerPrefs.GetInt(KeySkin, 0);
+        PlatformSkin = PlayerPrefs.GetInt(KeyPSkin, 0);
 
         CurrentCharacterIndex = PlayerPrefs.GetInt(KeyCurrentCharacterIndex, 0);
     }
 
     /* ---------- 상태 ---------- */
-    public  int  CurrentScore { get; private set; }
-    public  int  HighScore    => _highScore;
-    
-    public  int  Gold         { get; private set; }
+    public int CurrentScore { get; private set; }
+    public int HighScore => _highScore;
+
+    public int Gold { get; private set; }
     public int Skin { get; private set; }
     public int PlatformSkin { get; private set; }
     public bool IsGameOver { get; private set; }
 
     public event Action<int> OnScoreChanged;
     public event Action<int> OnHighScoreChanged;
-    
+
     public event Action<int> OnGoldChanged;
-    public event Action      OnGameOver;
+    public event Action OnGameOver;
 
     public event Action OnRestart;
 
@@ -62,6 +66,8 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;
         Gold += 3000;
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
+        OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
+        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
     }
 
     /* ---------- 퍼블릭 API ---------- */
@@ -84,16 +90,16 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
         IsGameOver = true;
-        
+
         // 골드 추가
-        Gold += CurrentScore; 
+        Gold += CurrentScore;
         PlayerPrefs.SetInt(KeyGold, Gold);
         PlayerPrefs.Save();
         OnGoldChanged?.Invoke(Gold);
         //
-        
+
         Time.timeScale = 0f;
-        
+
         OnGameOver?.Invoke();
     }
 
@@ -101,9 +107,10 @@ public class GameManager : MonoBehaviour
 
     /* ---------- 내부 ---------- */
     const string KeyHighScore = "HighScore";
-    const string KeyGold      = "Gold";
-    const string KeySkin      = "Skin";
-    const string KeyPSkin     = "PlatformSkin";
+    const string KeyGold = "Gold";
+    const string KeySkin = "Skin";
+    const string KeyPSkin = "PlatformSkin";
+    readonly string[] KeyHasPSkin = { "PurchasedPlatformSkin0", "PurchasedPlatformSkin1" };
 
     int _highScore;
 
@@ -136,6 +143,10 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.DeleteKey(KeyOption2);
         PlayerPrefs.DeleteKey(KeyCurrentCharacterIndex);
         PlayerPrefs.DeleteKey(KeyPSkin);
+        for (int i = 0; i < KeyHasPSkin.Length; i++)
+        {
+            PlayerPrefs.DeleteKey(KeyHasPSkin[i]);
+        }
 
         PlayerPrefs.DeleteKey(KeyHighScore);      // 하이스코어
         PlayerPrefs.DeleteKey(KeyGold);
@@ -232,6 +243,7 @@ public class GameManager : MonoBehaviour
         {
             Gold -= kvp.Value;
             IsPurchasedPlatform[PlatformSkin] = true;
+            PlayerPrefs.SetInt(KeyHasPSkin[PlatformSkin], 1);
         }
 
         PlayerPrefs.SetInt(KeyPSkin, PlatformSkin);
