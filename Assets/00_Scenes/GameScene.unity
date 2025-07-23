@@ -5871,6 +5871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsPurchased: 
+  IsPurchasedPlatform: 
 --- !u!1 &2029325039
 GameObject:
   m_ObjectHideFlags: 0
@@ -9527,9 +9528,29 @@ PrefabInstance:
       value: "\uB51C\uB85C"
       objectReference: {fileID: 0}
     - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: PlatformCosts.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: PlatformNames.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: 'ItemSprites.Array.data[3]'
       value: 
       objectReference: {fileID: -2227989706052715761, guid: d5a7c620bf00f40529bd538f69f8f807, type: 3}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: PlatformSprites.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'PlatformNames.Array.data[0]'
+      value: "\uC6B0\uBB3C \uD50C\uB7AB\uD3FC"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'PlatformNames.Array.data[1]'
+      value: "\uAD6C\uB984 \uD50C\uB7AB\uD3FC"
+      objectReference: {fileID: 0}
     - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: 'CharacterCosts.Array.data[2]'
       value: 500
@@ -9538,6 +9559,14 @@ PrefabInstance:
       propertyPath: 'CharacterCosts.Array.data[3]'
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'PlatformSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ffd965549f8ed22489057922dfa62393, type: 3}
+    - target: {fileID: 6107772072800545562, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: 'PlatformSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ce43442f76fda8046b53f3d5a6e4b927, type: 3}
     - target: {fileID: 6213508815534880152, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
