@@ -3,17 +3,19 @@ using UnityEngine.Pool;
 
 public class MovingPlatform : Platform
 {
-    protected new IObjectPool<MovingPlatform> _manager;
+    /* <-- 이동 플랫폼 구성 요소 --> */
+    protected new IObjectPool<MovingPlatform> _manager; // 이동 플랫폼용 오브젝트 풀
     private Rigidbody2D rg;
     private CircleCollider2D _left;
     private CircleCollider2D _right;
-    private bool isMove = false;
-    private int flag = 0;
+    private bool isMove = false; // 이동 비활성화 플래그
+    private int flag = 0; // 이동 방향
 
+    #region Property
     public override Vector2 Position
     {
         get => base.Position;
-        set => base.Position = new Vector2(0, value.y);
+        set => base.Position = new Vector2(0, value.y); // 시작 x좌표는 무조건 화면 중앙
     }
 
     public float Velocity
@@ -24,7 +26,9 @@ public class MovingPlatform : Platform
             _velocity = value;
         }
     }
+    #endregion
 
+    #region MonoBehaviour
     protected override void Awake()
     {
         base.Awake();
@@ -79,12 +83,13 @@ public class MovingPlatform : Platform
             Velocity = -Velocity;
         }
     }
+    #endregion
 
-    public void CollisionFunc(float velocity)
-    {
-        rg.linearVelocityX = velocity;
-    }
-
+    #region Setting Func
+    /// <summary>
+    /// 이동 플랫폼 속도 지정 함수
+    /// </summary>
+    /// <param name="score"></param>
     public override void SetVelocity(int score)
     {
         if (score % 20 == 0)
@@ -93,25 +98,36 @@ public class MovingPlatform : Platform
         }
     }
 
+    /// <summary>
+    /// 플랫폼 비활성화 조건용 카메라 지정 함수
+    /// </summary>
+    /// <param name="cam"></param>
     public override void SetCamera(Camera cam)
     {
         base.SetCamera(cam);
     }
 
+    /// <summary>
+    /// 플랫폼 비활성화 조건용 캐릭터 지정 함수
+    /// </summary>
+    /// <param name="character"></param>
     public override void SetCharacter(Transform character)
     {
         base.SetCharacter(character);
     }
 
+    /// <summary>
+    /// 오브젝트 풀 지정
+    /// </summary>
+    /// <param name="man"></param>
     public void SetManagerPool(IObjectPool<MovingPlatform> man)
     {
         _manager = man;
     }
-    public new IObjectPool<MovingPlatform> GetManagerPool()
-    {
-        return _manager;
-    }
 
+    /// <summary>
+    /// 이동 플랫폼 모양 결정 함수
+    /// </summary>
     protected override void SetPoint()
     {
         base.SetPoint();
@@ -121,5 +137,24 @@ public class MovingPlatform : Platform
 
         _left.transform.position = new Vector2(transform.position.x - Length / 2 - radius, transform.position.y);
         _right.transform.position = new Vector2(transform.position.x + Length / 2 + radius, transform.position.y);
+    }
+    #endregion
+
+    /// <summary>
+    /// 오브젝트 풀 반환 함수
+    /// </summary>
+    /// <returns></returns>
+    public new IObjectPool<MovingPlatform> GetManagerPool()
+    {
+        return _manager;
+    }
+
+    /// <summary>
+    /// 이동 플랫폼 충돌 시 이동 방향 수정 함수 / 속도 변경 함수
+    /// </summary>
+    /// <param name="velocity"></param>
+    public void CollisionFunc(float velocity)
+    {
+        rg.linearVelocityX = velocity;
     }
 }
