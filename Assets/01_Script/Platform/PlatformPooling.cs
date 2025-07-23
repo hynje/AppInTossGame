@@ -53,8 +53,12 @@ public class PlatformPooling : MonoBehaviour
     private float nextPlatformLenght = maxPlatformLenght;
 
     /* <-- 움직이는 플랫폼 생성 관련 --> */
+    private const float maxmPlatformLenght = 2f; // 이동 플랫폼 최대 길이
+    private const float minmPlatformLenght = 1.5f; // 이동 플랫폼 최소 길이
     private const float mPlatformChance = 0.15f;
     private const int mPlatformSpawnPoint = 10;
+    private float nextmPlatformLenght = maxPlatformLenght - 1;
+    private const float minusMultiple = 0.25f;
     #endregion
 
     #region Monobehaviour
@@ -246,7 +250,7 @@ public class PlatformPooling : MonoBehaviour
     private void ChangeScore(int score)
     {
         nextPlatformLenght = Mathf.Clamp(maxPlatformLenght - (score / inverseValue), minPlatformLenght, maxPlatformLenght);
-
+        nextmPlatformLenght = Mathf.Clamp(maxmPlatformLenght - minusMultiple * (score / inverseValue), minmPlatformLenght, maxmPlatformLenght);
         int x = score - _currentScore;
 
         for (int i = 0; i < x; i++)
@@ -281,7 +285,7 @@ public class PlatformPooling : MonoBehaviour
         {
             mPlatform = _mpool.Get();
             mPlatform.SetVelocity(PCount);
-            mPlatform.Length = Mathf.Ceil(nextPlatformLenght - 1);
+            mPlatform.Length = Mathf.Ceil(nextmPlatformLenght);
             mPlatform.Position = new Vector2(0, startPoint + index * interval);
         }
         else
