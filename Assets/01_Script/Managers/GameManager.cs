@@ -17,10 +17,12 @@ public class GameManager : MonoBehaviour
         Option1 = (PlayerPrefs.GetInt(KeyOption1, 0) != 0);
         Option2 = (PlayerPrefs.GetInt(KeyOption2, 0) != 0);
         Option3 = (PlayerPrefs.GetInt(KeyOption3, 0) != 0);
+        Option4 = (PlayerPrefs.GetInt(KeyOption4, 0) != 0);
         IsPurchased.Add(true);
         IsPurchased.Add(Option1);
         IsPurchased.Add(Option2);
         IsPurchased.Add(Option3);
+        IsPurchased.Add(Option4);
 
         IsPurchasedPlatform.Add(true);
         IsPurchasedPlatform.Add(PlayerPrefs.GetInt(KeyHasPSkin[1], 0) != 0);
@@ -62,6 +64,7 @@ public class GameManager : MonoBehaviour
     public bool Option1 { get; private set; }
     public bool Option2 { get; private set; }
     public bool Option3 { get; private set; }
+    public bool Option4 { get; private set; }
     public bool PlatformOption1 { get; private set; }
 
     public int CurrentCharacterIndex { get; private set; }
@@ -122,6 +125,7 @@ public class GameManager : MonoBehaviour
     const string KeyOption1 = "Option1";
     const string KeyOption2 = "Option2";
     const string KeyOption3 = "Option3";
+    const string KeyOption4 = "Option4";
     const string KeyCurrentCharacterIndex = "CurrentCharacterIndex";
     const string KeyPlatformOption1 = "PlatformOption1";
 
@@ -148,6 +152,7 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.DeleteKey(KeyOption1);
         PlayerPrefs.DeleteKey(KeyOption2);
         PlayerPrefs.DeleteKey(KeyOption3);
+        PlayerPrefs.DeleteKey(KeyOption4);
         PlayerPrefs.DeleteKey(KeyCurrentCharacterIndex);
         PlayerPrefs.DeleteKey(KeyPSkin);
         for (int i = 0; i < KeyHasPSkin.Length; i++)
@@ -194,7 +199,7 @@ public class GameManager : MonoBehaviour
                 IsPurchased[1] = true;
             }
         }
-        else if(kvp.Value == 500)
+        else if(kvp.Value == 300)
         {
             PlayerPrefs.SetInt(KeyOption2, 1);
 
@@ -207,7 +212,7 @@ public class GameManager : MonoBehaviour
                 IsPurchased[2] = true;
             }
         }
-        else if(kvp.Value == 1000)
+        else if(kvp.Value == 500)
         {
             PlayerPrefs.SetInt(KeyOption3, 1);
 
@@ -218,6 +223,19 @@ public class GameManager : MonoBehaviour
             {
                 Gold -= kvp.Value;
                 IsPurchased[3] = true;
+            }
+        }
+        else if (kvp.Value == 1000)
+        {
+            PlayerPrefs.SetInt(KeyOption4, 1);
+
+            CurrentCharacterIndex = 4;
+            PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 4);
+
+            if (IsPurchased[4] == false)
+            {
+                Gold -= kvp.Value;
+                IsPurchased[4] = true;
             }
         }
         else

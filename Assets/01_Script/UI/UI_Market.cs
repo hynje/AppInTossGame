@@ -73,7 +73,7 @@ public class UI_Market : MonoBehaviour
             _currentPoint = transform.GetChild(4).GetChild(1).GetComponent<TextMeshProUGUI>();
         }
         // 캐릭터 데이터 연결
-        for(int i = 0; i < 4; ++i)
+        for(int i = 0; i < 5; ++i)
         {
             MarketOption option = new MarketOption();
             {
@@ -194,7 +194,7 @@ public class UI_Market : MonoBehaviour
         {
             // 가격이 더 비싸면 버튼은 비활성화
             // 골드가 더 많다면 버튼은 활성화
-            for (int i = 1; i <= 3; ++i)
+            for (int i = 1; i <= 4; ++i)
             {
                 if (int.Parse(_charactorOptions[i].ItemCost.text) > GameManager.I.Gold)
                 {
@@ -203,7 +203,7 @@ public class UI_Market : MonoBehaviour
             }
 
             // 이미 구매한 이력이 있다면 버튼은 활성화 + 구매완료 UI 표시해주기
-            for (int i = 0; i < 4; ++i)
+            for (int i = 0; i < 5; ++i)
             {
                 if (GameManager.I.IsPurchased[i] == true)
                 {
