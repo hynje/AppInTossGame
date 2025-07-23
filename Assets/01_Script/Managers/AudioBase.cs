@@ -28,6 +28,7 @@ public class AudioBase
             public const string Crawk = "crawk";
             public const string Meow = "meow";
             public const string Armadillo = "armadillo";
+            public const string Spider = "spider";
             public const string Death = "DeathSound";
         }
 
