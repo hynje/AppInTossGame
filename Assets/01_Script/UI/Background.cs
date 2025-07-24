@@ -6,10 +6,10 @@ using UnityEngine;
 public class Background : MonoBehaviour
 {
     #region Setting Values
-    /* <-- ÇÔ¼ö¿¡ ÇÊ¿äÇÑ ¿ä±¸ ÄÄÆ÷³ÍÆ® --> */
+    /* <-- í•¨ìˆ˜ì— í•„ìš”í•œ ìš”êµ¬ ì»´í¬ë„ŒíŠ¸ --> */
     private Camera cam;
 
-    /* <-- Å¬·¡½º º¯¼ö --> */
+    /* <-- í´ë˜ìŠ¤ ë³€ìˆ˜ --> */
     private Vector3 startPos;
     private float cameraMoveDuration;
     #endregion
@@ -23,7 +23,7 @@ public class Background : MonoBehaviour
 
     private void Start()
     {
-        GameManager.I.OnRestart += InitializeBackground;
+        InitializeBackground();
     }
 
     private void OnEnable()
@@ -32,6 +32,12 @@ public class Background : MonoBehaviour
         {
             cam.GetComponent<CameraFollower>().moveCamera += ScrollBackground;
         }
+        if (GameManager.I != null)
+        {
+            GameManager.I.OnRestart += InitializeBackground;
+        }
+
+        PlaceBackgroundInCameraFocus();
     }
 
     private void OnDisable()
@@ -48,9 +54,9 @@ public class Background : MonoBehaviour
 
     private void OnBecameInvisible()
     {
-        if (!Application.isPlaying || !gameObject.activeInHierarchy) return;
+        if (!Application.isPlaying || !gameObject.activeInHierarchy || Time.timeScale == 0f) return;
 
-        // Ä«¸Ş¶ó ¹üÀ§ ¾Æ·¡·Î ¹è°æÀÌ »ç¶óÁö¸é À§·Î ¿Ã·Á Àç»ç¿ëÇÏ´Â ÄÚµå
+        // ì¹´ë©”ë¼ ë²”ìœ„ ì•„ë˜ë¡œ ë°°ê²½ì´ ì‚¬ë¼ì§€ë©´ ìœ„ë¡œ ì˜¬ë ¤ ì¬ì‚¬ìš©í•˜ëŠ” ì½”ë“œ
         Vector3 camRange = cam.WorldToViewportPoint(transform.position);
 
         if (camRange.y < 0)
@@ -62,18 +68,23 @@ public class Background : MonoBehaviour
 
     #region Initialize Func
     /// <summary>
-    /// ¹è°æ ÃÊ±âÈ­ ÇÔ¼ö
+    /// ë°°ê²½ ì´ˆê¸°í™” í•¨ìˆ˜
     /// </summary>
     private void InitializeBackground()
     {
         transform.position = startPos;
     }
+
+    private void PlaceBackgroundInCameraFocus()
+    {
+        transform.position = (Vector2)(startPos + cam.transform.position);
+    }
     #endregion
 
     #region Reuse Background Func
     /// <summary>
-    /// ÀÌº¥Æ® ±¸µ¶À» ÅëÇØ Ä³¸¯ÅÍ°¡ ÇÃ·§ÆûÀ» ¿Ã¶ó°¡ Ä«¸Ş¶ó°¡ ¿Ã¶ó°¡¸é
-    /// ¹è°æÀÌ ½ºÅ©·ÑÇÏ¿© ÀÚ¿¬½º·¯¿î ¹è°æ ÀÌµ¿Ã³·³ º¸ÀÌ°Ô ÇÏ´Â ÇÔ¼ö
+    /// ì´ë²¤íŠ¸ êµ¬ë…ì„ í†µí•´ ìºë¦­í„°ê°€ í”Œë«í¼ì„ ì˜¬ë¼ê°€ ì¹´ë©”ë¼ê°€ ì˜¬ë¼ê°€ë©´
+    /// ë°°ê²½ì´ ìŠ¤í¬ë¡¤í•˜ì—¬ ìì—°ìŠ¤ëŸ¬ìš´ ë°°ê²½ ì´ë™ì²˜ëŸ¼ ë³´ì´ê²Œ í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="destination"></param>
     /// <param name="duration"></param>
@@ -85,7 +96,7 @@ public class Background : MonoBehaviour
     }
 
     /// <summary>
-    /// DotweenÀ» ÅëÇÑ Ä«¸Ş¶ó ÀÌµ¿ ÈÄ ¹è°æÀ» Àç»ç¿ëÇÏ±â À§ÇÑ ÄÚµå
+    /// Dotweenì„ í†µí•œ ì¹´ë©”ë¼ ì´ë™ í›„ ë°°ê²½ì„ ì¬ì‚¬ìš©í•˜ê¸° ìœ„í•œ ì½”ë“œ
     /// </summary>
     /// <returns></returns>
     IEnumerator WaitAndReuse()
