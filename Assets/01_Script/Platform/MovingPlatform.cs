@@ -3,13 +3,17 @@ using UnityEngine.Pool;
 
 public class MovingPlatform : Platform
 {
-    /* <-- 이동 플랫폼 구성 요소 --> */
+    #region Setting Values
+    /* <-- 함수에 필요한 요구 컴포넌트 --> */
     protected new IObjectPool<MovingPlatform> _manager; // 이동 플랫폼용 오브젝트 풀
     private Rigidbody2D rg;
     private CircleCollider2D _left;
     private CircleCollider2D _right;
+
+    /* <-- 클래스 변수 --> */
     private bool isMove = false; // 이동 비활성화 플래그
     private int flag = 0; // 이동 방향
+    #endregion
 
     #region Property
     public override Vector2 Position
@@ -85,7 +89,7 @@ public class MovingPlatform : Platform
     }
     #endregion
 
-    #region Setting Func
+    #region Set Func
     /// <summary>
     /// 이동 플랫폼 속도 지정 함수
     /// </summary>
@@ -138,16 +142,6 @@ public class MovingPlatform : Platform
         _left.transform.position = new Vector2(transform.position.x - Length / 2 - radius, transform.position.y);
         _right.transform.position = new Vector2(transform.position.x + Length / 2 + radius, transform.position.y);
     }
-    #endregion
-
-    /// <summary>
-    /// 오브젝트 풀 반환 함수
-    /// </summary>
-    /// <returns></returns>
-    public new IObjectPool<MovingPlatform> GetManagerPool()
-    {
-        return _manager;
-    }
 
     /// <summary>
     /// 이동 플랫폼 충돌 시 이동 방향 수정 함수 / 속도 변경 함수
@@ -157,4 +151,16 @@ public class MovingPlatform : Platform
     {
         rg.linearVelocityX = velocity;
     }
+    #endregion
+
+    #region Common Func
+    /// <summary>
+    /// 오브젝트 풀 반환 함수
+    /// </summary>
+    /// <returns></returns>
+    public new IObjectPool<MovingPlatform> GetManagerPool()
+    {
+        return _manager;
+    }
+    #endregion
 }
