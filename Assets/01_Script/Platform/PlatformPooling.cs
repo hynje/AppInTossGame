@@ -46,10 +46,10 @@ public class PlatformPooling : MonoBehaviour
 
     /* <-- 플랫폼 생성 세팅값 --> */
     private const float maxPlatformLenght = 3f; // 플랫폼 최대 길이
-    private const float minPlatformLenght = 0.2f; // 플랫폼 최소 길이
-    private const float inverseValue = 20f; // 플랫폼 길이 변경 간격
+    private const float minPlatformLenght = 0.5f; // 플랫폼 최소 길이
+    private const float inverseValue = 40f; // 플랫폼 길이 변경 간격
     private const float interval = 4f; // 플랫폼 간 간격
-    private const float range = 3.3f; // 플랫폼과 벽 사이 간격
+    private const float range = 3f; // 플랫폼과 벽 사이 간격
     private float edgeLenght;
     private float nextPlatformLenght = maxPlatformLenght;
 
@@ -251,7 +251,7 @@ public class PlatformPooling : MonoBehaviour
     private void ChangeScore(int score)
     {
         nextPlatformLenght = Mathf.Clamp(maxPlatformLenght - (score / inverseValue), minPlatformLenght, maxPlatformLenght);
-        nextmPlatformLenght = Mathf.Clamp(maxmPlatformLenght - minusMultiple * Mathf.Round((score / (inverseValue * 2))), minmPlatformLenght, maxmPlatformLenght);
+        nextmPlatformLenght = Mathf.Clamp(maxmPlatformLenght - minusMultiple * Mathf.Round((score / inverseValue)), minmPlatformLenght, maxmPlatformLenght);
         int x = score - _currentScore;
 
         for (int i = 0; i < x; i++)
@@ -292,8 +292,8 @@ public class PlatformPooling : MonoBehaviour
         else
         {
             nPlatform = _pool.Get();
-            nPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.5f, 0.5f)), minPlatformLenght, maxPlatformLenght);
-            edgeLenght = nPlatform.Length - 0.5f;
+            nPlatform.Length = Mathf.Clamp(nextPlatformLenght - (Random.Range(-0.15f, 0.15f)), minPlatformLenght, maxPlatformLenght);
+            edgeLenght = nPlatform.Length / 2;
             nPlatform.Position = new Vector2(Random.Range(edgeLenght - range, range - edgeLenght), startPoint + index * interval);
         }
     }
