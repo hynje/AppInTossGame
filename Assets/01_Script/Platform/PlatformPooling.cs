@@ -49,7 +49,7 @@ public class PlatformPooling : MonoBehaviour
     private const float minPlatformLenght = 0.5f; // 플랫폼 최소 길이
     private const float inverseValue = 40f; // 플랫폼 길이 변경 간격
     private const float interval = 4f; // 플랫폼 간 간격
-    private const float range = 3f; // 플랫폼과 벽 사이 간격
+    private const float range = 2.5f; // 플랫폼과 벽 사이 간격
     private float edgeLenght;
     private float nextPlatformLenght = maxPlatformLenght;
 
