@@ -131,7 +131,7 @@ public class MovingPlatform : Platform
     protected override void SetPoint()
     {
         base.SetPoint();
-        float radius = (_character.GetComponent<BoxCollider2D>().size.x) / 2;
+        float radius = (_character.GetComponent<BoxCollider2D>().size.x) / 2 + 0.1f;
         _left.radius = radius;
         _right.radius = radius;
 
