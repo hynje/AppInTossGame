@@ -75,6 +75,9 @@ public class Background : MonoBehaviour
         transform.position = startPos;
     }
 
+    /// <summary>
+    /// 배경 변경 시 카메라 위치에 배경을 위치시키는 함수
+    /// </summary>
     private void PlaceBackgroundInCameraFocus()
     {
         transform.position = (Vector2)(startPos + cam.transform.position);
