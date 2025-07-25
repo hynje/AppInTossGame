@@ -292,6 +292,18 @@ public class GameManager : MonoBehaviour
         OpenTutorialAction?.Invoke();
     }
 
+    public void StopGameAtBackground()
+    {
+        Time.timeScale = 0f;
+        AudioManager.StopBgm();
+    }
+
+    public void ContinueGame()
+    {
+        Time.timeScale = 1f;
+        AudioManager.PlayBgm(AudioBase.BGM.Main);
+    }
+
 
     public void AddScor123e()
     {
