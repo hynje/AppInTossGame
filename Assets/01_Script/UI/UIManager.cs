@@ -274,7 +274,7 @@ public class UIManager : MonoBehaviour
         {
             float t = elapsed / 2f;
 
-            _frogImage.transform.localPosition = Vector2.Lerp(_startFrog, _endFrog, t);
+            //_frogImage.transform.localPosition = Vector2.Lerp(_startFrog, _endFrog, t);
             _gauge.fillAmount = t;
 
             elapsed += Time.deltaTime;
@@ -282,14 +282,14 @@ public class UIManager : MonoBehaviour
             yield return null;
         }
 
-        _frogImage.transform.localPosition = _endFrog;
+        //_frogImage.transform.localPosition = _endFrog;
         elapsed = 0f;
 
         while(elapsed < 0.5f)
         {
             float t = elapsed / 0.5f;
 
-            _frogImage.color = new Color(1, 1, 1, 1 - t);
+            //_frogImage.color = new Color(1, 1, 1, 1 - t);
             _gaugeMother.color     = new Color(1, 1, 1, 1 - t);
             _gauge.color     = new Color(1, 1, 1, 1 - t);
 
@@ -298,7 +298,7 @@ public class UIManager : MonoBehaviour
             yield return null;
         }
 
-        _frogImage.color = new Color(1,1,1,0);
+        //_frogImage.color = new Color(1,1,1,0);
         _gaugeMother.color = new Color(1, 1, 1, 0);
         _gauge.color = new Color(1, 1, 1, 0);
         _animator.SetTrigger("LoadingComplete");
