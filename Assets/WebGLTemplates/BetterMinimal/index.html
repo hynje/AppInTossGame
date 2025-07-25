@@ -1,14 +1,14 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-us">
 
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<title>FrogProject</title>
+	<title>{{{ PRODUCT_NAME }}}</title>
 	<style>
 		html,
 		body {
-			background: #000;
+			background: {{{ BACKGROUND || '#000' }}};
 			width: 100%;
 			height: 100%;
 			overflow: visible;
@@ -52,7 +52,7 @@
 		}
 
 		#loader img {
-			width: 200px;
+			width: 200px; /* Å©±â Á¶Á¤ °¡´É */
 		}
 
 
@@ -61,32 +61,36 @@
 
 <body>
 	<div id="gameContainer">
-		<canvas id="unity-canvas" width="720" height="1280" data-pixel-art="true"></canvas>
+		<canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" data-pixel-art="{{{ OPTIMIZE_FOR_PIXEL_ART }}}"></canvas>
 
 		<div id="loader">
 			<img src="logo.png" alt="Loading..." />
 		</div>
 
-		<script src="Build/BuildFile.loader.js"></script>
+		<script src="Build/{{{ LOADER_FILENAME }}}"></script>
 		<script>
 			var canvas = document.querySelector("#unity-canvas");
 			var config = {
-				dataUrl: "Build/BuildFile.data.br",
-				frameworkUrl: "Build/BuildFile.framework.js.br",
-				codeUrl: "Build/BuildFile.wasm.br",
+				dataUrl: "Build/{{{ DATA_FILENAME }}}",
+				frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+				codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#if MEMORY_FILENAME
+				memoryUrl: "Build/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+				symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
 				streamingAssetsUrl: "StreamingAssets",
-				companyName: "DefaultCompany",
-				productName: "FrogProject",
-				productVersion: "1.0",
+				companyName: "{{{ COMPANY_NAME }}}",
+				productName: "{{{ PRODUCT_NAME }}}",
+				productVersion: "{{{ PRODUCT_VERSION }}}",
 			};
-			let unityInstance;
 			var scaleToFit;
 			try {
-				scaleToFit = !!JSON.parse("true");
+				scaleToFit = !!JSON.parse("{{{ SCALE_TO_FIT }}}");
 			} catch (e) {
 				scaleToFit = true;
 			}
-			
 			function progressHandler(progress) {
 				var percent = progress * 100 + '%';
 				canvas.style.background = 'linear-gradient(to right, white, white ' + percent + ', transparent ' + percent + ', transparent) no-repeat center';
@@ -101,15 +105,15 @@
 					w = window.innerWidth;
 					h = window.innerHeight;
 
-					var r = 1280 / 720;
+					var r = {{{ HEIGHT }}} / {{{ WIDTH }}};
 
 					if (w * r > window.innerHeight) {
 						w = Math.min(w, Math.ceil(h / r));
 					}
 					h = Math.floor(w * r);
 				} else {
-					w = 720;
-					h = 1280;
+					w = {{{ WIDTH }}};
+					h = {{{ HEIGHT }}};
 				}
 
 				container.style.width = canvas.style.width = w + "px";
@@ -118,7 +122,6 @@
 				container.style.left = Math.floor((window.innerWidth - w) / 2) + "px";
 			}
 			createUnityInstance(canvas, config, progressHandler).then(function (instance) {
-				unityInstance = instance;
 				canvas = instance.Module.canvas;
 				onResize();
 			});
@@ -138,15 +141,6 @@
 				document.getElementById("loader").style.display = "none";
 			}
 }
-			document.addEventListener('visibilitychange', () => {
-			if (document.hidden) {
-
-				// ì—¬ê¸°ì— ê²Œì„ ì •ì§€ ë¡œì§ ì¶”ê°€ (ì˜ˆ: UnityInstance.SendMessage ë“±)
-				unityInstance.SendMessage('GameManager', 'StopGameAtBackground');
-			} else {
-				unityInstance.SendMessage('GameManager', 'ContinueGame');
-			}
-			});	
 		</script>
 	</div>
 </body>
