@@ -359,7 +359,7 @@ public class FrogController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (state != State.Landing)
+        if (state != State.Landing && GameManager.I.IsGameOver == false)
         {
             AudioManager.PlaySfx(AudioBase.SFX.Player.Collision);
         }
