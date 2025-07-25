@@ -179,8 +179,7 @@ public class UIManager : MonoBehaviour
 
     public void OpenTutorialInGame()
     {
-        _tutorial.dismissed = false;
-        _tutorial.blurImage.color = new Color32(255, 255, 255, 0);
+        _tutorial.DeactivateObjects();
         _marketButton.gameObject.SetActive(false);
 
         _title.gameObject.SetActive(false);

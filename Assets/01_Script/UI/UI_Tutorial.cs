@@ -8,9 +8,7 @@ public class UI_Tutorial : MonoBehaviour
     private UIManager _manager;
 
     private bool _dismissed;
-    public bool dismissed { get { return _dismissed; } set { _dismissed = value; } }
-
-    public Image blurImage;
+    public GameObject[] deactivateObjects;
     #endregion
 
 
@@ -40,6 +38,15 @@ public class UI_Tutorial : MonoBehaviour
     public void SetManager(UIManager manager)
     {
         _manager = manager;
+    }
+
+    public void DeactivateObjects()
+    {
+        _dismissed = false;
+        foreach (GameObject obj in deactivateObjects)
+        {
+            obj.SetActive(false);
+        }
     }
     #endregion
 }
