@@ -247,7 +247,7 @@ public class FrogController : MonoBehaviour
 
     private void UpdateIdleState()
     {
-        if (jumpFailCount >= 3) // 3회 이상 성공하지 못하면 튜토리얼 다시 띄우기 
+        if (jumpFailCount >= 3 && GameManager.I.CurrentScore == 0) // 3회 이상 성공하지 못하면 튜토리얼 다시 띄우기 
         {
             GameManager.I.JumpFaliCallback();
             jumpFailCount = 0;

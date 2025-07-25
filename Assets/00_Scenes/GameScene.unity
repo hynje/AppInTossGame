@@ -5288,6 +5288,17 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!114 &458623492 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2098399159426038379, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+  m_PrefabInstance: {fileID: 6908868249170967341}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &506642133
 GameObject:
   m_ObjectHideFlags: 0
@@ -9435,6 +9446,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 104.3
       objectReference: {fileID: 0}
+    - target: {fileID: 6102479455429621828, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
+      propertyPath: blurImage
+      value: 
+      objectReference: {fileID: 458623492}
     - target: {fileID: 6855334091844257165, guid: 25bbad6e534c9cc44b090b884edac1db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
