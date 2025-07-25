@@ -160,4 +160,14 @@ public class AudioManager : MonoBehaviour
         muteSfx = PlayerPrefs.GetInt(KEY_MUTE_SFX, 0) == 1;
         bgmSource.mute = muteBgm;
     }
+
+    void OnApplicationFocus(bool hasFocus)
+    {
+        AudioListener.pause = !hasFocus;
+    }
+
+    void OnApplicationPause(bool pauseStatus)
+    {
+        AudioListener.pause = pauseStatus;
+    }
 }
