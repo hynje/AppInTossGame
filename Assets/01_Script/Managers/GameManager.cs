@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
     public event Action<FrogController.SkinType> OnCharacterSkinChanged;
     public event Action<BackgroundManager.SkinType> OnBackgroundSkinChanged;
     public event Action<PlatformPooling.SkinType> OnPlatformSkinChanged;
+    public event Action OpenTutorialAction;
 
     public bool IsSettingPanelOpen { get; private set; }
 
@@ -286,7 +287,10 @@ public class GameManager : MonoBehaviour
         IsSettingPanelOpen = value;
     }
 
-    
+    public void JumpFaliCallback()
+    {
+        OpenTutorialAction?.Invoke();
+    }
 
 
     public void AddScor123e()

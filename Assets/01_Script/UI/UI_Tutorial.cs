@@ -8,6 +8,9 @@ public class UI_Tutorial : MonoBehaviour
     private UIManager _manager;
 
     private bool _dismissed;
+    public bool dismissed { get { return _dismissed; } set { _dismissed = value; } }
+
+    public Image blurImage;
     #endregion
 
 

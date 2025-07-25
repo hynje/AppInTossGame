@@ -66,6 +66,7 @@ public class FrogController : MonoBehaviour
     private Vector3 savedPosition;
     private const int MultiScore = 2;
     private const float ScreenBlock = 0.86f;
+    private int jumpFailCount;
 
     [Header("VFX")] 
     [SerializeField] private Animator jumpVFX;
@@ -147,6 +148,7 @@ public class FrogController : MonoBehaviour
         isPressed = false;
         isGrounded = false;
         isDead = false;
+        jumpFailCount = 0;
 
         dotCount = baseDotCount; // 초기 점 개수 설정
 
@@ -209,6 +211,7 @@ public class FrogController : MonoBehaviour
                 jumpVFX.SetTrigger("jump");
                 AudioManager.PlaySfx(AudioBase.SFX.Player.Jump);
                 anim.SetTrigger(Jump);
+                jumpFailCount++;
                 break;
             case State.Landing:
                 break;
@@ -244,6 +247,11 @@ public class FrogController : MonoBehaviour
 
     private void UpdateIdleState()
     {
+        if (jumpFailCount >= 3) // 3회 이상 성공하지 못하면 튜토리얼 다시 띄우기 
+        {
+            GameManager.I.JumpFaliCallback();
+            jumpFailCount = 0;
+        }
         // Idle 상태: 마우스 클릭을 기다림
         if (GameManager.I.IsSettingPanelOpen == false && Input.GetMouseButtonDown(0) && !GameManager.I.IsGameOver && isGrounded)
         {
@@ -400,12 +408,14 @@ public class FrogController : MonoBehaviour
             {
                 // 2칸 이상 올라갔을 때 2점
                 GameManager.I.AddScore(MultiScore);
+                jumpFailCount = 0;
                 UpdateSavedPosition(transform.position);
                 cameraFollower.MoveCameraToY(frogY);
             }
             else
             {
                 GameManager.I.AddScore();    // 한 칸 성공 
+                jumpFailCount = 0;
                 UpdateSavedPosition(transform.position);
                 cameraFollower.MoveCameraToY(frogY);
             }

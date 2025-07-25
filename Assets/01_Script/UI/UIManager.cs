@@ -86,6 +86,7 @@ public class UIManager : MonoBehaviour
         GameManager.I.OnScoreChanged     += SetScore;
         GameManager.I.OnHighScoreChanged += SetHighScore;
         GameManager.I.OnGameOver         += GameOver;
+        GameManager.I.OpenTutorialAction += OpenTutorialInGame;
 
         _startFrog = _frogImage.transform.localPosition;
         _endFrog = _loadingUI.transform.GetChild(0).GetChild(2).GetComponent<Image>().transform.localPosition;
@@ -168,6 +169,27 @@ public class UIManager : MonoBehaviour
 
         _gameOver.gameObject.SetActive(false);
         GameManager.I.Restart();
+        _isPlayingGame = true;
+
+        // ── 튜토리얼 오버레이 ────────────────────────────
+        _tutorial.gameObject.SetActive(true);
+
+        _water.gameObject.SetActive(false);
+    }
+
+    public void OpenTutorialInGame()
+    {
+        _tutorial.dismissed = false;
+        _tutorial.blurImage.color = new Color32(255, 255, 255, 0);
+        _marketButton.gameObject.SetActive(false);
+
+        _title.gameObject.SetActive(false);
+
+        // ── 인게임 바로 ON ───────────────────────────────
+        _inGame.gameObject.SetActive(true);
+        _inGame.gameObject.SetActive(false);
+
+        _gameOver.gameObject.SetActive(false);
         _isPlayingGame = true;
 
         // ── 튜토리얼 오버레이 ────────────────────────────
