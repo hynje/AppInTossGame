@@ -37,6 +37,18 @@ public class AudioManager : MonoBehaviour
         LoadPrefs();
     }
 
+    private void OnApplicationPause(bool pause)
+    {
+        if (pause)
+        {
+            AudioListener.pause = true;
+        }
+        else
+        {
+            AudioListener.pause = false;
+        }
+    }
+
     /* ──────────── 초기화 메서드 ──────────── */
     void CacheClips()
     {
@@ -159,15 +171,5 @@ public class AudioManager : MonoBehaviour
         muteBgm = PlayerPrefs.GetInt(KEY_MUTE_BGM, 0) == 1;
         muteSfx = PlayerPrefs.GetInt(KEY_MUTE_SFX, 0) == 1;
         bgmSource.mute = muteBgm;
-    }
-
-    void OnApplicationFocus(bool hasFocus)
-    {
-        AudioListener.pause = !hasFocus;
-    }
-
-    void OnApplicationPause(bool pauseStatus)
-    {
-        AudioListener.pause = pauseStatus;
     }
 }
