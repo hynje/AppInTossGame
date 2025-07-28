@@ -4,7 +4,7 @@ using UnityEngine.Tilemaps;
 public class BackgroundManager : MonoBehaviour
 {
     #region Setting Values
-    /* <-- ¹è°æ ½ºÅ² Á¾·ù --> */
+    /* <-- ë°°ê²½ ìŠ¤í‚¨ ì¢…ë¥˜ --> */
     public enum SkinType
     {
         Basic,
@@ -12,12 +12,12 @@ public class BackgroundManager : MonoBehaviour
     }
     private SkinType skin = SkinType.Basic;
 
-    /* <-- ¹è°æ ½ºÅ² ¿ÀºêÁ§Æ®(ÇÏÀÌ¾î¶óÅ° ¿ÀºêÁ§Æ®) --> */
-    [Header("±âº» º® ½ºÅ²")] public TilemapRenderer TileRenderer1;
-    [Header("±¸¸§ º® ½ºÅ²")] public TilemapRenderer TileRenderer2;
+    /* <-- ë°°ê²½ ìŠ¤í‚¨ ì˜¤ë¸Œì íŠ¸(í•˜ì´ì–´ë¼í‚¤ ì˜¤ë¸Œì íŠ¸) --> */
+    [Header("ê¸°ë³¸ ë²½ ìŠ¤í‚¨")] public TilemapRenderer TileRenderer1;
+    [Header("êµ¬ë¦„ ë²½ ìŠ¤í‚¨")] public TilemapRenderer TileRenderer2;
 
-    [Header("±âº» ¹è°æ ½ºÅ²")] public Grid BackgroundRenderer1;
-    [Header("±¸¸§ ¹è°æ ½ºÅ²")] public Grid BackgroundRenderer2;
+    [Header("ê¸°ë³¸ ë°°ê²½ ìŠ¤í‚¨")] public Grid BackgroundRenderer1;
+    [Header("êµ¬ë¦„ ë°°ê²½ ìŠ¤í‚¨")] public Grid BackgroundRenderer2;
     #endregion
 
     #region Property
@@ -31,18 +31,21 @@ public class BackgroundManager : MonoBehaviour
     #region MonoBehaviour
     void Start()
     {
+        Skin = (SkinType)GameManager.I.PlatformSkin;
         GameManager.I.OnBackgroundSkinChanged += SetBasicBackgroundSkin;
         SetBasicBackgroundSkin(Skin);
     }
     #endregion
 
     #region Switch Skin Func
+
     /// <summary>
-    /// ¼±ÅÃµÈ ½ºÅ² ¿ÀºêÁ§Æ®¸¦ È°¼ºÈ­ÇÏ°í ¿ÜÀÇ ½ºÅ² ¿ÀºêÁ§Æ®¸¦ ºñÈ°¼ºÈ­ÇÏ´Â ÇÔ¼ö
+    /// ì„ íƒëœ ìŠ¤í‚¨ ì˜¤ë¸Œì íŠ¸ë¥¼ í™œì„±í™”í•˜ê³  ì™¸ì˜ ìŠ¤í‚¨ ì˜¤ë¸Œì íŠ¸ë¥¼ ë¹„í™œì„±í™”í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="newSkin"></param>
     public void SetBasicBackgroundSkin(SkinType newSkin)
     {
+        Skin = newSkin;
         switch (newSkin)
         {
             case SkinType.Basic:

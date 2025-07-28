@@ -73,10 +73,6 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         IsGameOver = true;
-
-        OnCharacterSkinChanged?.Invoke((FrogController.SkinType)Skin);
-        OnPlatformSkinChanged?.Invoke((PlatformPooling.SkinType)PlatformSkin);
-        OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
     }
 
     /* ---------- 퍼블릭 API ---------- */

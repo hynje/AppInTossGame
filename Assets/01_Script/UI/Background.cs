@@ -10,7 +10,7 @@ public class Background : MonoBehaviour
     private Camera cam;
 
     /* <-- 클래스 변수 --> */
-    private Vector3 startPos;
+    [SerializeField] private Vector3 startPos;
     private float cameraMoveDuration;
     #endregion
 
@@ -19,10 +19,6 @@ public class Background : MonoBehaviour
     {
         cam = GameObject.Find("Main Camera").GetComponent<Camera>();
         startPos = transform.position;
-    }
-
-    private void Start()
-    {
         InitializeBackground();
     }
 
@@ -80,7 +76,8 @@ public class Background : MonoBehaviour
     /// </summary>
     private void PlaceBackgroundInCameraFocus()
     {
-        transform.position = (Vector2)(startPos + cam.transform.position);
+        //transform.position = (Vector2)(startPos + cam.transform.position);
+        transform.position = new Vector3(startPos.x, cam.transform.position.y + startPos.y, startPos.z);
     }
     #endregion
 

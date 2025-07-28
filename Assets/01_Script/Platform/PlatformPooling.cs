@@ -65,8 +65,6 @@ public class PlatformPooling : MonoBehaviour
     #region Monobehaviour
     private void Awake()
     {
-        GameManager.I.OnPlatformSkinChanged += SetPlatformSkin;
-
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -82,14 +80,18 @@ public class PlatformPooling : MonoBehaviour
         _character = GameObject.Find(_characterObjectName).transform;
         _cam = GameObject.Find("Main Camera").GetComponent<Camera>();
 
+        Skin = (SkinType)GameManager.I.PlatformSkin;
+
+        GameManager.I.OnPlatformSkinChanged += SetPlatformSkin;
         GameManager.I.OnRestart += InitializePlatform;
         GameManager.I.OnScoreChanged += ChangeScore;
-        InitializePlatform();
+
         SetPlatformSkin(Skin);
     }
 
     private void OnDisable()
     {
+        GameManager.I.OnPlatformSkinChanged -= SetPlatformSkin;
         GameManager.I.OnRestart -= InitializePlatform;
         GameManager.I.OnScoreChanged -= ChangeScore;
     }
