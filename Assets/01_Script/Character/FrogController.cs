@@ -89,6 +89,7 @@ public class FrogController : MonoBehaviour
 
     private void Start()
     {
+        selectedSkinAsset = (SkinType)GameManager.I.Skin;   // GameManager에서 PlayerPref으로부터 읽어온 값 할당 
         ChangeCharacterSkin(selectedSkinAsset);
         GameManager.I.OnRestart += InitFrog;
         GameManager.I.OnCharacterSkinChanged += ChangeCharacterSkin;
