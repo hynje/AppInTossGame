@@ -100,6 +100,8 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         IsGameOver = true;
 
+        Bridge.SubmitScore(CurrentScore);
+
         // 골드 추가
         Gold += CurrentScore;
         PlayerPrefs.SetInt(KeyGold, Gold);
@@ -110,6 +112,12 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
 
         OnGameOver?.Invoke();
+
+    }
+
+    public void Test1234()
+    {
+        AudioListener.pause = !AudioListener.pause;
     }
 
     public void Restart() => SoftReset();

@@ -14,6 +14,7 @@ public class UI_GameOver : MonoBehaviour
 
     [Header("버튼")]
     private Button _restartButton;
+    private Button _scoreShareButton;
 
     [Header("이펙트 전용")]
     private GameObject _scoreForEffect;
@@ -34,11 +35,19 @@ public class UI_GameOver : MonoBehaviour
         _restartButton = transform.GetChild(1).GetChild(2).GetComponent<Button>();
         _restartButton.onClick.AddListener(OnGameRestartButton);
 
-
+        
         _scoreForEffect = transform.GetChild(1).GetChild(5).gameObject;
         _scoreTextForEffect = _scoreForEffect.GetComponent<TextMeshProUGUI>();
 
         _numOfGold = transform.GetChild(1).GetChild(7).GetComponent<TextMeshProUGUI>();
+
+        _scoreShareButton = transform.GetChild(1).GetChild(8).GetComponent<Button>();
+        _scoreShareButton.onClick.AddListener(OnScoreShareButtonClick);
+    }
+
+    private void OnDisable()
+    {
+        _manager.StopGoldAnimation();
     }
     #endregion
 
@@ -66,11 +75,20 @@ public class UI_GameOver : MonoBehaviour
 
     public void OnGameRestartButton()
     {
+        Bridge.Haptic("tickMedium");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         GameManager.I.Restart();
 
         _manager.GameStart();
     }
-    #endregion
+
+    public void OnScoreShareButtonClick()
+    {
+        Bridge.Haptic("tickMedium");
+
+        Bridge.OpenLeaderBoard();
+    }
+#endregion
 }

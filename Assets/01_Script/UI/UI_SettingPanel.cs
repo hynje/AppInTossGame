@@ -67,6 +67,8 @@ public class UI_SettingPanel : MonoBehaviour
 
     public void OnToggleButtonClick()
     {
+        Bridge.Haptic("tickMedium");
+
         _isOn = !_isOn;
 
         AudioManager.I.ToggleBgmMute(!_isOn);
@@ -79,6 +81,8 @@ public class UI_SettingPanel : MonoBehaviour
     }
     public void OnReturnButtonClick()
     {
+        Bridge.Haptic("tickMedium");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         gameObject.SetActive(false);

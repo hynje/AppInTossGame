@@ -89,7 +89,7 @@ public class FrogController : MonoBehaviour
 
     private void Start()
     {
-        ChangeCharacterSkin(selectedSkinAsset);
+        // ChangeCharacterSkin(selectedSkinAsset);
         GameManager.I.OnRestart += InitFrog;
         GameManager.I.OnCharacterSkinChanged += ChangeCharacterSkin;
         dotCount = baseDotCount;
@@ -361,6 +361,8 @@ public class FrogController : MonoBehaviour
     {
         if (state != State.Landing && GameManager.I.IsGameOver == false)
         {
+            Bridge.Haptic("basicMedium");
+
             AudioManager.PlaySfx(AudioBase.SFX.Player.Collision);
         }
         // 땅 레이어와 충돌했는지 확인
@@ -590,6 +592,8 @@ public class FrogController : MonoBehaviour
 
     private IEnumerator DeathFrog()
     {
+        Bridge.Haptic("confetti");
+        
         rb.linearVelocity = Vector2.zero; // 죽음 시 속도 초기화
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
         rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
