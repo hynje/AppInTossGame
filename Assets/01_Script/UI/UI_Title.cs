@@ -35,6 +35,8 @@ public class UI_Title : MonoBehaviour
 
     private void OnStartButtonClick()
     {
+        Bridge.Haptic("tickMedium");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _manager.OpenTutorial();

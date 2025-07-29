@@ -178,6 +178,8 @@ public class UI_Market : MonoBehaviour
 
     public void OnReturnButtonClick()
     {
+        Bridge.Haptic("tickMedium");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         gameObject.SetActive(false);

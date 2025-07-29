@@ -93,6 +93,26 @@ public class AudioManager : MonoBehaviour
 
     public static void StopBgm() { if (I) I.bgmSource.Stop(); }
 
+    public static void PlaySounds(bool value)
+    {
+        if (value == true)
+        {
+            if (I)
+            {
+                I.bgmSource.Pause();
+                I.muteSfx = true;
+            }
+        }
+        else
+        {
+            if (I)
+            {
+                I.bgmSource.Play();
+                I.muteSfx = false;
+            }
+        }
+    }
+
     /* ──────────── SFX ──────────── */
     static AudioSource GetSrc()
     {

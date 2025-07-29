@@ -78,7 +78,25 @@ public class UIManager : MonoBehaviour
         _frogImage = _loadingUI.transform.GetChild(0).GetChild(1).GetComponent<Image>();
         _gauge = _loadingUI.transform.GetChild(0).GetChild(0).GetComponent<Image>();
         _gaugeMother = _loadingUI.transform.GetChild(0).GetComponent<Image>();
+
+        //transform.GetChild(10).GetComponent<Button>().onClick.AddListener(() => HapticTest("tickWeak"));
+        //transform.GetChild(11).GetComponent<Button>().onClick.AddListener(() => HapticTest("tap"));
+        //transform.GetChild(12).GetComponent<Button>().onClick.AddListener(() => HapticTest("tickMedium"));
+        //transform.GetChild(13).GetComponent<Button>().onClick.AddListener(() => HapticTest("softMedium"));
+        //transform.GetChild(14).GetComponent<Button>().onClick.AddListener(() => HapticTest("basicWeak"));
+        //transform.GetChild(15).GetComponent<Button>().onClick.AddListener(() => HapticTest("basicMedium"));
+        //transform.GetChild(16).GetComponent<Button>().onClick.AddListener(() => HapticTest("success"));
+        //transform.GetChild(17).GetComponent<Button>().onClick.AddListener(() => HapticTest("error"));
+        //transform.GetChild(18).GetComponent<Button>().onClick.AddListener(() => HapticTest("wiggle"));
+        //transform.GetChild(19).GetComponent<Button>().onClick.AddListener(() => HapticTest("confetti"));
     }
+
+
+    public void HapticTest(string type)
+    {
+        Bridge.Haptic(type);
+    }
+
 
     private void Start()
     {
@@ -127,6 +145,8 @@ public class UIManager : MonoBehaviour
     #region FUNCTIONS
     public void OnSettingButtonClick()
     {
+        Bridge.Haptic("tickMedium");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         GameManager.I.SettingPanelState(true);
@@ -138,6 +158,8 @@ public class UIManager : MonoBehaviour
 
     public void OnMarketButtonClick()
     {
+        Bridge.Haptic("tickMedium");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Click1);
 
         _animator.Play("Idle");
@@ -149,11 +171,15 @@ public class UIManager : MonoBehaviour
 
     public void OnCharactorButtonClick(KeyValuePair<string, int> kvp)
     {
+        Bridge.Haptic("tickMedium");
+
         GameManager.I.OnItemButtonClick(kvp);
     }
 
     public void OnPlatformButtonClick(KeyValuePair<string, int> kvp)
     {
+        Bridge.Haptic("tickMedium");
+
         GameManager.I.OnPlatformItemButtonClick(kvp);
     }
 
@@ -258,10 +284,14 @@ public class UIManager : MonoBehaviour
     }
     public void PlayGoldSFX_1()
     {
+        Bridge.Haptic("basicWeak");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Coin);
     }
     public void PlayGoldSFX_2()
     {
+        Bridge.Haptic("wiggle");
+
         AudioManager.PlaySfx(AudioBase.SFX.UI.Coins);
     }
 
@@ -327,5 +357,10 @@ public class UIManager : MonoBehaviour
         _loadingUI.color = new Color(0, 0, 0, 0);
         _loadingUI.gameObject.SetActive(false);
     }
-    #endregion
+
+    public void StopGoldAnimation()
+    {
+        _animator.SetTrigger("StopGoldAnimation");
+    }
+#endregion
 }
