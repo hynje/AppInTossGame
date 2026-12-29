@@ -54,6 +54,7 @@ public class FrogController : MonoBehaviour
     private const float SingleHeight = 1f;
     private const float MultiHeight = 5f;
     private float stayTime;
+    private Vector2 preStepVelocity; // 충돌로 바뀌기 전 속도. 직접 반사 계산에 사용
 
     [Header("Position")]
     [SerializeField] private Vector3 startPosition;
@@ -139,6 +140,12 @@ public class FrogController : MonoBehaviour
         anim.SetBool(IsPressed, isPressed);
         anim.SetFloat(VelocityY, yVelocity);
         // anim.SetBool(IsDead, isDead);
+    }
+
+    private void FixedUpdate()
+    {
+        // 충돌 콜백 시점에는 벽 방향 속도가 이미 0이라, 물리 계산 전 속도에 이번 스텝의 중력분을 더해 저장한다
+        preStepVelocity = rb.linearVelocity + Physics2D.gravity * (rb.gravityScale * Time.fixedDeltaTime);
     }
 
     private void InitFrog()
@@ -388,6 +395,31 @@ public class FrogController : MonoBehaviour
                 } 
             }
         }
+
+        BounceOffSurface(other);
+    }
+
+    // 벽에 붙은 채 벽 쪽으로 점프하면 Enter가 다시 오지 않으므로 Stay에서도 반사시킨다
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        BounceOffSurface(other);
+    }
+
+    // 재질의 탄성을 쓰면 착지할 때도 튀어 오르므로, 윗면이 아닌 면에서만 직접 반사시킨다
+    private void BounceOffSurface(Collision2D other)
+    {
+        if (state != State.Jumping) return;
+
+        Vector2 normal = other.GetContact(0).normal;
+        if (normal.y > 0.9f) return;
+
+        // 이동 발판에서도 자연스럽게 튕기도록 상대 속도로 계산
+        Vector2 surfaceVelocity = other.rigidbody != null ? other.rigidbody.linearVelocity : Vector2.zero;
+        Vector2 relativeVelocity = preStepVelocity - surfaceVelocity;
+        if (Vector2.Dot(relativeVelocity, normal) >= 0f) return; // 이미 멀어지는 중
+
+        rb.linearVelocity = Vector2.Reflect(relativeVelocity, normal) + surfaceVelocity;
+        preStepVelocity = rb.linearVelocity; // 같은 스텝에 다른 면과도 닿았을 때를 대비
     }
 
     private void OnCollisionExit2D(Collision2D other)
