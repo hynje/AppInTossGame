@@ -12,9 +12,8 @@ public class FrogController : MonoBehaviour
     private static readonly int PressAmount = Animator.StringToHash("pressAmount");
     private static readonly int DeathTrigger = Animator.StringToHash("deathTrigger");
 
-    private enum State { Idle, Pressed, Jumping, Landing, Death, None }
+    private enum State { Idle, Pressed, Jumping, Landing, Death }
     private State state;
-    private State previousState;
 
     [Header("Physics")]
     [SerializeField] private PhysicsMaterial2D bounceMaterial;
@@ -54,13 +53,13 @@ public class FrogController : MonoBehaviour
     private const float SingleHeight = 1f;
     private const float MultiHeight = 5f;
     private float stayTime;
+    private Vector2 preStepVelocity; // 충돌로 바뀌기 전 속도. 직접 반사 계산에 사용
 
     [Header("Position")]
     [SerializeField] private Vector3 startPosition;
 
     private bool isPressed;
     private bool isGrounded;
-    private bool isDead;
     private float yVelocity;
     private float pressAmount;
     private Vector3 savedPosition;
@@ -122,9 +121,6 @@ public class FrogController : MonoBehaviour
             case State.Landing:
                 UpdateLandingState();
                 break;
-            case State.None:
-                // None 상태는 특별한 경우 (예: 게임 오버)에 사용될 수 있습니다.
-                break;
         }
 
         if (rb.linearVelocity.x < 0)
@@ -138,7 +134,12 @@ public class FrogController : MonoBehaviour
 
         anim.SetBool(IsPressed, isPressed);
         anim.SetFloat(VelocityY, yVelocity);
-        // anim.SetBool(IsDead, isDead);
+    }
+
+    private void FixedUpdate()
+    {
+        // 충돌 콜백 시점에는 벽 방향 속도가 이미 0이라, 물리 계산 전 속도에 이번 스텝의 중력분을 더해 저장한다
+        preStepVelocity = rb.linearVelocity + Physics2D.gravity * (rb.gravityScale * Time.fixedDeltaTime);
     }
 
     private void InitFrog()
@@ -148,7 +149,6 @@ public class FrogController : MonoBehaviour
 
         isPressed = false;
         isGrounded = false;
-        isDead = false;
         jumpFailCount = 0;
 
         dotCount = baseDotCount; // 초기 점 개수 설정
@@ -187,7 +187,6 @@ public class FrogController : MonoBehaviour
         if (state == newState) return; // 동일한 상태로의 전환은 무시
 
         ExitState(state); // 이전 상태의 Exit 로직 호출
-        previousState = state; // 이전 상태 업데이트
         state = newState; // 새 상태 설정
         EnterState(state); // 새 상태의 Enter 로직 호출
     }
@@ -205,7 +204,6 @@ public class FrogController : MonoBehaviour
                 isPressed = true;
                 break;
             case State.Jumping:
-                HideDots(); // 궤적 점들 숨기기
                 isPressed = false; // 드래그 종료
                 rb.sharedMaterial = bounceMaterial;
                 jumpVFX.transform.position = transform.position;
@@ -214,14 +212,9 @@ public class FrogController : MonoBehaviour
                 anim.SetTrigger(Jump);
                 jumpFailCount++;
                 break;
-            case State.Landing:
-                break;
             case State.Death:
                 rb.linearVelocity = Vector2.zero;
-                isDead = true;
                 StartCoroutine(DeathFrog()); // 죽음 상태로 전환
-                break;
-            case State.None:
                 break;
         }
     }
@@ -230,18 +223,12 @@ public class FrogController : MonoBehaviour
     {
         switch (oldState)
         {
-            case State.Idle:
-                break;
             case State.Pressed:
-                HideDots(); // Pressed 상태 종료 시 궤적 숨기기 (취소된 경우)
+                HideDots(); // Pressed 상태 종료 시 궤적 숨기기 (점프, 취소 모두)
                 isPressed = false;
                 break;
             case State.Jumping:
                 anim.SetTrigger(Land);
-                break;
-            case State.Landing:
-                break;
-            case State.None:
                 break;
         }
     }
@@ -267,8 +254,6 @@ public class FrogController : MonoBehaviour
             switch (selectedSkinAsset)
             {
                 case SkinType.GreenFrog:
-                    AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
-                    break;
                 case SkinType.PinkFrog:
                     AudioManager.PlaySfx(AudioBase.SFX.Player.Crawk);
                     break;
@@ -388,6 +373,31 @@ public class FrogController : MonoBehaviour
                 } 
             }
         }
+
+        BounceOffSurface(other);
+    }
+
+    // 벽에 붙은 채 벽 쪽으로 점프하면 Enter가 다시 오지 않으므로 Stay에서도 반사시킨다
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        BounceOffSurface(other);
+    }
+
+    // 재질의 탄성을 쓰면 착지할 때도 튀어 오르므로, 윗면이 아닌 면에서만 직접 반사시킨다
+    private void BounceOffSurface(Collision2D other)
+    {
+        if (state != State.Jumping) return;
+
+        Vector2 normal = other.GetContact(0).normal;
+        if (normal.y > 0.9f) return;
+
+        // 이동 발판에서도 자연스럽게 튕기도록 상대 속도로 계산
+        Vector2 surfaceVelocity = other.rigidbody != null ? other.rigidbody.linearVelocity : Vector2.zero;
+        Vector2 relativeVelocity = preStepVelocity - surfaceVelocity;
+        if (Vector2.Dot(relativeVelocity, normal) >= 0f) return; // 이미 멀어지는 중
+
+        rb.linearVelocity = Vector2.Reflect(relativeVelocity, normal) + surfaceVelocity;
+        preStepVelocity = rb.linearVelocity; // 같은 스텝에 다른 면과도 닿았을 때를 대비
     }
 
     private void OnCollisionExit2D(Collision2D other)
@@ -431,17 +441,6 @@ public class FrogController : MonoBehaviour
     private void UpdateSavedPosition(Vector2 newPos)
     {
         savedPosition = newPos;
-    }
-
-    public Vector2 GetSavedPosition()
-    {
-        return savedPosition;
-    }
-
-    public void RecoverToLastSafePosition()
-    {
-        rb.linearVelocity = Vector2.zero;
-        transform.position = savedPosition;
     }
 
     // 궤적 점들을 생성하는 함수
@@ -538,16 +537,7 @@ public class FrogController : MonoBehaviour
             // 두 번째 이후 충돌 시 궤적 중단
             else if (hit.collider != null && hitCount > 0)
             {
-                currentVelocity = Vector2.zero;
-
-                // 남은 점은 비활성화
-                for (int j = i + 1; j < dotCount; j++)
-                {
-                    if (j < dots.Count)
-                        dots[j].SetActive(false);
-                }
-
-                break; // 궤적 예측 종료
+                break; // 궤적 예측 종료. 남은 점은 아래에서 비활성화
             }
             else    // 충돌이 없는 경우 다음 위치로 castCenter 이동
             {
@@ -569,6 +559,8 @@ public class FrogController : MonoBehaviour
     }
 
     // 박스 캐스트의 경계선 시각화용 함수 (Scene 뷰에서 확인 가능)
+    // 빌드에서는 호출하는 코드까지 제거된다
+    [System.Diagnostics.Conditional("UNITY_EDITOR")]
     private void DrawBoxCastGizmo(Vector2 center, Vector2 size)
     {
         Vector2 half = size * 0.5f;
@@ -595,7 +587,6 @@ public class FrogController : MonoBehaviour
     {
         Bridge.Haptic("confetti");
         
-        rb.linearVelocity = Vector2.zero; // 죽음 시 속도 초기화
         rb.sharedMaterial = nonBounceMaterial; // 죽음 시 튕기지 않는 재질 적용
         rb.AddForceY(5f, ForceMode2D.Impulse); // 죽음 시 약간의 힘을 주어 아래로 떨어지게 함
         anim.SetTrigger(DeathTrigger); // 죽음 애니메이션 트리거
