@@ -250,6 +250,7 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt(KeyCurrentCharacterIndex, 0);
         }
 
+        PlayerPrefs.SetInt(KeyGold, Gold);
         PlayerPrefs.Save();
 
         OnCharacterSkinChanged?.Invoke((FrogController.SkinType)kvp.Value); // !! 가격이 바뀌면 FrogController의 enum 수정해야 합니다. !! //
@@ -280,6 +281,7 @@ public class GameManager : MonoBehaviour
 
         PlayerPrefs.SetInt(KeyPSkin, PlatformSkin);
         
+        PlayerPrefs.SetInt(KeyGold, Gold);
         PlayerPrefs.Save();
 
         OnBackgroundSkinChanged?.Invoke((BackgroundManager.SkinType)PlatformSkin);
