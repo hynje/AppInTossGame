@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>우물 안 개구리</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #231F20; }
+      /* PC: 720:1520 비율을 유지한 채 창 안에 전부 들어오는 최대 크기로 가운데 정렬 */
+      #unity-canvas {
+        display: block;
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(100vw, calc(100vh * 720 / 1520));
+        height: min(100vh, calc(100vw * 1520 / 720));
+        background: #231F20;
+      }
+      /* 모바일: 높이를 꽉 채우되, 우물 벽 바깥(카메라 배경색)이 보이지 않게 폭은 720:1520까지만 */
+      body.mobile #unity-canvas {
+        top: 0; left: 50%; transform: translateX(-50%);
+        width: min(100vw, calc(100vh * 720 / 1520)); height: 100vh;
+        width: min(100vw, calc(100dvh * 720 / 1520)); height: 100dvh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" width=720 height=1520 tabindex="-1"></canvas>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        document.body.classList.add("mobile");
+      }
+
+      var unityInstance = null;
+
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "{{{ COMPANY_NAME }}}",
+        productName: "{{{ PRODUCT_NAME }}}",
+        productVersion: "{{{ PRODUCT_VERSION }}}",
+      }).then((instance) => {
+        unityInstance = instance;
+      }).catch((message) => {
+        alert(message);
+      });
+
+      // 탭 전환·백그라운드 시 게임 일시정지 (Bridge.OnVisibilityChanged 호출)
+      document.addEventListener("visibilitychange", () => {
+        if (!unityInstance) return;
+        unityInstance.SendMessage("Bridge", "OnVisibilityChanged", document.hidden ? "hidden" : "visible");
+      });
+    </script>
+  </body>
+</html>
