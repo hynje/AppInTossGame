@@ -12,11 +12,6 @@ public sealed class PlayerPrefsSaveStore : ISaveStore
         PlayerPrefs.SetInt(key, value);
     }
 
-    public void DeleteKey(string key)
-    {
-        PlayerPrefs.DeleteKey(key);
-    }
-
     public void Save()
     { 
         PlayerPrefs.Save();

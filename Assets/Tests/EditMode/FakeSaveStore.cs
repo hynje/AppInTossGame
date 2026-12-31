@@ -7,6 +7,5 @@ public sealed class FakeSaveStore : ISaveStore
 
     public int GetInt(string key, int defaultValue) => Data.TryGetValue(key, out var v) ? v : defaultValue;
     public void SetInt(string key, int value) => Data[key] = value;
-    public void DeleteKey(string key) => Data.Remove(key);
     public void Save() => SaveCount++;
 }

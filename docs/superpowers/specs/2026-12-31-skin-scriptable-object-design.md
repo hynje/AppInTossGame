@@ -33,7 +33,7 @@
 - 상점 디자인, 가격, 조작감 변경
 
 **이러면 실패다**
-- 기존 플레이어의 골드·구매·선택이 사라지거나 바뀐다.
+- 골드·구매·선택이 껐다 켜면 사라지거나 바뀐다.
 - 캐릭터를 추가할 때 여전히 코드를 고쳐야 한다.
 
 ## 3. 검토한 방법
@@ -93,7 +93,6 @@ bool IsPlatformOwned(int id)
 bool TrySelectCharacter(int id, int price)   // 골드가 부족하면 false, 상태는 그대로
 bool TrySelectPlatform(int id, int price)
 void AddGold(int amount)
-void ClearAll(IEnumerable<int> characterIds)
 ```
 
 - 미소유면 골드를 확인하고 차감 → 소유 → 선택을 모두 기록한 뒤 `Save()`를 한 번 부른다.
@@ -101,18 +100,19 @@ void ClearAll(IEnumerable<int> characterIds)
 - id 0은 항상 소유, 무료다. 음수 id나 음수 가격은 `ArgumentOutOfRangeException`이다.
 - 캐릭터 개수를 모른다. 기존 계획의 `CharacterCount = 5`는 없앤다.
 
-### 저장 데이터 호환
+### 저장 칸
 
-| 정보 | 키 | 규칙 |
+아직 플레이어가 없으므로 기존 저장 데이터는 이어받지 않는다(2026-12-31 결정). 이름은 `SaveKeys` 한 곳에만 적는다.
+
+| 정보 | 새 이름 | 이전 이름 |
 |---|---|---|
-| 골드 | `Gold` | 그대로 |
-| 캐릭터 소유 | `Option{id}` | 기존 `Option1~4`와 같고, 새 캐릭터는 `Option5`부터 |
-| 선택한 캐릭터 | `CurrentCharacterIndex` | 기존 순번 0~4가 새 id 0~4와 같다 |
-| 플랫폼 소유 | `PurchasedPlatformSkin1`, `PlatformOption1` | 하나라도 1이면 소유. 쓸 때는 둘 다 쓴다 |
-| 선택한 플랫폼 | `PlatformSkin` | 그대로 |
-| (사용 중단) | `Skin` | 가격을 저장하던 키. 더 이상 읽거나 쓰지 않고, 전체 초기화 때만 지운다 |
+| 골드 / 최고 점수 / 음소거 | `Gold` / `HighScore` / `MuteBgm`, `MuteSfx` | 같음 |
+| 선택한 캐릭터 | `CurrentCharacter` | `CurrentCharacterIndex`, `Skin` |
+| 선택한 플랫폼 | `CurrentPlatform` | `PlatformSkin` |
+| 캐릭터 소유 | `OwnedCharacter{id}` | `Option{id}` |
+| 플랫폼 소유 | `OwnedPlatform{id}` | `PurchasedPlatformSkin1`, `PlatformOption1` |
 
-키를 옮기는 변환 코드는 필요 없다. 이전 버전으로 되돌려도 골드와 소유는 유지되지만, 이전 버전은 `Skin`을 읽으므로 캐릭터를 다시 골라야 할 수 있다.
+전체 초기화는 `PlayerPrefs.DeleteAll()`로 한다. 실제 플레이어가 생긴 뒤에는 이름을 바꾸지 않는다.
 
 ## 5. 고칠 곳
 
@@ -122,6 +122,7 @@ void ClearAll(IEnumerable<int> characterIds)
 |---|---|
 | `Assets/01_Script/Core/Game.Core.asmdef` | `Unity.2D.Animation.Runtime` 참조 |
 | `Assets/01_Script/Core/ISaveStore.cs`, `PlayerPrefsSaveStore.cs` | 저장소 |
+| `Assets/01_Script/Core/SaveKeys.cs` | 저장 칸 이름 |
 | `Assets/01_Script/Core/ShopState.cs` | 구매 규칙 |
 | `Assets/01_Script/Core/CharacterSkinData.cs`, `CharacterCatalog.cs` | SO 정의 |
 | `Assets/02_Resource/Data/Skins/*.asset` | 스킨 5개, 카탈로그 1개 |
@@ -136,7 +137,7 @@ void ClearAll(IEnumerable<int> characterIds)
 | `GameManager.cs` | 17~36, 63~71행 | `Option1~4`, `IsPurchased` 등 삭제. `ShopState` 생성, `[SerializeField] CharacterCatalog` 추가 |
 | | 102~105행 | 골드 적립을 `Shop.AddGold`로 |
 | | 122~135행 | 상점 관련 키 상수 삭제 |
-| | 154~176행 | `Shop.ClearAll` 사용. **인스펙터 버튼은 플레이 중이 아닐 때도 눌리므로 `Shop`이 없으면 새로 만들어 지운다** |
+| | 154~176행 | `PlayerPrefs.DeleteAll()` 뒤 `Shop`을 새로 만든다 |
 | | 186~289행 | 가격 분기와 이름 switch 약 100줄을 `SelectCharacter(skin)`, `SelectPlatform(id, price)`로 교체 |
 | | 314~318행 | `AddScor123e` 이름은 유지(프리팹 버튼 11개가 연결됨), 내용만 `Shop.AddGold(100)` |
 | `FrogController.cs` | 73~76행 | `skinAssets`, `SkinType` 삭제. 현재 스킨을 `CharacterSkinData`로 보관 |
@@ -148,7 +149,7 @@ void ClearAll(IEnumerable<int> characterIds)
 | | 156~176행 | 텍스트를 숫자로 바꾸는 대신 스킨 또는 플랫폼 번호·가격 전달 |
 | | 188~262행 | `Shop` 상태로 표시. 매번 `Selected`, `Purchased`를 먼저 끄고 다시 켠다 |
 | `UIManager.cs` | 172~184행 | 두 콜백의 인자 변경 |
-| `AudioManager.cs` | 129~140행 | `PlaySfx(AudioClip)` 추가. 기존 문자열 버전은 이것을 부른다 |
+| `AudioManager.cs` | 129~140행 | `PlaySfx(AudioClip)` 추가. 기존 문자열 버전은 이것을 부른다. 음소거 칸은 `SaveKeys` 사용 |
 | `UI.prefab` | 캐릭터 상점 `Content` | 칸 5개 중 첫 칸만 남긴다 |
 | `GameScene.unity` | `GameManager` | 카탈로그 연결 |
 
@@ -163,7 +164,7 @@ void ClearAll(IEnumerable<int> characterIds)
 | 단계 | 내용 | 끝났다는 기준 | 게임 영향 |
 |---|---|---|---|
 | 1 | 모든 스크립트를 UTF-8로 변환 (완료) | 코드 변화 없음, 한글 정상 | 없음 |
-| 2 | `ShopState`, 저장소: 테스트를 먼저 쓰고 구현 | 테스트 13개(14건) 통과 | 없음 (아직 연결 안 함) |
+| 2 | `ShopState`, 저장소: 테스트를 먼저 쓰고 구현 | 테스트 11개 통과 | 없음 (아직 연결 안 함) |
 | 3 | SO 정의, 에셋 6개 생성 | 에셋 검사 테스트 3개 통과 | 없음 |
 | 4 | `FrogController`, `AudioManager`를 SO로 연결. `GameManager`에는 카탈로그와 `CurrentSkin`, 스킨 변경 이벤트만 먼저 추가 | 캐릭터 5종의 모습·소리가 이전과 같음 | 캐릭터 |
 | 5 | `GameManager`, `UIManager`, `UI_Market`을 `ShopState`로 연결 | 구매·선택·저장 정상 | 상점 |
@@ -181,20 +182,18 @@ void ClearAll(IEnumerable<int> characterIds)
 
 ## 7. 확인 방법
 
-**자동 테스트: `ShopState` 13개**
+**자동 테스트: `ShopState` 11개**
 1. 빈 저장소는 골드 0, 기본 캐릭터
-2. 기존 저장 데이터를 그대로 읽음
-3. 플랫폼 키가 하나만 있어도 소유
-4. 구매하면 골드·소유·선택이 저장되고 다시 읽어도 같음 (**골드 저장 버그 재발 방지**)
+2. 저장된 값을 그대로 읽음
+3. 캐릭터를 사면 골드·소유·선택이 저장되고 다시 읽어도 같음 (**골드 저장 버그 재발 방지**)
+4. 플랫폼도 같음. 캐릭터 기록과 섞이지 않음
 5. 소유한 캐릭터는 다시 차감하지 않음
 6. 구매한 뒤 **가격이 바뀌어도** 소유 유지
 7. 골드가 부족하면 아무것도 바뀌지 않음
 8. 골드가 가격과 같으면 구매 가능
 9. id 0은 항상 무료
-10. 플랫폼 구매 저장
-11. 골드 적립 저장
-12. 전체 초기화
-13. 잘못된 id·가격은 예외
+10. 골드 적립 저장
+11. 잘못된 id·가격은 예외
 
 **자동 테스트: 실제 카탈로그 에셋 3개**
 1. id 중복이 없고, id 0이 무료로 존재
@@ -202,7 +201,6 @@ void ClearAll(IEnumerable<int> characterIds)
 3. 없는 id는 기본 캐릭터로 처리
 
 **직접 확인**
-- `main`에서 캐릭터와 구름 플랫폼을 산 저장 데이터로 이 브랜치를 실행해 골드·구매·선택이 같은지 확인
 - 캐릭터 5종의 모습과 소리, 상점 화면을 `main`과 비교
 - 새 WebGL 빌드에서 구매 → 새로고침 → 유지
 - `LandingTestScene`이 이전처럼 동작
