@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI ���")]
+    [Header("UI 요소")]
     private UI_Title        _title;
     private UI_Tutorial     _tutorial;
     private UI_InGame       _inGame;
@@ -17,7 +17,7 @@ public class UIManager : MonoBehaviour
     private UI_SettingPanel _settingPanel;
     private UI_Market       _market;
 
-    [Header("��ư")]
+    [Header("버튼")]
     private Button _settingButton;
     private Button _marketButton;
     #endregion
@@ -100,7 +100,7 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        // ���ӸŴ��� ����
+        // 게임매니저 연결
         GameManager.I.OnScoreChanged     += SetScore;
         GameManager.I.OnHighScoreChanged += SetHighScore;
         GameManager.I.OnGameOver         += GameOver;
@@ -242,7 +242,7 @@ public class UIManager : MonoBehaviour
         GameManager.I.Restart();
     }
 
-    // GameManager�� �����
+    // GameManager에 연결됨
     public void GameOver()
     {
         _isPlayingGame = false;
@@ -261,13 +261,13 @@ public class UIManager : MonoBehaviour
         _marketButton.gameObject.SetActive(true);
     }   
 
-    // GameManager�� �����
+    // GameManager에 연결됨
     public void SetScore(int score)
     {
         _inGame.SetScore(score);
     }
 
-    // GameManager�� �����
+    // GameManager에 연결됨
     public void SetHighScore(int score)
     {
         _inGame.SetHighScore(score);

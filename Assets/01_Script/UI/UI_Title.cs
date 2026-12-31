@@ -4,10 +4,10 @@ using UnityEngine.UI;
 public class UI_Title : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI ¸Å´ÏÀú")]
+    [Header("UI ë§¤ë‹ˆì €")]
     private UIManager _manager;
 
-    [Header("¹öÆ°")]
+    [Header("ë²„íŠ¼")]
     private Button _startButton;
     #endregion
 

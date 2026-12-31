@@ -4,19 +4,19 @@ using UnityEngine.Pool;
 public class Platform : MonoBehaviour
 {
     #region Setting Values
-    /* <-- Å¬·¡½º º¯¼ö --> */
-    [Header("ÇÃ·§Æû ±âº» Á¤º¸")]
-    [SerializeField] protected float _length = 3f; // ±æÀÌ, È¤½Ã ¸ğ¸¦ ºÒ»ó»ç¸¦ À§ÇÑ ±âº»°ªÀ» ÁöÁ¤ÇØµÒ
-    [SerializeField] protected float _height = 0.5f; // ³ôÀÌ, È¤½Ã ¸ğ¸¦ ºÒ»ó»ç¸¦ À§ÇÑ ±âº»°ªÀ» ÁöÁ¤ÇØµÒ
-    [SerializeField] protected Vector2 _position = Vector2.zero; // À§Ä¡, È¤½Ã ¸ğ¸¦ ºÒ»ó»ç¸¦ À§ÇÑ ±âº»°ªÀ» ÁöÁ¤ÇØµÒ
-    [SerializeField] protected float _velocity = 0; // ¼Óµµ, È¤½Ã ¸ğ¸¦ ºÒ»ó»ç¸¦ À§ÇÑ ±âº»°ªÀ» ÁöÁ¤ÇØµÒ
+    /* <-- í´ë˜ìŠ¤ ë³€ìˆ˜ --> */
+    [Header("í”Œë«í¼ ê¸°ë³¸ ì •ë³´")]
+    [SerializeField] protected float _length = 3f; // ê¸¸ì´, í˜¹ì‹œ ëª¨ë¥¼ ë¶ˆìƒì‚¬ë¥¼ ìœ„í•œ ê¸°ë³¸ê°’ì„ ì§€ì •í•´ë‘ 
+    [SerializeField] protected float _height = 0.5f; // ë†’ì´, í˜¹ì‹œ ëª¨ë¥¼ ë¶ˆìƒì‚¬ë¥¼ ìœ„í•œ ê¸°ë³¸ê°’ì„ ì§€ì •í•´ë‘ 
+    [SerializeField] protected Vector2 _position = Vector2.zero; // ìœ„ì¹˜, í˜¹ì‹œ ëª¨ë¥¼ ë¶ˆìƒì‚¬ë¥¼ ìœ„í•œ ê¸°ë³¸ê°’ì„ ì§€ì •í•´ë‘ 
+    [SerializeField] protected float _velocity = 0; // ì†ë„, í˜¹ì‹œ ëª¨ë¥¼ ë¶ˆìƒì‚¬ë¥¼ ìœ„í•œ ê¸°ë³¸ê°’ì„ ì§€ì •í•´ë‘ 
 
-    /* <-- ÇÃ·§ÆûÀÇ ¼Óµµ¿ë º¯¼ö --> */
+    /* <-- í”Œë«í¼ì˜ ì†ë„ìš© ë³€ìˆ˜ --> */
     protected const float minVelocity = 2f;
     protected const float MaxVelocity = 10f;
 
-    /* <-- ÇÔ¼ö¿¡ ÇÊ¿äÇÑ ¿ä±¸ ÄÄÆ÷³ÍÆ® --> */
-    // ÇÃ·§Æû ±æÀÌ º¯°æÀ» À§ÇÑ ÄÄÆ÷³ÍÆ® ¹× ¿ÀºêÁ§Æ® Ç® Á¤º¸
+    /* <-- í•¨ìˆ˜ì— í•„ìš”í•œ ìš”êµ¬ ì»´í¬ë„ŒíŠ¸ --> */
+    // í”Œë«í¼ ê¸¸ì´ ë³€ê²½ì„ ìœ„í•œ ì»´í¬ë„ŒíŠ¸ ë° ì˜¤ë¸Œì íŠ¸ í’€ ì •ë³´
     protected SpriteRenderer _renderer;
     protected IObjectPool<Platform> _manager;
     protected Transform _character;
@@ -43,7 +43,7 @@ public class Platform : MonoBehaviour
     #endregion
 
     #region Property
-    /* <-- ÇÃ·§ÆûÀÇ ±æÀÌ¿Í À§Ä¡ ÇÁ·ÎÆÛÆ¼ --> */
+    /* <-- í”Œë«í¼ì˜ ê¸¸ì´ì™€ ìœ„ì¹˜ í”„ë¡œí¼í‹° --> */
     public virtual float Length
     {
         get
@@ -74,8 +74,8 @@ public class Platform : MonoBehaviour
 
     #region Set Func
     /// <summary>
-    /// ±æÀÌ¿Í ³ôÀÌ¸¦ ÅëÇØ ÇÃ·§ÆûÀÇ ¸ğ¾çÀ» °áÁ¤ÇÏ´Â ÇÔ¼ö
-    /// ¾øÀ¸¸é Á¤»ç°¢Çü ÇÃ·§ÆûÀÌ »ı¼ºµÈ´Ù
+    /// ê¸¸ì´ì™€ ë†’ì´ë¥¼ í†µí•´ í”Œë«í¼ì˜ ëª¨ì–‘ì„ ê²°ì •í•˜ëŠ” í•¨ìˆ˜
+    /// ì—†ìœ¼ë©´ ì •ì‚¬ê°í˜• í”Œë«í¼ì´ ìƒì„±ëœë‹¤
     /// </summary>
     protected virtual void SetPoint()
     {
@@ -87,8 +87,8 @@ public class Platform : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÃ·§ÆûÀÇ ÁÂÇ¥¸¦ °áÁ¤ÇÏ´Â ÇÔ¼ö
-    /// ¾øÀ¸¸é 0, 0¿¡ »ı¼ºµÉ °ÍÀÌ´Ù
+    /// í”Œë«í¼ì˜ ì¢Œí‘œë¥¼ ê²°ì •í•˜ëŠ” í•¨ìˆ˜
+    /// ì—†ìœ¼ë©´ 0, 0ì— ìƒì„±ë  ê²ƒì´ë‹¤
     /// </summary>
     /// <param name="pos"></param>
     protected virtual void SetPosition(Vector2 pos)
@@ -97,8 +97,8 @@ public class Platform : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇØ´ç ÇÃ·§ÆûÀ» Áö´Ò ¿ÀºêÁ§Æ® Ç®À» ÁöÁ¤ÇØÁÖ´Â ÇÔ¼ö
-    /// »ó¼Ó¹Ş´Â Å¬·¡½º¸¦ À§ÇØ virtualÀÌ Àû¿ëµÊ
+    /// í•´ë‹¹ í”Œë«í¼ì„ ì§€ë‹ ì˜¤ë¸Œì íŠ¸ í’€ì„ ì§€ì •í•´ì£¼ëŠ” í•¨ìˆ˜
+    /// ìƒì†ë°›ëŠ” í´ë˜ìŠ¤ë¥¼ ìœ„í•´ virtualì´ ì ìš©ë¨
     /// </summary>
     /// <param name="man"></param>
     public virtual void SetManagerPool(IObjectPool<Platform> man)
@@ -107,7 +107,7 @@ public class Platform : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇØ´ç ÇÃ·§ÆûÀ» Áö´Ñ ¿ÀºêÁ§Æ® Ç®À» ¹İÈ¯ÇÏ´Â ÇÔ¼ö
+    /// í•´ë‹¹ í”Œë«í¼ì„ ì§€ë‹Œ ì˜¤ë¸Œì íŠ¸ í’€ì„ ë°˜í™˜í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <returns></returns>
     public IObjectPool<Platform> GetManagerPool()
@@ -116,8 +116,8 @@ public class Platform : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÃ·§Æû ÀçÈ°¿ëÀ» À§ÇØ »ç¿ëµÇ´Â Ä³¸¯ÅÍ¸¦ ÁöÁ¤ÇÏ´Â ÇÔ¼ö
-    /// »ó¼Ó¹Ş´Â Å¬·¡½º¸¦ À§ÇØ virtualÀÌ Àû¿ëµÊ
+    /// í”Œë«í¼ ì¬í™œìš©ì„ ìœ„í•´ ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ë¥¼ ì§€ì •í•˜ëŠ” í•¨ìˆ˜
+    /// ìƒì†ë°›ëŠ” í´ë˜ìŠ¤ë¥¼ ìœ„í•´ virtualì´ ì ìš©ë¨
     /// </summary>
     /// <param name="character"></param>
     public virtual void SetCharacter(Transform character)
@@ -126,8 +126,8 @@ public class Platform : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÃ·§Æû ÀçÈ°¿ëÀ» À§ÇØ »ç¿ëµÇ´Â Ä«¸Ş¶ó¸¦ ÁöÁ¤ÇÏ´Â ÇÔ¼ö
-    /// »ó¼Ó¹Ş´Â Å¬·¡½º¸¦ À§ÇØ virtualÀÌ Àû¿ëµÊ
+    /// í”Œë«í¼ ì¬í™œìš©ì„ ìœ„í•´ ì‚¬ìš©ë˜ëŠ” ì¹´ë©”ë¼ë¥¼ ì§€ì •í•˜ëŠ” í•¨ìˆ˜
+    /// ìƒì†ë°›ëŠ” í´ë˜ìŠ¤ë¥¼ ìœ„í•´ virtualì´ ì ìš©ë¨
     /// </summary>
     /// <param name="cam"></param>
     public virtual void SetCamera(Camera cam)
@@ -136,8 +136,8 @@ public class Platform : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÃ·§ÆûÀÇ ¼Óµµ¸¦ ÁöÁ¤ÇÏ´Â ÇÔ¼ö
-    /// »ó¼Ó¹Ş´Â Å¬·¡½º¸¦ À§ÇØ virtualÀÌ Àû¿ëµÊ
+    /// í”Œë«í¼ì˜ ì†ë„ë¥¼ ì§€ì •í•˜ëŠ” í•¨ìˆ˜
+    /// ìƒì†ë°›ëŠ” í´ë˜ìŠ¤ë¥¼ ìœ„í•´ virtualì´ ì ìš©ë¨
     /// </summary>
     /// <param name="score"></param>
     public virtual void SetVelocity(int score)

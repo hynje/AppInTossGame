@@ -5,18 +5,18 @@ using UnityEngine.UI;
 public class UI_GameOver : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI ¸Å´ÏÀú")]
+    [Header("UI ë§¤ë‹ˆì €")]
     private UIManager _manager;
 
-    [Header("½ºÄÚ¾î ÅØ½ºÆ®")]
+    [Header("ìŠ¤ì½”ì–´ í…ìŠ¤íŠ¸")]
     private TextMeshProUGUI _scoreText;
     private TextMeshProUGUI _highScoreText;
 
-    [Header("¹öÆ°")]
+    [Header("ë²„íŠ¼")]
     private Button _restartButton;
     private Button _scoreShareButton;
 
-    [Header("ÀÌÆåÆ® Àü¿ë")]
+    [Header("ì´í™íŠ¸ ì „ìš©")]
     private GameObject _scoreForEffect;
     private TextMeshProUGUI _scoreTextForEffect;
     private TextMeshProUGUI _numOfGold;

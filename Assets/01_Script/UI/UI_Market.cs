@@ -7,15 +7,15 @@ using UnityEngine.UI;
 public class UI_Market : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI ¸Å´ÏÀú")]
+    [Header("UI ë§¤ë‹ˆì €")]
     private UIManager _manager;
 
-    [Header("Ä³¸¯ÅÍ ¿É¼Ç µ¥ÀÌÅÍ")]
+    [Header("ìºë¦­í„° ì˜µì…˜ ë°ì´í„°")]
     public List<Sprite> CharacterSprites = new List<Sprite>();
     public List<string> CharacterNames   = new List<string>();
     public List<int>    CharacterCosts   = new List<int>();
 
-    [Header("ÇÃ·§Æû ¿É¼Ç µ¥ÀÌÅÍ")]
+    [Header("í”Œë«í¼ ì˜µì…˜ ë°ì´í„°")]
     public List<Sprite> PlatformSprites = new List<Sprite>();
     public List<string> PlatformNames   = new List<string>();
     public List<int>    PlatformCosts   = new List<int>();
@@ -29,16 +29,16 @@ public class UI_Market : MonoBehaviour
         public GameObject      Purchased;
     }
 
-    [Header("Ä³¸¯ÅÍ ¿É¼Ç ¸®½ºÆ®")]
+    [Header("ìºë¦­í„° ì˜µì…˜ ë¦¬ìŠ¤íŠ¸")]
     private List<MarketOption> _charactorOptions = new List<MarketOption>();
 
-    [Header("ÇÃ·§Æû ¿É¼Ç ¸®½ºÆ®")]
+    [Header("í”Œë«í¼ ì˜µì…˜ ë¦¬ìŠ¤íŠ¸")]
     private List<MarketOption> _platformOptions = new List<MarketOption>();
 
-    [Header("ÇöÀç Æ÷ÀÎÆ®")]
+    [Header("í˜„ì¬ í¬ì¸íŠ¸")]
     private TextMeshProUGUI _currentPoint;
 
-    [Header("»óÁ¡ ÅÇ")]
+    [Header("ìƒì  íƒ­")]
     private GameObject _charactorTap;
     private GameObject _platformTap;
     private Button     _charactorButton;
@@ -51,11 +51,11 @@ public class UI_Market : MonoBehaviour
     #region MONOBEHAVIOUR
     private void Awake()
     {
-        // ³ª°¡±â ¹öÆ° ¿¬°á
+        // ë‚˜ê°€ê¸° ë²„íŠ¼ ì—°ê²°
         {
             transform.GetChild(3).GetComponent<Button>().onClick.AddListener(OnReturnButtonClick);
         }
-        // »óÁ¡ ÅÇ ¹öÆ° ¿¬°á
+        // ìƒì  íƒ­ ë²„íŠ¼ ì—°ê²°
         {
             _charactorButton = transform.GetChild(5).GetComponent<Button>();
             _charactorButton.onClick.AddListener(()=> OnMarketButtonClick(0));
@@ -63,16 +63,16 @@ public class UI_Market : MonoBehaviour
             _platformButton  = transform.GetChild(6).GetComponent<Button>();
             _platformButton.onClick.AddListener(()=> OnMarketButtonClick(1));
         }
-        // »óÁ¡ ÅÇ ¿¬°á
+        // ìƒì  íƒ­ ì—°ê²°
         {
             _charactorTap = transform.GetChild(1).gameObject;
             _platformTap  = transform.GetChild(2).gameObject;
         }
-        // ÇöÀç Æ÷ÀÎÆ® ÅØ½ºÆ® ¿¬°á
+        // í˜„ì¬ í¬ì¸íŠ¸ í…ìŠ¤íŠ¸ ì—°ê²°
         {
             _currentPoint = transform.GetChild(4).GetChild(1).GetComponent<TextMeshProUGUI>();
         }
-        // Ä³¸¯ÅÍ µ¥ÀÌÅÍ ¿¬°á
+        // ìºë¦­í„° ë°ì´í„° ì—°ê²°
         for(int i = 0; i < 5; ++i)
         {
             MarketOption option = new MarketOption();
@@ -97,7 +97,7 @@ public class UI_Market : MonoBehaviour
             }
             _charactorOptions.Add(option);
         }
-        // ÇÃ·§Æû µ¥ÀÌÅÍ ¿¬°á
+        // í”Œë«í¼ ë°ì´í„° ì—°ê²°
         for (int i = 0; i < 2; ++i)
         {
             MarketOption option = new MarketOption();
@@ -187,15 +187,15 @@ public class UI_Market : MonoBehaviour
 
     private void UpdateMarketItem()
     {
-        // ÇöÀç Æ÷ÀÎÆ® ÅØ½ºÆ® ¿¬°á
+        // í˜„ì¬ í¬ì¸íŠ¸ í…ìŠ¤íŠ¸ ì—°ê²°
         {
             _currentPoint.text = GameManager.I.Gold.ToString();
         }
 
-        // Ä³¸¯ÅÍ
+        // ìºë¦­í„°
         {
-            // °¡°İÀÌ ´õ ºñ½Î¸é ¹öÆ°Àº ºñÈ°¼ºÈ­
-            // °ñµå°¡ ´õ ¸¹´Ù¸é ¹öÆ°Àº È°¼ºÈ­
+            // ê°€ê²©ì´ ë” ë¹„ì‹¸ë©´ ë²„íŠ¼ì€ ë¹„í™œì„±í™”
+            // ê³¨ë“œê°€ ë” ë§ë‹¤ë©´ ë²„íŠ¼ì€ í™œì„±í™”
             for (int i = 1; i <= 4; ++i)
             {
                 if (int.Parse(_charactorOptions[i].ItemCost.text) > GameManager.I.Gold)
@@ -208,7 +208,7 @@ public class UI_Market : MonoBehaviour
                 }
             }
 
-            // ÀÌ¹Ì ±¸¸ÅÇÑ ÀÌ·ÂÀÌ ÀÖ´Ù¸é ¹öÆ°Àº È°¼ºÈ­ + ±¸¸Å¿Ï·á UI Ç¥½ÃÇØÁÖ±â
+            // ì´ë¯¸ êµ¬ë§¤í•œ ì´ë ¥ì´ ìˆë‹¤ë©´ ë²„íŠ¼ì€ í™œì„±í™” + êµ¬ë§¤ì™„ë£Œ UI í‘œì‹œí•´ì£¼ê¸°
             for (int i = 0; i < 5; ++i)
             {
                 if (GameManager.I.IsPurchased[i] == true)
@@ -218,17 +218,17 @@ public class UI_Market : MonoBehaviour
                 }
             }
 
-            // ÇöÀç »ç¿ëÁßÀÎ Ä³¸¯ÅÍÀÇ ¹öÆ°Àº ºñÈ°¼ºÈ­ + ¼±ÅÃµÊ UI Ç¥½ÃÇØÁÖ±â
+            // í˜„ì¬ ì‚¬ìš©ì¤‘ì¸ ìºë¦­í„°ì˜ ë²„íŠ¼ì€ ë¹„í™œì„±í™” + ì„ íƒë¨ UI í‘œì‹œí•´ì£¼ê¸°
             {
                 _charactorOptions[GameManager.I.CurrentCharacterIndex].ItemButton.interactable = false;
                 _charactorOptions[GameManager.I.CurrentCharacterIndex].Selected.SetActive(true);
                 _charactorOptions[GameManager.I.CurrentCharacterIndex].Purchased.SetActive(false);
             }
         }
-        // ÇÃ·§Æû
+        // í”Œë«í¼
         {
-            // °¡°İÀÌ ´õ ºñ½Î¸é ¹öÆ°Àº ºñÈ°¼ºÈ­
-            // °ñµå°¡ ´õ ¸¹´Ù¸é ¹öÆ°Àº È°¼ºÈ­
+            // ê°€ê²©ì´ ë” ë¹„ì‹¸ë©´ ë²„íŠ¼ì€ ë¹„í™œì„±í™”
+            // ê³¨ë“œê°€ ë” ë§ë‹¤ë©´ ë²„íŠ¼ì€ í™œì„±í™”
             for (int i = 1; i <= 1; ++i)
             {
                 if (int.Parse(_platformOptions[i].ItemCost.text) > GameManager.I.Gold)
@@ -241,7 +241,7 @@ public class UI_Market : MonoBehaviour
                 }
             }
 
-            // ÀÌ¹Ì ±¸¸ÅÇÑ ÀÌ·ÂÀÌ ÀÖ´Ù¸é ¹öÆ°Àº È°¼ºÈ­ + ±¸¸Å¿Ï·á UI Ç¥½ÃÇØÁÖ±â
+            // ì´ë¯¸ êµ¬ë§¤í•œ ì´ë ¥ì´ ìˆë‹¤ë©´ ë²„íŠ¼ì€ í™œì„±í™” + êµ¬ë§¤ì™„ë£Œ UI í‘œì‹œí•´ì£¼ê¸°
             for (int i = 0; i < 2; ++i)
             {
                 if(GameManager.I.IsPurchasedPlatform[i] == true)
@@ -251,7 +251,7 @@ public class UI_Market : MonoBehaviour
                 }
             }
 
-            // ÇöÀç »ç¿ëÁßÀÎ Ä³¸¯ÅÍÀÇ ¹öÆ°Àº ºñÈ°¼ºÈ­ + ¼±ÅÃµÊ UI Ç¥½ÃÇØÁÖ±â
+            // í˜„ì¬ ì‚¬ìš©ì¤‘ì¸ ìºë¦­í„°ì˜ ë²„íŠ¼ì€ ë¹„í™œì„±í™” + ì„ íƒë¨ UI í‘œì‹œí•´ì£¼ê¸°
             {
                 _platformOptions[GameManager.I.PlatformSkin].ItemButton.interactable = false;
                 _platformOptions[GameManager.I.PlatformSkin].Selected.SetActive(true);
@@ -267,31 +267,31 @@ public class UI_Market : MonoBehaviour
 
         switch (idx)
         {
-            // Ä³¸¯ÅÍ ¹öÆ°
+            // ìºë¦­í„° ë²„íŠ¼
             case 0:
 
-                // Ä³¸¯ÅÍ ¹öÆ°ÀÌ ´­¸®¸é ÀÚ½ÅÀº ºñÈ°¼ºÈ­
-                // ÇÃ·§Æû ¹öÆ°ÀÌ È°¼ºÈ­
+                // ìºë¦­í„° ë²„íŠ¼ì´ ëˆŒë¦¬ë©´ ìì‹ ì€ ë¹„í™œì„±í™”
+                // í”Œë«í¼ ë²„íŠ¼ì´ í™œì„±í™”
                 _charactorButton.interactable = false;
                 _platformButton.interactable  = true;
 
-                // Ä³¸¯ÅÍ »óÁ¡ÀÌ È°¼ºÈ­ µÇ°í
-                // ÇÃ·§Æû »óÁ¡ÀÌ ºñÈ°¼ºÈ­ µÅ¾ß ÇÔ
+                // ìºë¦­í„° ìƒì ì´ í™œì„±í™” ë˜ê³ 
+                // í”Œë«í¼ ìƒì ì´ ë¹„í™œì„±í™” ë¼ì•¼ í•¨
                 _charactorTap.SetActive(true);
                 _platformTap.SetActive(false);
 
                 break;
             
-            // ÇÃ·§Æû ¹öÆ°
+            // í”Œë«í¼ ë²„íŠ¼
             case 1:
 
-                // ÇÃ·§Æû ¹öÆ°ÀÌ ´­·¯Áö¸é ÀÚ½ÅÀº ºñÈ°¼ºÈ­
-                // Ä³¸¯ÅÍ ¹öÆ°ÀÌ È°¼ºÈ­
+                // í”Œë«í¼ ë²„íŠ¼ì´ ëˆŒëŸ¬ì§€ë©´ ìì‹ ì€ ë¹„í™œì„±í™”
+                // ìºë¦­í„° ë²„íŠ¼ì´ í™œì„±í™”
                 _charactorButton.interactable = true;
                 _platformButton.interactable  = false;
 
-                // ÇÃ·§Æû »óÁ¡ÀÌ È°¼ºÈ­ µÇ°í
-                // Ä³¸¯ÅÍ »óÁ¡ÀÌ ºñÈ°¼ºÈ­ µÅ¾ß ÇÔ
+                // í”Œë«í¼ ìƒì ì´ í™œì„±í™” ë˜ê³ 
+                // ìºë¦­í„° ìƒì ì´ ë¹„í™œì„±í™” ë¼ì•¼ í•¨
                 _charactorTap.SetActive(false);
                 _platformTap.SetActive(true);
 

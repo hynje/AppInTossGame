@@ -52,7 +52,7 @@
 		}
 
 		#loader img {
-			width: 200px; /* Å©±â Á¶Á¤ °¡´É */
+			width: 200px; /* í¬ê¸° ì¡°ì • ê°€ëŠ¥ */
 		}
 
 
@@ -142,7 +142,7 @@
 			document.addEventListener('visibilitychange', () => {
 				if (document.hidden) {
 
-					// ¿©±â¿¡ °ÔÀÓ Á¤Áö ·ÎÁ÷ Ãß°¡ (¿¹: UnityInstance.SendMessage µî)
+					// ì—¬ê¸°ì— ê²Œì„ ì •ì§€ ë¡œì§ ì¶”ê°€ (ì˜ˆ: UnityInstance.SendMessage ë“±)
 					unityInstance.SendMessage('GameManager', 'StopGameAtBackground');
 				} else {
 					unityInstance.SendMessage('GameManager', 'ContinueGame');

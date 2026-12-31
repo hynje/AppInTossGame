@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class UI_Tutorial : MonoBehaviour
 {
     #region VARIABLES
-    [Header("UI �Ŵ���")]
+    [Header("UI 매니저")]
     private UIManager _manager;
 
     private bool _dismissed;

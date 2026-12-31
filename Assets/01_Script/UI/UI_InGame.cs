@@ -4,7 +4,7 @@ using UnityEngine;
 public class UI_InGame : MonoBehaviour
 {
     #region VARIABLES
-    [Header("½ºÄÚ¾î ÅØ½ºÆ®")]
+    [Header("ìŠ¤ì½”ì–´ í…ìŠ¤íŠ¸")]
     private TextMeshProUGUI _currentScoreText;
     private TextMeshProUGUI _highScoreText;
     #endregion

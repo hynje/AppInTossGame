@@ -5,17 +5,17 @@ using UnityEngine.UI;
 public class UI_SettingPanel : MonoBehaviour
 {
     #region VARIABLES
-    [Header("¸Å´ÏÀú")]
+    [Header("ë§¤ë‹ˆì €")]
     private UIManager _manager;
 
-    [Header("Åä±Û ÀÌ¹ÌÁö")]
+    [Header("í† ê¸€ ì´ë¯¸ì§€")]
     public List<Sprite> Images;
 
-    [Header("¹öÆ°")]
+    [Header("ë²„íŠ¼")]
     private Button _toggleButton;
     private Button _returnButton;
 
-    [Header("Åä±Û ÇÃ·¡±×")]
+    [Header("í† ê¸€ í”Œë˜ê·¸")]
     private Image _speakerIconImage;
     private Image _toggleButtonImage;
     private bool  _isOn = true;

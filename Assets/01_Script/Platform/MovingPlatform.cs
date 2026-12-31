@@ -4,22 +4,22 @@ using UnityEngine.Pool;
 public class MovingPlatform : Platform
 {
     #region Setting Values
-    /* <-- ÇÔ¼ö¿¡ ÇÊ¿äÇÑ ¿ä±¸ ÄÄÆ÷³ÍÆ® --> */
-    protected new IObjectPool<MovingPlatform> _manager; // ÀÌµ¿ ÇÃ·§Æû¿ë ¿ÀºêÁ§Æ® Ç®
+    /* <-- í•¨ìˆ˜ì— í•„ìš”í•œ ìš”êµ¬ ì»´í¬ë„ŒíŠ¸ --> */
+    protected new IObjectPool<MovingPlatform> _manager; // ì´ë™ í”Œë«í¼ìš© ì˜¤ë¸Œì íŠ¸ í’€
     private Rigidbody2D rg;
     private CircleCollider2D _left;
     private CircleCollider2D _right;
 
-    /* <-- Å¬·¡½º º¯¼ö --> */
-    private bool isMove = false; // ÀÌµ¿ ºñÈ°¼ºÈ­ ÇÃ·¡±×
-    private int flag = 0; // ÀÌµ¿ ¹æÇâ
+    /* <-- í´ë˜ìŠ¤ ë³€ìˆ˜ --> */
+    private bool isMove = false; // ì´ë™ ë¹„í™œì„±í™” í”Œë˜ê·¸
+    private int flag = 0; // ì´ë™ ë°©í–¥
     #endregion
 
     #region Property
     public override Vector2 Position
     {
         get => base.Position;
-        set => base.Position = new Vector2(0, value.y); // ½ÃÀÛ xÁÂÇ¥´Â ¹«Á¶°Ç È­¸é Áß¾Ó
+        set => base.Position = new Vector2(0, value.y); // ì‹œì‘ xì¢Œí‘œëŠ” ë¬´ì¡°ê±´ í™”ë©´ ì¤‘ì•™
     }
 
     public float Velocity
@@ -91,7 +91,7 @@ public class MovingPlatform : Platform
 
     #region Set Func
     /// <summary>
-    /// ÀÌµ¿ ÇÃ·§Æû ¼Óµµ ÁöÁ¤ ÇÔ¼ö
+    /// ì´ë™ í”Œë«í¼ ì†ë„ ì§€ì • í•¨ìˆ˜
     /// </summary>
     /// <param name="score"></param>
     public override void SetVelocity(int score)
@@ -103,7 +103,7 @@ public class MovingPlatform : Platform
     }
 
     /// <summary>
-    /// ÇÃ·§Æû ºñÈ°¼ºÈ­ Á¶°Ç¿ë Ä«¸Ş¶ó ÁöÁ¤ ÇÔ¼ö
+    /// í”Œë«í¼ ë¹„í™œì„±í™” ì¡°ê±´ìš© ì¹´ë©”ë¼ ì§€ì • í•¨ìˆ˜
     /// </summary>
     /// <param name="cam"></param>
     public override void SetCamera(Camera cam)
@@ -112,7 +112,7 @@ public class MovingPlatform : Platform
     }
 
     /// <summary>
-    /// ÇÃ·§Æû ºñÈ°¼ºÈ­ Á¶°Ç¿ë Ä³¸¯ÅÍ ÁöÁ¤ ÇÔ¼ö
+    /// í”Œë«í¼ ë¹„í™œì„±í™” ì¡°ê±´ìš© ìºë¦­í„° ì§€ì • í•¨ìˆ˜
     /// </summary>
     /// <param name="character"></param>
     public override void SetCharacter(Transform character)
@@ -121,7 +121,7 @@ public class MovingPlatform : Platform
     }
 
     /// <summary>
-    /// ¿ÀºêÁ§Æ® Ç® ÁöÁ¤
+    /// ì˜¤ë¸Œì íŠ¸ í’€ ì§€ì •
     /// </summary>
     /// <param name="man"></param>
     public void SetManagerPool(IObjectPool<MovingPlatform> man)
@@ -130,7 +130,7 @@ public class MovingPlatform : Platform
     }
 
     /// <summary>
-    /// ÀÌµ¿ ÇÃ·§Æû ¸ğ¾ç °áÁ¤ ÇÔ¼ö
+    /// ì´ë™ í”Œë«í¼ ëª¨ì–‘ ê²°ì • í•¨ìˆ˜
     /// </summary>
     protected override void SetPoint()
     {
@@ -144,7 +144,7 @@ public class MovingPlatform : Platform
     }
 
     /// <summary>
-    /// ÀÌµ¿ ÇÃ·§Æû Ãæµ¹ ½Ã ÀÌµ¿ ¹æÇâ ¼öÁ¤ ÇÔ¼ö / ¼Óµµ º¯°æ ÇÔ¼ö
+    /// ì´ë™ í”Œë«í¼ ì¶©ëŒ ì‹œ ì´ë™ ë°©í–¥ ìˆ˜ì • í•¨ìˆ˜ / ì†ë„ ë³€ê²½ í•¨ìˆ˜
     /// </summary>
     /// <param name="velocity"></param>
     public void CollisionFunc(float velocity)
@@ -155,7 +155,7 @@ public class MovingPlatform : Platform
 
     #region Common Func
     /// <summary>
-    /// ¿ÀºêÁ§Æ® Ç® ¹İÈ¯ ÇÔ¼ö
+    /// ì˜¤ë¸Œì íŠ¸ í’€ ë°˜í™˜ í•¨ìˆ˜
     /// </summary>
     /// <returns></returns>
     public new IObjectPool<MovingPlatform> GetManagerPool()

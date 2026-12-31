@@ -3,9 +3,9 @@ using UnityEngine.UI;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
-    [Header("ºí·¯")]
+    [Header("ë¸”ëŸ¬")]
     private GameObject _blur;
 
-    [Header("°³±¸¸®")]
+    [Header("ê°œêµ¬ë¦¬")]
     private Image _frog;
 }

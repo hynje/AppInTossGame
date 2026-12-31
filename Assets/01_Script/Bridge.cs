@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Bridge : MonoBehaviour
 {
-    #region À¯´ÏÆ¼ -> ÀÚ¹Ù½ºÅ©¸³Æ®
+    #region ìœ ë‹ˆí‹° -> ìžë°”ìŠ¤í¬ë¦½íŠ¸
     [DllImport("__Internal")]
     private static extern void ExecuteJavaScriptMethod(string method);
 
@@ -12,7 +12,7 @@ public class Bridge : MonoBehaviour
 #if UNITY_WEBGL && !UNITY_EDITOR
         ExecuteJavaScriptMethod("openLeaderBoard()");
 #else
-        Debug.Log("¸®´õº¸µå ¿ÀÇÂ");
+        Debug.Log("ë¦¬ë”ë³´ë“œ ì˜¤í”ˆ");
 #endif
     }
 
@@ -21,7 +21,7 @@ public class Bridge : MonoBehaviour
 #if UNITY_WEBGL && !UNITY_EDITOR
         ExecuteJavaScriptMethod($"submitScore({score})");
 #else
-        Debug.Log("Á¡¼ö Á¦Ãâ");
+        Debug.Log("ì ìˆ˜ ì œì¶œ");
 #endif
     }
     #endregion
@@ -31,14 +31,14 @@ public class Bridge : MonoBehaviour
 #if UNITY_WEBGL && !UNITY_EDITOR
         ExecuteJavaScriptMethod($"haptic(\"{type}\")");
 #else
-        Debug.Log("Áøµ¿");
+        Debug.Log("ì§„ë™");
 #endif
     }
 
 
 
-    #region ÀÚ¹Ù½ºÅ©¸³Æ® -> À¯´ÏÆ¼
-    // ÀÚ¹Ù½ºÅ©¸³Æ® -> À¯´ÏÆ¼
+    #region ìžë°”ìŠ¤í¬ë¦½íŠ¸ -> ìœ ë‹ˆí‹°
+    // ìžë°”ìŠ¤í¬ë¦½íŠ¸ -> ìœ ë‹ˆí‹°
     public void OnVisibilityChanged(string state)
     {
         if(state == "hidden")
